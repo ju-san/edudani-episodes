@@ -21,6 +21,7 @@ Folder ini berisi paket episode yang diunduh aplikasi dari internet. Isinya **ti
    - `no` adalah nomor urut episode.
    - Helper tersedia di `K.kit`: `cast`, `stand`, `put`, `P` (benda), `m` (warna), `PI`, `V`.
    - `icon` diisi salah satu nama ikon di `www/img/ic`, misalnya `abc`, `search`, `star-badge`, atau `trophy`.
+   - Teks dua bahasa: judul, `goal`, `how`, dan `blurb` ditulis sebagai `{id:'…', en:'…'}`. Teks di dalam `build()` ditulis dengan `L('teks Indonesia','English text')`. Contohnya ada di `unit2.js`.
 2. Kalau ada file baru, tambahkan namanya ke `"files"` di `index.json`.
 3. **Naikkan `"version"`** di `index.json`, misalnya dari 1 menjadi 2.
 4. Unggah dari folder ini:
