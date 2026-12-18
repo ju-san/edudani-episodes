@@ -8,7 +8,7 @@ const {cast,stand,put,P,m,PI,V}=K.kit;
 const L=K.kit.L||((id)=>id); // older apps without languages just get Indonesian
 
 K.addPack({
-  units:[{id:'u2',title:{id:'Gemar Membaca',en:'Love Reading'},color:'#3fa5f5',shade:'#1f7fd1'}],
+  units:[{id:'u2',premium:true,title:{id:'Gemar Membaca',en:'Love Reading'},color:'#3fa5f5',shade:'#1f7fd1'}],
   episodes:[{
     id:'ep4',unit:'u2',no:4,title:{id:'Ayo Membaca',en:'Let\'s Read'},color:'#3fa5f5',shade:'#1f7fd1',icon:'abc',
     blurb:{id:'Kembalikan buku ke rak & buang sampah',en:'Return books to the shelf & throw away rubbish'},time:120,max:500,

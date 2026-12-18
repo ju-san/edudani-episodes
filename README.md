@@ -42,3 +42,10 @@ Aplikasi mengecek server setiap kali beranda dibuka, paling sering 30 menit seka
 - Kalau sebuah paket butuh fitur yang baru ada di APK baru, naikkan `K.APP_VER` di APK baru dan isi `"minApp"` di `index.json`. APK lama akan memberi tahu bahwa aplikasinya perlu diupdate.
 - Isi paket dijalankan sebagai kode di dalam aplikasi. Simpan di hosting milikmu sendiri dan jangan beri orang lain akses untuk mengubahnya.
 - Benda atau mekanik yang benar-benar baru (misalnya ruangan halaman sekolah) bisa ditulis di dalam paket memakai Three.js. Perubahan di sisi Android (izin, plugin, ikon) tetap butuh APK baru.
+
+## Unit premium (berbayar)
+
+Tambahkan `premium:true` pada unit, misalnya `{id:'u2', premium:true, ...}`. Unit itu terkunci sampai orang tua membeli produk `premium_semua_unit` lewat Google Play. Satu kali beli membuka semua unit premium, termasuk yang ditambahkan nanti. Hapus `premium:true` untuk menggratiskan unit lagi.
+
+Catatan: file paket di repo ini bisa dibaca siapa saja. Kuncinya ada di aplikasi, jadi cukup untuk pemakaian biasa, tapi bukan perlindungan penuh dari orang yang sengaja membongkar aplikasi.
+
