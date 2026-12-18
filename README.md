@@ -7,14 +7,11 @@ Folder ini berisi paket episode yang diunduh aplikasi dari internet. Isinya **ti
 - `index.json`: daftar paket dan nomor versinya.
 - `unit2.js`: contoh paket berisi Unit 2 "Gemar Membaca" dengan Episode 4 "Ayo Membaca".
 
-## Cara memasang (sekali saja)
+## Hosting yang dipakai
 
-1. Unggah isi folder ini ke hosting statis yang memakai **HTTPS** dan mengizinkan **CORS**. GitHub Pages (gratis) memenuhi keduanya. Contohnya, buat repo `edudani-episodes`, unggah `index.json` dan `unit2.js`, lalu aktifkan Pages.
-2. Isi alamat `index.json` di `www/js/packs.js`:
-   ```js
-   K.PACK_URL='https://NAMAKAMU.github.io/edudani-episodes/index.json';
-   ```
-3. Build APK sekali lagi. Ini update APK terakhir yang diperlukan untuk menambah episode.
+- Repo: https://github.com/ju-san/edudani-episodes (publik, branch `main`)
+- GitHub Pages: https://ju-san.github.io/edudani-episodes/index.json
+- Alamat ini sudah diisi di `K.PACK_URL` (`www/js/packs.js`). APK yang dibuild setelah ini otomatis mengecek episode baru.
 
 ## Menambah episode baru (tanpa APK baru)
 
@@ -26,7 +23,13 @@ Folder ini berisi paket episode yang diunduh aplikasi dari internet. Isinya **ti
    - `icon` diisi salah satu nama ikon di `www/img/ic`, misalnya `abc`, `search`, `star-badge`, atau `trophy`.
 2. Kalau ada file baru, tambahkan namanya ke `"files"` di `index.json`.
 3. **Naikkan `"version"`** di `index.json`, misalnya dari 1 menjadi 2.
-4. Unggah ulang ke hosting.
+4. Unggah dari folder ini:
+   ```
+   git add -A
+   git commit -m "Tambah episode 5"
+   git push
+   ```
+   GitHub Pages memperbarui situs dalam sekitar 1 menit.
 
 Aplikasi mengecek server setiap kali beranda dibuka, paling sering 30 menit sekali, atau saat tombol **Lainnya → Cek episode baru** ditekan. Episode yang sudah diunduh tersimpan di HP dan tetap bisa dimainkan tanpa internet.
 
