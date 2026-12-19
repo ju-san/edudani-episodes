@@ -7,10 +7,20 @@ Folder ini berisi paket episode yang diunduh aplikasi dari internet. Isinya **ti
 - `index.json`: daftar paket dan nomor versinya.
 - `unit2.js`: contoh paket berisi Unit 2 "Gemar Membaca" dengan Episode 4 "Ayo Membaca".
 - `tempat.js`: lokasi di luar kelas yang bisa dipakai semua paket. Harus ditulis **sebelum** unit yang memakainya di `"files"`.
-- `membaca.js`: Episode 5-8 untuk Unit 2 (`ep4b`-`ep4e`): mencocokkan judul dan daftar isi, menyusun cerita, teka-teki, serta berita dengan fakta dan pendapat.
-- `unit3.js`: Unit 3 "Mandiri & Disiplin" (Episode 9-13, `id` tetap `ep5`-`ep9` supaya nilai pemain tidak hilang): perpustakaan, kantin, halaman sekolah, rumah, dan lapangan.
+- `membaca.js`: Episode 5-6 untuk Unit 2 (`ep4b`, `ep4c`) dan Episode 19-20 untuk Unit 7 (`ep4d`, `ep4e`): mencocokkan judul dan daftar isi, menyusun cerita, teka-teki, serta berita dengan fakta dan pendapat.
+- `unit3.js`: Unit 3 "Mandiri & Disiplin" (Episode 7-9) dan Episode 21-22 untuk Unit 8. `id` tetap `ep5`-`ep9` supaya nilai pemain tidak hilang: perpustakaan, kantin, halaman sekolah, rumah, dan lapangan.
+- `unit4.js`: Unit 4 "Petualangan Matematika" (Episode 10-12) dan Episode 23-24 untuk Unit 9, `id` `mtk1`-`mtk5`: uang, pecahan, luas dan keliling, waktu, serta data. Soalnya dibuat acak oleh `K.hitung` dan dites dengan `node test/hitung.mjs`.
+- `ipas.js`: Unit 5 "Jelajah IPAS" (Episode 13-15, `id` `ipa1`-`ipa3`): bagian tumbuhan dan fotosintesis, wujud zat, serta budaya Indonesia di peta raksasa. Soalnya dipilih acak oleh `K.ipas` dan dites dengan `node test/ipas.mjs`.
+- `mandiri.js`: Unit 6 "Mandiri di Rumah" (Episode 16-18, `id` `rmh1`-`rmh3`): dapur aman dan gizi seimbang, hemat energi, serta cucian keluarga. Soalnya dipilih acak oleh `K.mandiri` dan dites dengan `node test/mandiri.mjs`.
+- `bagian2.js`: unit Bagian 2 (materi sama, level lebih tinggi): Unit 7 "Jago Membaca", Unit 8 "Makin Mandiri", Unit 9 "Jago Matematika". Hanya berisi daftar unit; episodenya ada di file lain. Di aplikasi nomornya dihitung ulang per bagian, jadi `u7` tampil sebagai "Bagian 2 · Unit 1".
 - `event.js`: event berjangka beserta hadiahnya di Lemari. Dites dengan `node test/event.mjs`.
 - `test/teka.mjs`: memeriksa bahwa setiap teka-teki acak di `unit3.js` punya tepat satu jawaban. Jalankan dengan `node test/teka.mjs`. Tidak diunduh aplikasi.
+
+## Susunan bagian dan unit
+
+- Setiap unit berisi **paling banyak 3 episode** supaya anak tidak bosan. Tes `membaca.mjs` gagal kalau lebih.
+- Episode berikutnya dengan materi yang sama masuk ke unit di bagian berikutnya. Tulis `part:2` (atau `part:3`) pada unitnya. Tanpa `part`, unit masuk Bagian 1.
+- Episode dibuka berurutan. `id` episode jangan diubah, karena nilai pemain disimpan dengan `id` itu; `no` boleh berubah.
 
 ## Hosting yang dipakai
 
@@ -44,7 +54,7 @@ Aplikasi mengecek server setiap kali beranda dibuka, paling sering 30 menit seka
 Di awal `build(G,R)`, panggil salah satu lokasi. Ruang kelas dikosongkan dan diganti:
 
 ```js
-const U=K.tempat.kantin(R); // atau perpus, halaman, rumah, lapangan
+const U=K.tempat.kantin(R); // atau perpus, halaman, rumah, lapangan, koperasi, kebun, lab, dapur, keluarga, jemuran
 U.view(4.4,0.3,2.2);        // dekatkan kamera: setengah lebar adegan, geser (HP mendatar), geser (HP tegak)
 const card=U.card('Petunjuk');   // kartu berisi petunjuk atau tombol
 U.tag(benda,'Nama');        // label yang mengikuti benda
@@ -54,7 +64,7 @@ Daftar lengkap fungsinya ada di komentar paling atas `tempat.js`. Barang siap pa
 
 ## Menambah bacaan
 
-Semua bacaan Episode 5-8 ada di bagian atas `membaca.js` (buku, cerita, teka-teki, kata, berita), ditulis sebagai `['Indonesia','English']`. Pada daftar jawaban, yang **pertama** adalah jawaban benar; urutannya diacak saat dimainkan. Setelah menambah bacaan, jalankan `node test/membaca.mjs`.
+Semua bacaan Episode 5, 6, 19, dan 20 ada di bagian atas `membaca.js` (buku, cerita, teka-teki, kata, berita), ditulis sebagai `['Indonesia','English']`. Pada daftar jawaban, yang **pertama** adalah jawaban benar; urutannya diacak saat dimainkan. Setelah menambah bacaan, jalankan `node test/membaca.mjs`.
 
 ## Membuat event (tanpa APK baru)
 

@@ -24,7 +24,11 @@ for(const [id,base] of Object.entries({ep4b:4*70+3*70,ep4c:2*(4*40+60),ep4d:5*60
   const m=new RegExp(`id:'${id}'[\\s\\S]*?time:(\\d+),max:(\\d+)`).exec(src),time=+m[1],left=(m[2]*0.85-base)/2;
   assert.ok(left>0&&left<time*0.35,`${id}: ${left}`);console.log(id,`poin ${base}, waktu ${time} dtk, bintang 3 bila sisa waktu >= ${Math.ceil(left)} dtk tanpa salah`);
 }
-// every downloaded episode has its own id, and the numbers follow on from the three built-in ones
-const all=JSON.parse(read('index.json')).files.flatMap(f=>[...read(f).matchAll(/id:'(\w+)',unit:'(\w+)',no:(\d+)/g)].map(m=>({id:m[1],unit:m[2],no:+m[3]}))).sort((a,b)=>a.unit.localeCompare(b.unit)||a.no-b.no);
+// every downloaded episode has its own id, and the numbers follow on from the three built-in ones, unit by unit; a unit has at most 3
+const files=JSON.parse(read('index.json')).files,units=files.flatMap(f=>[...read(f).matchAll(/\{id:'(u\d+)',(?:part:(\d),)?premium/g)].map(m=>({id:m[1],part:+m[2]||1})));
+assert.deepEqual(units.map(u=>u.part),units.map(u=>u.part).sort(),'part 2 after part 1');
+const all=files.flatMap(f=>[...read(f).matchAll(/id:'(\w+)',unit:'(\w+)',no:(\d+)/g)].map(m=>({id:m[1],unit:m[2],no:+m[3]}))).sort((a,b)=>units.findIndex(u=>u.id===a.unit)-units.findIndex(u=>u.id===b.unit)||a.no-b.no);
+for(const u of units){const n=all.filter(e=>e.unit===u.id).length;assert.ok(n>=1&&n<=3,`${u.id}: ${n} episodes`);}
+assert.ok(all.every(e=>units.some(u=>u.id===e.unit)));
 assert.equal(new Set(all.map(e=>e.id)).size,all.length);assert.deepEqual(all.map(e=>e.no),all.map((_,i)=>i+4));
 console.log('OK:',all.map(e=>`${e.no}=${e.id}`).join(' '));

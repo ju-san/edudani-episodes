@@ -1,5 +1,5 @@
 /* Places outside the classroom, shared by episode packs. List this file before the units that use it in index.json.
-   In build(G,R):  const U=K.tempat.perpus(R);   // also kantin, halaman, rumah, lapangan
+   In build(G,R):  const U=K.tempat.perpus(R);   // also kantin, halaman, rumah, lapangan, koperasi, kebun, lab, dapur, keluarga, jemuran
    The engine always builds the classroom first; a place empties that room and puts its own things in R.world.
    Same footprint as the classroom: x -5..5, back wall z=-4, camera at +z. Things can be dragged within x ±4.6, z ±3.6.
    U.tag(obj,text,opt)   label that follows an object (readable on a phone, unlike text on a 3D sign)
@@ -98,7 +98,7 @@ function begin(R,sky){
       hd.addEventListener('click',()=>fold(!el.classList.contains('shut')));
       const c={el,fold,title(t){hd.firstChild.textContent=t;},set(h){bd.innerHTML=h;},on(fn){bd.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)fn(b);});}};
       c.title(title);
-      if(K.camera.aspect>=0.9){const w=K.view.r*Math.tan(K.camera.fov*PI/360)*K.camera.aspect;K.view.tgt.x-=Math.max(0,Math.min(w*0.34,w*0.78-half));} // lying phone: use the free space next to the card
+      if(K.camera.aspect>=0.9){const w=K.view.r*Math.tan(K.camera.fov*PI/360)*K.camera.aspect;K.view.tgt.x-=(K.rtl&&K.rtl()?-1:1)*Math.max(0,Math.min(w*0.34,w*0.78-half));} // lying phone: use the free space next to the card
       return c;
     },
     after(ms,fn){setTimeout(()=>{if(alive())fn();},ms);},
@@ -254,7 +254,70 @@ function lapangan(R){
   U.openShed=()=>{lk.visible=false;return K.tween(900,k=>{dl.rotation.y=-1.9*k;dr.rotation.y=1.9*k;});};
   return U;
 }
+// school shop: a long counter across the back with the goods on it (U.counter: its top is at y 0.82), shelves behind it
+function koperasi(R){
+  const U=begin(R),W=U.W;ground(W,10,5,tiles('#dfe9ec','#cfdde2','#b4c6cd'));walls(U,0xeef3ee,0x5fa8a0);
+  for(const x of [-3.2,-1.1,1.1,3.2])bookcase(U.walls.back,x,-3.76,2.0,1.9);
+  const s=sign(2.6,0.42,L('KOPERASI SEKOLAH','SCHOOL SHOP'),'#0f7f77');at(s,0,2.6,-3.97);U.walls.back.add(s);
+  const c=U.counter=grp(W,0,0,-2.05);box(6.2,0.78,0.62,m.wood,c,[0,0.39,0]);box(6.4,0.05,0.74,m.white,c,[0,0.8,0]);box(6.2,0.1,0.02,m.teal,c,[0,0.62,0.32],null,false);
+  W.add(at(P.plant(false),4.5,0,-2.9));W.add(at(P.plant(false),-4.5,0,-2.9));
+  return U;
+}
+// school garden: open grass with a hedge, a water tank and a scarecrow; the middle is free for vegetable beds
+function kebun(R){
+  const U=begin(R,0xbfe6f7),W=U.W;ground(W,40,14,grass);
+  const pl=ground(W,9.6,5,(x)=>{x.fillStyle='#c9a77a';x.fillRect(0,0,256,256);for(let i=0;i<70;i++){x.fillStyle=i%2?'#bd9a6c':'#d4b48a';x.fillRect((i*61)%256,(i*83)%256,10,5);}});pl.position.set(0,0.006,0.5);pl.scale.y=0.72;
+  for(let x=-8;x<=8;x+=1)box(0.07,0.8,0.07,m.white,W,[x,0.4,-4.4]);box(16.4,0.07,0.05,m.white,W,[0,0.65,-4.4]);box(16.4,0.07,0.05,m.white,W,[0,0.35,-4.4]);
+  tree(W,-5.6,-3.2,1.2);tree(W,6.2,-3.4,1.3);tree(W,-7.6,-5.4,1.4);tree(W,2.6,-6,1.3);
+  const s=sign(2.1,0.42,L('KEBUN SEKOLAH','SCHOOL GARDEN'),'#3d7a3a'),b=grp(W,0,0,-3.6);for(const a of [-0.9,0.9])box(0.08,1.3,0.08,m.woodD,b,[a,0.65,0]);at(s,0,1.25,0.06);b.add(s);
+  const t=grp(W,3.9,0,-2.8);part(new THREE.CylinderGeometry(0.5,0.5,1.1,28),m.teal,t,[0,0.75,0]);part(new THREE.CylinderGeometry(0.16,0.5,0.2,28),m.teal,t,[0,1.4,0]);for(const a of [-0.3,0.3])box(0.12,0.22,0.6,m.woodD,t,[a,0.1,0]);box(0.06,0.06,0.2,m.metal,t,[0,0.35,0.55]);
+  const o=U.scarecrow=grp(W,-3.7,0,-2.6,0.25);box(0.07,1.5,0.07,m.woodD,o,[0,0.75,0]);box(1.2,0.06,0.06,m.woodD,o,[0,1.05,0]);box(0.5,0.55,0.18,m.blue,o,[0,0.9,0.02]);for(const a of [-1,1])box(0.36,0.16,0.14,m.blue,o,[a*0.4,1.06,0.02]);
+  part(new THREE.SphereGeometry(0.2,20,14),m.card,o,[0,1.42,0]);part(new THREE.CylinderGeometry(0.34,0.36,0.03,24),m.yellow,o,[0,1.55,0]);part(new THREE.ConeGeometry(0.2,0.26,20),m.yellow,o,[0,1.68,0]);
+  return U;
+}
+// science lab: a workbench with bottles and a microscope across the back; the middle of the room is free
+function lab(R){
+  const U=begin(R),W=U.W;ground(W,10,5,tiles('#e9edf2','#dbe2ea','#c0cad4'));walls(U,0xf1f4f8,0xa995cc);
+  const c=U.bench=grp(W,0,0,-3.45);box(8.6,0.74,0.62,m.white,c,[0,0.37,0]);box(8.8,0.05,0.74,m.dark,c,[0,0.765,0]);for(let i=0;i<8;i++)box(0.02,0.6,0.02,m.grey,c,[-3.75+i*1.07,0.37,0.315],null,false);
+  const flask=(x,mt)=>{const g=grp(c,x,0.79,0);part(lathe([[0,0],[0.17,0],[0.18,0.03],[0.06,0.26],[0.06,0.38],[0.075,0.39]],24),m.glass,g);part(lathe([[0,0.01],[0.155,0.01],[0.1,0.16],[0,0.16]],24),mt,g);};
+  flask(-3.6,m.red);flask(-3.1,m.green);flask(-2.6,m.blue);
+  const r=grp(c,-1.75,0.79,0);box(0.7,0.04,0.16,m.wood,r,[0,0.2,0]);box(0.7,0.04,0.16,m.wood,r,[0,0.02,0]);[m.purple,m.yellow,m.teal,m.orange].forEach((mt,i)=>part(new THREE.CylinderGeometry(0.04,0.04,0.34,14),mt,r,[-0.24+i*0.16,0.2,0]));
+  const s=grp(c,2.2,0.79,0);box(0.3,0.05,0.34,m.dark,s,[0,0.03,0]);box(0.07,0.42,0.08,m.dark,s,[0,0.25,-0.12]);part(new THREE.CylinderGeometry(0.05,0.05,0.3,16),mat.steel,s,[0,0.42,0.02],[0.35,0,0]);box(0.2,0.03,0.18,mat.steel,s,[0,0.19,0.04]);
+  const gl=grp(c,3.4,0.79,0);part(new THREE.SphereGeometry(0.2,24,16),mat.water.clone(),gl,[0,0.32,0]).material.opacity=1;for(const [a,b] of [[0.3,0.1],[2.2,-0.2],[4.2,0.3]])part(ell(0.09,0.07,0.03,12,8),m.green,gl,[Math.sin(a)*0.18,0.32+b*0.3,Math.cos(a)*0.18],[0,a,0],false);part(new THREE.CylinderGeometry(0.03,0.12,0.12,18),m.gold,gl,[0,0.06,0]);
+  const sg=sign(2.1,0.42,L('LAB IPAS','SCIENCE LAB'),'#5b3d82');at(sg,0,2.55,-3.97);U.walls.back.add(sg);
+  const q=sign(1.9,0.5,L('Tertib · Teliti · Aman','Calm · Careful · Safe'),'#fff7d6','#5b3d82');at(q,0,1.85,-3.97);U.walls.back.add(q);
+  return U;
+}
+// kitchen: a worktop along the back wall, its top at y 0.83, free for x -2.2..3.3; the middle of the room is free
+function dapur(R){
+  const U=begin(R),W=U.W;ground(W,10,5,tiles('#f4ead8','#ead9bd','#d9c4a0'));walls(U,0xfff3df,0x9ccdb8,[0.6]);
+  const c=U.counter=grp(W,0,0,-3.35);box(8.8,0.78,0.9,mat.cream,c,[0,0.39,0]);box(9,0.05,1,m.woodD,c,[0,0.805,0]);for(let i=0;i<8;i++){box(0.02,0.62,0.02,mat.stone,c,[-3.85+i*1.1,0.39,0.455],null,false);box(0.16,0.03,0.03,m.metal,c,[-3.3+i*1.1,0.62,0.46],null,false);}
+  box(8.8,0.5,0.02,mat.sky,U.walls.back,[0,1.1,-3.985],null,false);for(const x of [-2.9,2.2]){box(2.2,0.75,0.4,m.wood,U.walls.back,[x,2.2,-3.8]);box(0.02,0.7,0.01,m.woodD,U.walls.back,[x,2.2,-3.595],null,false);for(const s of [-1,1])box(0.03,0.14,0.03,m.metal,U.walls.back,[x+s*0.1,2.1,-3.585],null,false);}
+  box(0.9,0.02,0.5,mat.steel,c,[0.95,0.835,0.02],null,false);box(0.76,0.02,0.38,m.grey,c,[0.95,0.84,0.02],null,false);part(new THREE.TorusGeometry(0.14,0.025,8,18,PI),m.metal,c,[0.95,1.02,-0.12],[0,PI/2,0]);box(0.04,0.2,0.04,m.metal,c,[0.95,0.92,-0.26]);
+  const f=grp(W,-3.95,0,-3.3);box(1.05,2.1,0.95,mat.steel,f,[0,1.05,0]);box(1.06,0.02,0.96,m.grey,f,[0,1.35,0],null,false);for(const y of [1.0,1.65])box(0.04,0.35,0.04,m.dark,f,[0.4,y,0.49]);
+  const s=sign(1.7,0.42,L('Dapur Sehat','Healthy Kitchen'),'#fff7d6','#9c3a5b');at(s,-0.35,2.45,-3.97);U.walls.back.add(s);
+  return U;
+}
+// living room in the daytime: bright windows, a round rug; things with a plug can stand along the walls
+function keluarga(R){
+  const U=begin(R),W=U.W;ground(W,10,5,planks('#e2bd8c','#d8ae7a','#c2955f'));walls(U,0xfdf1e2,0xb8cfa8,[-2.4,0.9]);
+  part(new THREE.CylinderGeometry(1.95,1.95,0.015,48),mat.quiltD,W,[-0.2,0.008,0.3],null,false);part(new THREE.CylinderGeometry(1.75,1.75,0.02,48),mat.quilt,W,[-0.2,0.01,0.3],null,false);
+  for(const [x,z,mt] of [[0.95,-0.45,m.yellow],[-1.5,0.75,m.pink]])part(ell(0.34,0.12,0.34),mt,W,[x,0.12,z]);
+  for(const x of [-0.95,0.95]){const w=grp(U.walls.back,x,2.15,-3.98);box(1.5,1.0,0.05,m.frame,w);box(1.38,0.88,0.02,mat.sky,w,[0,0,0.02],null,false);part(new THREE.SphereGeometry(0.14,18,12),mat.lampOn,w,[0.35,0.18,0.02],null,false).scale.z=0.1;box(0.05,0.95,0.06,m.frame,w);for(const s of [-1,1])box(0.2,1.12,0.07,mat.rug,w,[s*0.74,-0.02,0.04]);}
+  const fr=sign(1.3,0.42,L('Keluargaku','My Family'),'#e8f1ff','#1d4f91');at(fr,-3.2,2.2,-3.97);U.walls.back.add(fr);const ck=P.clock();at(ck,3.1,2.25,-3.97);U.walls.back.add(ck);W.add(at(P.plant(false),4.5,0,-3.3));
+  return U;
+}
+// back yard with two washing lines; the front is free
+function jemuran(R){
+  const U=begin(R,0xb5e2f6),W=U.W;ground(W,40,14,grass);const pv=ground(W,9.6,5,tiles('#d9d4c9','#cfc9bc','#b9b2a3'));pv.position.set(0,0.006,0.9);
+  const h=grp(W,0,0,-5.6);box(9.5,2.7,1.2,mat.cream,h,[0,1.35,0]);box(10.2,0.16,1.9,mat.roof,h,[0,2.78,0.15],[0.16,0,0]);box(0.95,1.95,0.06,m.door,h,[-3.1,0.98,0.6]);for(const x of [0.2,2.9]){box(1.5,1.0,0.06,m.frame,h,[x,1.5,0.6]);box(1.36,0.86,0.02,mat.sky,h,[x,1.5,0.64],null,false);}
+  for(const x of [-6.8,6.9])tree(W,x,-4.4,1.3);
+  const ln=U.line=grp(W,0,0,-3.3);for(const x of [-4,4]){box(0.1,1.95,0.1,m.woodD,ln,[x,0.97,0]);box(0.08,0.08,0.7,m.woodD,ln,[x,1.9,0]);}for(const z of [-0.25,0.25])box(8,0.02,0.02,m.white,ln,[0,1.92,z],null,false);
+  [[-3.1,0.8,m.teal],[-1.75,1.1,m.white],[-0.3,0.75,m.yellow],[1.05,1.1,mat.quilt],[2.6,0.85,m.pink]].forEach(([x,w,mt],i)=>{const g=grp(ln,x,1.92,i%2?-0.25:0.25);box(w,0.85,0.03,mt,g,[0,-0.42,0]);for(const s of [-1,1])box(0.05,0.13,0.06,m.wood,g,[s*w*0.38,0,0]);U.tick((dt,t)=>{g.rotation.x=Math.sin(t*1.4+i)*0.1;});});
+  const sg=sign(1.7,0.4,L('Halaman Belakang','Back Yard'),'#fff7d6','#9c3a5b');at(sg,-1.5,1.72,0.62);h.add(sg);
+  return U;
+}
 // walk a character to x,z; apps from before K.walk just put it there
 const walk=(c,x,z,o={})=>{if(K.walk)return K.walk(c,{x,z},o);c.position.x=x;c.position.z=z;if(o.face!=null)c.rotation.y=o.face;if(o.pose)c.userData.pose=o.pose;return Promise.resolve();};
-K.tempat={walk,begin,perpus,kantin,halaman,rumah,lapangan,items:I,sign,table,bench,tree,bookcase,binOf,mat,esc};
+K.tempat={walk,begin,perpus,kantin,halaman,rumah,lapangan,koperasi,kebun,lab,dapur,keluarga,jemuran,items:I,sign,table,bench,tree,bookcase,binOf,mat,esc};
 })();

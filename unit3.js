@@ -1,4 +1,4 @@
-/* Episode pack: Unit 3 "Mandiri & Disiplin" (Episode 9-13; their ids stay ep5-ep9 so that saved scores are kept): logic puzzles in five places, each about one good habit.
+/* Episode pack: Unit 3 "Mandiri & Disiplin" (Episode 7-9) and Unit 8 of part 2, made in bagian2.js (Episode 21-22); their ids stay ep5-ep9 so that saved scores are kept: logic puzzles in five places, each about one good habit.
    Needs tempat.js (places, labels, cards) listed before it in index.json.
    Puzzles are made at random by K.teka, which only returns puzzles with exactly one answer (checked by test/teka.mjs). */
 (function(){
@@ -85,7 +85,7 @@ K.addPack({
   episodes:[
   /* ---- 9: library, patterns ---- */
   {
-    id:'ep5',unit:'u3',no:9,title:{id:'Rak Buku Berpola',en:'Pattern Shelves'},color:CO,shade:SH,icon:'abc',
+    id:'ep5',unit:'u3',no:7,title:{id:'Rak Buku Berpola',en:'Pattern Shelves'},color:CO,shade:SH,icon:'abc',
     blurb:{id:'Di perpustakaan: lengkapi pola buku di rak',en:'In the library: complete the book patterns'},time:150,max:620,
     goal:{id:'Selesai membaca, buku harus dikembalikan ke tempatnya. Setiap rak di perpustakaan punya pola. Amati polanya, lalu isi tempat yang kosong dengan buku yang tepat!',
           en:'When you finish reading, put the books back where they belong. Every shelf in the library has a pattern. Look closely, then fill the gaps with the right books!'},
@@ -124,7 +124,7 @@ K.addPack({
   },
   /* ---- 10: canteen, order from clues ---- */
   {
-    id:'ep6',unit:'u3',no:10,title:{id:'Antre di Kantin',en:'Line Up at the Canteen'},color:CO,shade:SH,icon:'people',
+    id:'ep6',unit:'u3',no:8,title:{id:'Antre di Kantin',en:'Line Up at the Canteen'},color:CO,shade:SH,icon:'people',
     blurb:{id:'Di kantin: cuci tangan, antre, dan pilah sampah',en:'At the canteen: wash hands, line up, sort the rubbish'},time:240,max:780,
     goal:{id:'Waktunya istirahat! Ajak 5 anak mencuci tangan bergantian di wastafel, satu per satu. Lalu bantu mereka antre dengan urutan yang benar memakai petunjuk. Setelah makan, pilah sampahnya.',
           en:'Break time! Take the 5 children to the sink to wash their hands, one at a time. Then use the clues to line them up in the right order. After eating, sort the rubbish.'},
@@ -214,7 +214,7 @@ K.addPack({
   },
   /* ---- 11: school yard, who is not honest? ---- */
   {
-    id:'ep7',unit:'u3',no:11,title:{id:'Berani Jujur',en:'Brave and Honest'},color:CO,shade:SH,icon:'chat',
+    id:'ep7',unit:'u3',no:9,title:{id:'Berani Jujur',en:'Brave and Honest'},color:CO,shade:SH,icon:'chat',
     blurb:{id:'Di halaman sekolah: satu saksi tidak jujur',en:'In the school yard: one witness is not honest'},time:240,max:760,
     goal:{id:'Ada 3 kejadian di halaman sekolah. Dengarkan semua anak, tetapi hati-hati: di setiap kejadian, tepat satu anak tidak jujur. Temukan jawabannya dengan berpikir!',
           en:'Three things happened in the school yard. Listen to every child, but be careful: each time, exactly one child is not honest. Think it through to find the answer!'},
@@ -285,7 +285,7 @@ K.addPack({
   },
   /* ---- 12: home, if-then rules ---- */
   {
-    id:'ep8',unit:'u3',no:12,title:{id:'Siapkan Tas Sendiri',en:'Pack Your Own Bag'},color:CO,shade:SH,icon:'home',
+    id:'ep8',unit:'u8',no:21,title:{id:'Siapkan Tas Sendiri',en:'Pack Your Own Bag'},color:CO,shade:SH,icon:'home',
     blurb:{id:'Di rumah: isi tas sesuai jadwal dan cuaca',en:'At home: pack by the timetable and the weather'},time:210,max:760,
     goal:{id:'Anak mandiri menyiapkan keperluannya sendiri! Rapikan tempat tidur, isi tas untuk 3 hari sesuai jadwal dan aturannya, lalu matikan lampu sebelum berangkat.',
           en:'Independent children get their own things ready! Make the bed, pack the bag for 3 days by the timetable and the rules, then turn off the lamp before you leave.'},
@@ -347,7 +347,7 @@ K.addPack({
   },
   /* ---- 13: sports field, boss ---- */
   {
-    id:'ep9',unit:'u3',no:13,title:{id:'Kode Gudang Olahraga',en:'The Sports Shed Code'},color:CO,shade:SH,icon:'lock',
+    id:'ep9',unit:'u8',no:22,title:{id:'Kode Gudang Olahraga',en:'The Sports Shed Code'},color:CO,shade:SH,icon:'lock',
     blurb:{id:'Di lapangan: pecahkan kode, lalu simpan alatnya',en:'On the field: crack the code and put things away'},time:270,max:880,
     goal:{id:'Olahraga selesai, tetapi gudangnya terkunci! Cari 3 kartu petunjuk di lapangan, pecahkan kodenya, lalu simpan kembali kerucut ke gudang.',
           en:'Sports class is over, but the shed is locked! Find 3 clue cards on the field, crack the code, then put the cones back in the shed.'},
