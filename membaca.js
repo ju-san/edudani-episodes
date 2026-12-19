@@ -100,7 +100,7 @@ const tx=p=>L(p[0],p[1]);
 const li=(mark,text,cls='')=>`<li class="${cls}"><b>${mark}</b><span>${esc(text)}</span></li>`;
 const para=t=>`<p>${esc(t)}</p>`;
 const put=(U,o,x,y,z,ry=0)=>{o.position.set(x,y,z);o.rotation.y=ry;U.W.add(o);return o;};
-function kid(U,id,name,color,x,z,ry=0){const c=K.makeChar(id,'diri');put(U,c,x,0,z,ry);K.snapPose(c);if(name)U.tag(c,name,{dy:1.22,color});return c;}
+function kid(U,id,name,color,x,z,ry=0){const c=K.makeChar(id,'diri');put(U,c,x,0,z,ry);K.snapPose(c);if(name){c.userData.nm=name;U.tag(c,name,{dy:1.22,color});}return c;} // nm: a named child keeps its own look (not the player's accessories)
 const wave=(U,c,ms=2200)=>{c.userData.pose='lambai';U.after(ms,()=>{if(c.userData.pose==='lambai')c.userData.pose='diri';});};
 const KIDS=[['murL','Budi','#2f6ea8'],['murJ','Sari','#d7262e'],['murL','Umar','#3d9a62'],['murJ2','Aisyah','#7a55a8']];
 const CO='#3fa5f5',SH='#1f7fd1',ABC=['A','B','C','D'],MATS=[m.red,m.blue,m.green,m.purple];
