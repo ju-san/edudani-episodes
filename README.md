@@ -6,6 +6,9 @@ Folder ini berisi paket episode yang diunduh aplikasi dari internet. Isinya **ti
 
 - `index.json`: daftar paket dan nomor versinya.
 - `unit2.js`: contoh paket berisi Unit 2 "Gemar Membaca" dengan Episode 4 "Ayo Membaca".
+- `tempat.js`: lokasi di luar kelas yang bisa dipakai semua paket. Harus ditulis **sebelum** unit yang memakainya di `"files"`.
+- `unit3.js`: Unit 3 "Mandiri & Disiplin" (Episode 5-9): perpustakaan, kantin, halaman sekolah, rumah, dan lapangan.
+- `test/teka.mjs`: memeriksa bahwa setiap teka-teki acak di `unit3.js` punya tepat satu jawaban. Jalankan dengan `node test/teka.mjs`. Tidak diunduh aplikasi.
 
 ## Hosting yang dipakai
 
@@ -33,6 +36,19 @@ Folder ini berisi paket episode yang diunduh aplikasi dari internet. Isinya **ti
    GitHub Pages memperbarui situs dalam sekitar 1 menit.
 
 Aplikasi mengecek server setiap kali beranda dibuka, paling sering 30 menit sekali, atau saat tombol **Lainnya → Cek episode baru** ditekan. Episode yang sudah diunduh tersimpan di HP dan tetap bisa dimainkan tanpa internet.
+
+## Memakai lokasi di luar kelas
+
+Di awal `build(G,R)`, panggil salah satu lokasi. Ruang kelas dikosongkan dan diganti:
+
+```js
+const U=K.tempat.kantin(R); // atau perpus, halaman, rumah, lapangan
+U.view(4.4,0.3,2.2);        // dekatkan kamera: setengah lebar adegan, geser (HP mendatar), geser (HP tegak)
+const card=U.card('Petunjuk');   // kartu berisi petunjuk atau tombol
+U.tag(benda,'Nama');        // label yang mengikuti benda
+```
+
+Daftar lengkap fungsinya ada di komentar paling atas `tempat.js`. Barang siap pakai ada di `K.tempat.items`, misalnya `bottle`, `umbrella`, `shirt`, dan `cone`.
 
 ## Catatan
 

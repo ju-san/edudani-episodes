@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "minApp": 1,
-  "files": ["unit2.js"]
+  "files": ["unit2.js", "tempat.js", "unit3.js"]
 }
