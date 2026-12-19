@@ -148,9 +148,9 @@ K.addPack({
           U.water.visible=true;K.sfx('rub');U.after(600,()=>K.sfx('rub'));U.after(1200,()=>K.sfx('rub'));
           U.after(1700,()=>{
             U.water.visible=false;busy=null;clean.add(c);const t=c.userData.tag;t.el.textContent=c.userData.nm+' ✓';t.w=0;
-            G.done('cuci',V(-3.7,1.5,0.35));const h=c.userData.drag.home;
-            if(!locked&&!G.drag.includes(c))G.drag.push(c); // can be picked up again while walking back
-            T.walk(c,h.x,h.z,{face:0,pose:'diri',speed:1.7});
+            G.done('cuci',V(-3.7,1.5,0.35));const d=c.userData.drag;if(!d||locked)return;
+            if(!G.drag.includes(c))G.drag.push(c); // can be picked up again while walking back
+            T.walk(c,d.home.x,d.home.z,{face:0,pose:'diri',speed:1.7});
           });
           return true;}};
       G.zone(sinkZ);
@@ -190,7 +190,7 @@ K.addPack({
       slots.forEach(s=>G.zone({kinds:['anak'],pos:V(s.x,0,s.z),r:0.6,label:'',wrong:{anak:L('Cuci tangan dulu di wastafel, baru antre.','Wash hands at the sink first, then line up.')},
         accept(c){
           if(!clean.has(c))return false;
-          leave(c);const o=s.kid;if(o){leave(o);const f=o.position.clone(),h=o.userData.drag.home;K.tween(350,k=>o.position.lerpVectors(f,h,k));}
+          leave(c);const o=s.kid;if(o){leave(o);const d=o.userData.drag;if(d){const f=o.position.clone(),h=d.home;K.tween(350,k=>o.position.lerpVectors(f,h,k));}} // the one standing there goes back
           s.kid=c;c.userData.slot=s;c.position.set(s.x,0,s.z);c.rotation.y=PI/2;K.sfx('drop');update();return true;}}));
       U.tick(()=>{if(locked)return;for(const c of kids){if(c.position.y>0.05&&K.stopWalk)K.stopWalk(c);if(c.userData.slot&&c.position.y>0.1){leave(c);update();}}}); // lifted: stop walking, leave the line
       update();
