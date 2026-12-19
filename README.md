@@ -7,7 +7,8 @@ Folder ini berisi paket episode yang diunduh aplikasi dari internet. Isinya **ti
 - `index.json`: daftar paket dan nomor versinya.
 - `unit2.js`: contoh paket berisi Unit 2 "Gemar Membaca" dengan Episode 4 "Ayo Membaca".
 - `tempat.js`: lokasi di luar kelas yang bisa dipakai semua paket. Harus ditulis **sebelum** unit yang memakainya di `"files"`.
-- `unit3.js`: Unit 3 "Mandiri & Disiplin" (Episode 5-9): perpustakaan, kantin, halaman sekolah, rumah, dan lapangan.
+- `membaca.js`: Episode 5-8 untuk Unit 2 (`ep4b`-`ep4e`): mencocokkan judul dan daftar isi, menyusun cerita, teka-teki, serta berita dengan fakta dan pendapat.
+- `unit3.js`: Unit 3 "Mandiri & Disiplin" (Episode 9-13, `id` tetap `ep5`-`ep9` supaya nilai pemain tidak hilang): perpustakaan, kantin, halaman sekolah, rumah, dan lapangan.
 - `test/teka.mjs`: memeriksa bahwa setiap teka-teki acak di `unit3.js` punya tepat satu jawaban. Jalankan dengan `node test/teka.mjs`. Tidak diunduh aplikasi.
 
 ## Hosting yang dipakai
@@ -49,6 +50,10 @@ U.tag(benda,'Nama');        // label yang mengikuti benda
 ```
 
 Daftar lengkap fungsinya ada di komentar paling atas `tempat.js`. Barang siap pakai ada di `K.tempat.items`, misalnya `bottle`, `umbrella`, `shirt`, dan `cone`.
+
+## Menambah bacaan
+
+Semua bacaan Episode 5-8 ada di bagian atas `membaca.js` (buku, cerita, teka-teki, kata, berita), ditulis sebagai `['Indonesia','English']`. Pada daftar jawaban, yang **pertama** adalah jawaban benar; urutannya diacak saat dimainkan. Setelah menambah bacaan, jalankan `node test/membaca.mjs`.
 
 ## Catatan
 

@@ -9,10 +9,12 @@
    U.wrong(G,n,pos)      take n points off and show it
    U.view(halfWidth,z,up) move the camera closer so that x ±halfWidth fills the screen; z / up: look further to the
                          front (landscape / upright phone, where a higher `up` keeps the scene above the card)
-   U.hop(obj)            a little jump */
+   U.hop(obj)            a little jump
+   K.tempat.walk(char,x,z,{speed,face,pose})  walk there (apps without walking: jump there); returns a Promise */
 (function(){
 const {P,m,PI,V}=K.kit,L=K.kit.L||((id)=>id);
 const {box,part,ell,lathe,M}=K;
+const DIM=0.78; // how much softer the light is outside the classroom
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const at=(o,x,y,z,ry=0)=>{o.position.set(x,y,z);o.rotation.y=ry;return o;};
 const grp=(parent,x=0,y=0,z=0,ry=0)=>{const g=at(new THREE.Group(),x,y,z,ry);if(parent)parent.add(g);return g;};
@@ -50,7 +52,7 @@ body:not(.playing) .epx{display:none}
 .epx .bd .wheels button{min-height:40px;width:54px;padding:0;background:#1d4f91;box-shadow:0 3px 0 #123461;font-size:16px}
 .epx .bd .wheels output{font-size:30px;width:54px;text-align:center;border:2px solid #d4d9de;border-radius:10px;padding:5px 0;box-sizing:border-box}
 @media (orientation:portrait),(max-height:460px){.epx .tg{font-size:11px;padding:3px 7px}.epx .tg.big{font-size:15px;padding:3px 8px}.epx .tg.q{font-size:14px;padding:3px 9px}}
-@media (orientation:portrait){.epx .cd{top:auto;bottom:calc(70px + var(--sa-bottom,0px));inset-inline:calc(10px + var(--sa-left,0px)) calc(10px + var(--sa-right,0px));width:auto;max-height:40%}}
+@media (orientation:portrait){.epx .cd{top:auto;bottom:calc(70px + var(--sa-bottom,0px));inset-inline:calc(10px + var(--sa-left,0px)) calc(10px + var(--sa-right,0px));width:auto;max-height:40%}.epx .cd.tall{max-height:50%}}
 @media (max-height:460px){.epx .cd{top:calc(56px + var(--sa-top,0px));max-height:calc(100% - 66px)}.epx .bd{font-size:13px}.epx .cd>button{min-height:38px;font-size:14px}}
 @media (prefers-reduced-motion:reduce){.epx .cd>button i{transition:none}}`;
 {let st=document.getElementById('epxCss');if(!st){st=document.createElement('style');st.id='epxCss';document.head.appendChild(st);}st.textContent=CSS;}
@@ -62,11 +64,15 @@ function begin(R,sky){
   K.walls={left:grp(W),right:grp(W),back:grp(W)};K.lamps=[];
   const oldSky=K.scene.background;if(sky!=null)K.scene.background=new THREE.Color(sky);
   const root=document.createElement('div');root.className='epx';document.body.appendChild(root);
-  const tags=[],ticks=[],tmp=new THREE.Vector3();let half=4.5;
+  const tags=[],ticks=[],tmp=new THREE.Vector3();let half=4.5,fr=0;
+  // softer light than the classroom: weaker lights and reflections while a place is shown (undone in clean)
+  const lights=[];K.scene.traverse(o=>{if(o.isDirectionalLight||o.isHemisphereLight){lights.push([o,o.intensity]);o.intensity*=DIM;}});
+  const dimmed=new Map(),dim=()=>W.traverse(o=>{if(!o.isMesh)return;for(const mt of [].concat(o.material))if(mt&&typeof mt.envMapIntensity==='number'&&!dimmed.has(mt)){dimmed.set(mt,mt.envMapIntensity);mt.envMapIntensity*=DIM;}});
   const alive=()=>K.world===W;
   const shown=o=>{while(o&&o!==W){if(!o.visible)return false;o=o.parent;}return !!o;};
   const frame=(dt,t)=>{
     if(!alive()){clean();return;}
+    if(fr++%30===0)dim(); // also things added later
     for(const f of ticks)f(dt,t);
     for(const g of tags){
       const ok=shown(g.obj);let p=null;
@@ -76,7 +82,7 @@ function begin(R,sky){
       g.el.style.transform=`translate(${x.toFixed(1)}px,${p.y.toFixed(1)}px) translate(-50%,${g.below?'15%':'-100%'})`;
     }
   };
-  function clean(){K.tickers.delete(frame);root.remove();K.scene.background=oldSky;if(K.epxClean===clean)K.epxClean=null;}
+  function clean(){K.tickers.delete(frame);root.remove();K.scene.background=oldSky;lights.forEach(([o,i])=>{o.intensity=i;});dimmed.forEach((v,mt)=>{mt.envMapIntensity=v;});if(K.epxClean===clean)K.epxClean=null;}
   K.epxClean=clean;K.tickers.add(frame);
   return {
     W,walls:K.walls,alive,
@@ -175,7 +181,7 @@ function perpus(R){
 }
 // canteen: food stall on the right, sink on the left, tables at the back
 function kantin(R){
-  const U=begin(R),W=U.W;ground(W,10,5,tiles('#fbe9cf','#f6d9ae','#e6c391'));walls(U,0xfff2dc,0xf0a35e);
+  const U=begin(R),W=U.W;ground(W,10,5,tiles('#efdcbf','#e6c99c','#d4b07d'));walls(U,0xf6e6cc,0xe8975a);
   const st=grp(W,3.6,0,0);U.stall=st; // the customers come from the left
   box(0.75,0.78,3.0,m.wood,st,[0,0.39,0]);box(0.9,0.05,3.1,m.white,st,[0,0.8,0]);
   for(const z of [-1.5,0.1])box(0.06,2.1,0.06,m.woodD,st,[-0.4,1.05,z]); // the awning covers the back half, so the cook stays in view
@@ -248,5 +254,7 @@ function lapangan(R){
   U.openShed=()=>{lk.visible=false;return K.tween(900,k=>{dl.rotation.y=-1.9*k;dr.rotation.y=1.9*k;});};
   return U;
 }
-K.tempat={begin,perpus,kantin,halaman,rumah,lapangan,items:I,sign,table,bench,tree,bookcase,binOf,mat,esc};
+// walk a character to x,z; apps from before K.walk just put it there
+const walk=(c,x,z,o={})=>{if(K.walk)return K.walk(c,{x,z},o);c.position.x=x;c.position.z=z;if(o.face!=null)c.rotation.y=o.face;if(o.pose)c.userData.pose=o.pose;return Promise.resolve();};
+K.tempat={walk,begin,perpus,kantin,halaman,rumah,lapangan,items:I,sign,table,bench,tree,bookcase,binOf,mat,esc};
 })();

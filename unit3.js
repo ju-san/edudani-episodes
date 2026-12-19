@@ -1,4 +1,4 @@
-/* Episode pack: Unit 3 "Mandiri & Disiplin" (Episode 5-9): logic puzzles in five places, each about one good habit.
+/* Episode pack: Unit 3 "Mandiri & Disiplin" (Episode 9-13; their ids stay ep5-ep9 so that saved scores are kept): logic puzzles in five places, each about one good habit.
    Needs tempat.js (places, labels, cards) listed before it in index.json.
    Puzzles are made at random by K.teka, which only returns puzzles with exactly one answer (checked by test/teka.mjs). */
 (function(){
@@ -74,7 +74,7 @@ const li=(mark,text,cls='')=>`<li class="${cls}"><b>${mark}</b><span>${esc(text)
 const para=t=>`<p>${esc(t)}</p>`;
 const put=(U,o,x,y,z,ry=0)=>{o.position.set(x,y,z);o.rotation.y=ry;U.W.add(o);return o;};
 function kid(U,id,name,color,x,z,ry=0,pose='diri'){
-  const c=K.makeChar(id,pose);put(U,c,x,0,z,ry);K.snapPose(c);if(name)U.tag(c,name,{dy:1.22,color});return c;
+  const c=K.makeChar(id,pose);put(U,c,x,0,z,ry);K.snapPose(c);if(name){c.userData.nm=name;c.userData.tag=U.tag(c,name,{dy:1.22,color});}return c;
 }
 const wave=(U,c,ms=2200)=>{c.userData.pose='lambai';U.after(ms,()=>{if(c.userData.pose==='lambai')c.userData.pose='diri';});};
 const KIDS=[['murL','Budi','#2f6ea8'],['murJ','Sari','#d7262e'],['murL','Umar','#3d9a62'],['murJ2','Aisyah','#7a55a8'],['murJ','Dina','#e98a2c']];
@@ -83,9 +83,9 @@ const CO='#ef6a2e',SH='#c44f1a';
 K.addPack({
   units:[{id:'u3',premium:true,title:{id:'Mandiri & Disiplin',en:'On My Own'},color:CO,shade:SH}],
   episodes:[
-  /* ---- 5: library, patterns ---- */
+  /* ---- 9: library, patterns ---- */
   {
-    id:'ep5',unit:'u3',no:5,title:{id:'Rak Buku Berpola',en:'Pattern Shelves'},color:CO,shade:SH,icon:'abc',
+    id:'ep5',unit:'u3',no:9,title:{id:'Rak Buku Berpola',en:'Pattern Shelves'},color:CO,shade:SH,icon:'abc',
     blurb:{id:'Di perpustakaan: lengkapi pola buku di rak',en:'In the library: complete the book patterns'},time:150,max:620,
     goal:{id:'Selesai membaca, buku harus dikembalikan ke tempatnya. Setiap rak di perpustakaan punya pola. Amati polanya, lalu isi tempat yang kosong dengan buku yang tepat!',
           en:'When you finish reading, put the books back where they belong. Every shelf in the library has a pattern. Look closely, then fill the gaps with the right books!'},
@@ -122,24 +122,38 @@ K.addPack({
       pool.forEach((c,i)=>{const b=put(U,book(c),x0+i*0.7,0,2.55+(i%2)*0.18);b.userData.c=c;G.draggable(b,'buku');});
     }
   },
-  /* ---- 6: canteen, order from clues ---- */
+  /* ---- 10: canteen, order from clues ---- */
   {
-    id:'ep6',unit:'u3',no:6,title:{id:'Antre di Kantin',en:'Line Up at the Canteen'},color:CO,shade:SH,icon:'people',
-    blurb:{id:'Di kantin: cuci tangan, antre, dan pilah sampah',en:'At the canteen: wash hands, line up, sort the rubbish'},time:220,max:780,
-    goal:{id:'Waktunya istirahat! Cuci tangan dulu, lalu bantu 5 anak antre dengan urutan yang benar memakai petunjuk. Setelah makan, pilah sampahnya.',
-          en:'Break time! Wash hands first, then use the clues to help 5 children line up in the right order. After eating, sort the rubbish.'},
-    how:{id:'Ketuk wastafel · seret anak ke nomor antrean · petunjuk yang cocok berubah menjadi hijau',en:'Tap the sink · drag children to the numbers in the queue · clues that fit turn green'},
+    id:'ep6',unit:'u3',no:10,title:{id:'Antre di Kantin',en:'Line Up at the Canteen'},color:CO,shade:SH,icon:'people',
+    blurb:{id:'Di kantin: cuci tangan, antre, dan pilah sampah',en:'At the canteen: wash hands, line up, sort the rubbish'},time:240,max:780,
+    goal:{id:'Waktunya istirahat! Ajak 5 anak mencuci tangan bergantian di wastafel, satu per satu. Lalu bantu mereka antre dengan urutan yang benar memakai petunjuk. Setelah makan, pilah sampahnya.',
+          en:'Break time! Take the 5 children to the sink to wash their hands, one at a time. Then use the clues to line them up in the right order. After eating, sort the rubbish.'},
+    how:{id:'Seret anak ke wastafel satu per satu · seret anak ke nomor antrean · petunjuk yang cocok berubah menjadi hijau',en:'Drag the children to the sink one at a time · drag them to the numbers in the queue · clues that fit turn green'},
     build(G,R){
       const U=T.kantin(R);U.view(4.4,0.3,2.2);
       const ibu=kid(U,'guruP','',0,4.2,0.85,-PI/2);
       G.say(L('Ibu Kantin: "Cuci tangan dulu, lalu antre, ya. Semua pasti dapat giliran!"','Canteen lady: "Wash your hands first, then line up. Everybody gets a turn!"'));
-      G.task('cuci',L('Cuci tangan di wastafel','Wash hands at the sink'),1,50);
+      G.task('cuci',L('Cuci tangan satu per satu','Wash hands one at a time'),5,10);
       G.task('antre',L('Antre sesuai petunjuk','Line up by the clues'),5,80);
       G.task('pilah',L('Pilah sampah setelah makan','Sort the rubbish after eating'),3,50);
 
-      let washed=false,locked=false,warned='';
-      const sinkTag=U.tag(U.sink,L('Wastafel','Sink'),{dy:1.0,color:'#2f9e5b'});
-      G.tappable(U.sink,()=>{if(washed)return;washed=true;G.untap(U.sink);U.water.visible=true;K.sfx('rub');U.after(250,()=>K.sfx('rub'));U.after(2500,()=>{U.water.visible=false;});sinkTag.remove();G.done('cuci',V(-4.3,1.2,0.35));});
+      let locked=false,warned='',busy=null;const clean=new Set();
+      U.tag(U.sink,L('Wastafel','Sink'),{dy:1.0,color:'#2f9e5b'});
+      // one child at a time at the sink; the others wait for their turn
+      const sinkZ={kinds:['anak'],pos:V(-4.0,0,0.35),r:0.85,label:'',wrong:{anak:''},
+        accept(c){
+          if(clean.has(c)){sinkZ.wrong.anak=L(`${c.userData.nm} sudah cuci tangan. Sekarang ajak antre!`,`${c.userData.nm} has washed already. Now take them to the line!`);return false;}
+          if(busy){sinkZ.wrong.anak=L(`Tunggu giliran, ya. ${busy.userData.nm} masih mencuci tangan.`,`Wait for your turn. ${busy.userData.nm} is still washing.`);return false;}
+          busy=c;G.drag=G.drag.filter(o=>o!==c);c.position.set(-3.7,0,0.35);c.rotation.y=-PI/2;c.userData.pose='tunjuk';
+          U.water.visible=true;K.sfx('rub');U.after(600,()=>K.sfx('rub'));U.after(1200,()=>K.sfx('rub'));
+          U.after(1700,()=>{
+            U.water.visible=false;busy=null;clean.add(c);const t=c.userData.tag;t.el.textContent=c.userData.nm+' ✓';t.w=0;
+            G.done('cuci',V(-3.7,1.5,0.35));const h=c.userData.drag.home;
+            if(!locked&&!G.drag.includes(c))G.drag.push(c); // can be picked up again while walking back
+            T.walk(c,h.x,h.z,{face:0,pose:'diri',speed:1.7});
+          });
+          return true;}};
+      G.zone(sinkZ);
 
       const {clues}=teka.antre(5),name=k=>KIDS[k][1];
       const say=([t,a,b,k])=>({
@@ -169,14 +183,16 @@ K.addPack({
         locked=true;G.drag=G.drag.filter(o=>!kids.includes(o));kids.forEach(c=>{delete c.userData.drag;});G.zones.forEach(z=>{z.ring.visible=false;});G.zones.length=0;
         wave(U,ibu,2600);
         slots.forEach((s,i)=>U.after(250+i*380,()=>{U.hop(s.kid);G.done('antre',V(s.x,1.5,s.z));}));
+        const seat=[[-3.2,-2.4],[-2.4,-2.4],[-1.6,-2.4],[-0.45,-2.4],[0.45,-2.4]];
+        slots.forEach((s,i)=>U.after(2600+i*1100,async()=>{const c=s.kid;await T.walk(c,2.85,0.3,{face:PI/2});await new Promise(r=>U.after(500,r));await T.walk(c,2.6,-1.7);await T.walk(c,seat[i][0],seat[i][1],{face:PI});}));
         U.after(2900,cleanup);
       }
       slots.forEach(s=>G.zone({kinds:['anak'],pos:V(s.x,0,s.z),r:0.6,label:'',wrong:{anak:L('Cuci tangan dulu di wastafel, baru antre.','Wash hands at the sink first, then line up.')},
         accept(c){
-          if(!washed)return false;
+          if(!clean.has(c))return false;
           leave(c);const o=s.kid;if(o){leave(o);const f=o.position.clone(),h=o.userData.drag.home;K.tween(350,k=>o.position.lerpVectors(f,h,k));}
           s.kid=c;c.userData.slot=s;c.position.set(s.x,0,s.z);c.rotation.y=PI/2;K.sfx('drop');update();return true;}}));
-      U.tick(()=>{if(locked)return;for(const c of kids)if(c.userData.slot&&c.position.y>0.1){leave(c);update();}}); // lifted out of the line
+      U.tick(()=>{if(locked)return;for(const c of kids){if(c.position.y>0.05&&K.stopWalk)K.stopWalk(c);if(c.userData.slot&&c.position.y>0.1){leave(c);update();}}}); // lifted: stop walking, leave the line
       update();
 
       // after eating: organic or not?
@@ -186,8 +202,8 @@ K.addPack({
         G.say(L('Ibu Kantin: "Selesai makan, jangan lupa buang dan pilah sampahnya sendiri!"','Canteen lady: "Finished eating? Throw away and sort your own rubbish!"'));
         card.title(L('Pilah sampah','Sort the rubbish'));
         card.set(para(L('Organik: sisa makhluk hidup yang bisa membusuk.','Organic: from living things, it rots away.'))+para(L('Anorganik: plastik, kaca, kaleng. Sulit membusuk.','Non-organic: plastic, glass, cans. It does not rot away.')));
-        [[I.peel(),'organik',L('Kulit pisang','Banana peel'),0.9],[I.bottle(),'anorganik',L('Botol plastik','Plastic bottle'),-0.4],[I.leafWrap(),'organik',L('Daun pembungkus','Leaf wrapper'),2.2]].forEach(([o,kd,nm,x])=>{
-          put(U,o,x,0,2.2);o.scale.setScalar(1.3);o.userData.label=U.tag(o,nm,{dy:0.05,below:true});G.draggable(o,kd);});
+        [[I.peel(),'organik',L('Kulit pisang','Banana peel'),1.0,2.75],[I.bottle(),'anorganik',L('Botol plastik','Plastic bottle'),-0.5,2.1],[I.leafWrap(),'organik',L('Daun pembungkus','Leaf wrapper'),2.6,2.1]].forEach(([o,kd,nm,x,z])=>{
+          put(U,o,x,0,z);o.scale.setScalar(1.3);o.userData.label=U.tag(o,nm,{dy:0.05,below:true});G.draggable(o,kd);});
         const bin=(b,kd,bad,msg)=>G.zone({kinds:['organik','anorganik'],pos:b.position.clone(),r:0.6,label:'',wrong:{[bad]:msg},
           accept(o){if(o.userData.drag.kind!==kd){U.wrong(G,20,b.position.clone().setY(1));return false;}
             o.userData.label.remove();G.settle(o,b.position.clone().setY(0.35),0,0.6,()=>{o.visible=false;});G.done('pilah',b.position.clone().setY(1));return true;}});
@@ -196,9 +212,9 @@ K.addPack({
       }
     }
   },
-  /* ---- 7: school yard, who is not honest? ---- */
+  /* ---- 11: school yard, who is not honest? ---- */
   {
-    id:'ep7',unit:'u3',no:7,title:{id:'Berani Jujur',en:'Brave and Honest'},color:CO,shade:SH,icon:'chat',
+    id:'ep7',unit:'u3',no:11,title:{id:'Berani Jujur',en:'Brave and Honest'},color:CO,shade:SH,icon:'chat',
     blurb:{id:'Di halaman sekolah: satu saksi tidak jujur',en:'In the school yard: one witness is not honest'},time:240,max:760,
     goal:{id:'Ada 3 kejadian di halaman sekolah. Dengarkan semua anak, tetapi hati-hati: di setiap kejadian, tepat satu anak tidak jujur. Temukan jawabannya dengan berpikir!',
           en:'Three things happened in the school yard. Listen to every child, but be careful: each time, exactly one child is not honest. Think it through to find the answer!'},
@@ -228,7 +244,7 @@ K.addPack({
 
       function round(no,n,title,ask,lines,answer,explain,after){
         const heard=new Set(),out=new Set();let over=false;
-        cast.forEach((c,i)=>{c.visible=i<n;c.position.set(0.5+(i-(n-1)/2)*(n===4?1.4:1.7),0,0.5);c.userData.pose='diri';});
+        cast.forEach((c,i)=>{if(K.stopWalk)K.stopWalk(c);c.rotation.y=0;c.visible=i<n;c.position.set(0.5+(i-(n-1)/2)*(n===4?1.4:1.7),0,0.5);c.userData.pose='diri';});
         const show=()=>card.set(`<ul>${cast.slice(0,n).map((c,i)=>li(heard.has(i)?'✓':'?',nm(i)+': '+(heard.has(i)?lines[i]:'…'))).join('')}</ul>`+
           (heard.size<n?`<p style="margin-top:8px">${esc(L('Ketuk semua anak untuk mendengarkan.','Tap every child to listen.'))}</p>`
             :`<p style="margin-top:8px">${esc(ask)}</p><div class="opts">${cast.slice(0,n).map((c,i)=>`<button type="button" data-i="${i}"${over||out.has(i)?' disabled':''}>${esc(nm(i))}</button>`).join('')}</div>`));
@@ -252,23 +268,24 @@ K.addPack({
         round(no,n,title,ask,lines,q.who,i=>{const c=teka.lies(q.says,i).filter(Boolean).length;
           return c?L(`Kalau ${nm(i)} yang melakukannya, ada ${c} anak yang tidak jujur. Padahal tepat satu.`,`If it was ${nm(i)}, then ${c} children are not honest. But it is exactly one.`)
             :L(`Kalau ${nm(i)} yang melakukannya, semua anak jujur. Padahal ada satu yang tidak.`,`If it was ${nm(i)}, then everybody is honest. But one of them is not.`);},()=>{
-          U.after(900,()=>G.say(`${nm(q.who)}: "${L('Iya, itu aku. Maaf, ya. Aku akan membereskannya.','Yes, it was me. I am sorry. I will put it right.')}"`));after();});
+          U.after(900,()=>G.say(`${nm(q.who)}: "${L('Iya, itu aku. Maaf, ya. Aku akan membereskannya.','Yes, it was me. I am sorry. I will put it right.')}"`));after(cast[q.who]);});
       }
       function case2(){
         const p=potObj[0],home=p.position.clone(),down=V(0.3,0.16,-1.6);K.sfx('drop');K.tween(400,k=>{p.rotation.z=1.5*k;p.position.lerpVectors(home,down,k);});
-        logicCase(2,3,L('Kejadian 2 dari 3','Case 2 of 3'),L('Tepat satu anak tidak jujur. Siapa yang menjatuhkan pot?','Exactly one child is not honest. Who knocked over the pot?'),'menjatuhkan pot','knocked over the pot',()=>{
-          U.after(1500,()=>K.tween(600,k=>{p.rotation.z=1.5*(1-k);p.position.lerpVectors(down,home,k);}));U.after(4600,case3);});
+        logicCase(2,3,L('Kejadian 2 dari 3','Case 2 of 3'),L('Tepat satu anak tidak jujur. Siapa yang menjatuhkan pot?','Exactly one child is not honest. Who knocked over the pot?'),'menjatuhkan pot','knocked over the pot',async c=>{
+          U.after(5200,case3);const back=c.position.clone();await new Promise(r=>U.after(1300,r));await T.walk(c,0.9,-1.3,{face:-2.2});
+          await K.tween(600,k=>{p.rotation.z=1.5*(1-k);p.position.lerpVectors(down,home,k);});T.walk(c,back.x,back.z,{face:0});});
       }
       function case3(){
         U.drip.visible=U.puddle.visible=true;K.sfx('rub');
-        logicCase(3,4,L('Kejadian 3 dari 3','Case 3 of 3'),L('Tepat satu anak tidak jujur. Siapa yang lupa menutup keran?','Exactly one child is not honest. Who forgot to turn off the tap?'),'lupa menutup keran','forgot to turn off the tap',()=>{U.after(300,()=>{U.drip.visible=false;});});
+        logicCase(3,4,L('Kejadian 3 dari 3','Case 3 of 3'),L('Tepat satu anak tidak jujur. Siapa yang lupa menutup keran?','Exactly one child is not honest. Who forgot to turn off the tap?'),'lupa menutup keran','forgot to turn off the tap',async c=>{await new Promise(r=>U.after(1100,r));await T.walk(c,3.1,-1.9,{face:2.6});U.drip.visible=false;K.sfx('drop');});
       }
       case1();
     }
   },
-  /* ---- 8: home, if-then rules ---- */
+  /* ---- 12: home, if-then rules ---- */
   {
-    id:'ep8',unit:'u3',no:8,title:{id:'Siapkan Tas Sendiri',en:'Pack Your Own Bag'},color:CO,shade:SH,icon:'home',
+    id:'ep8',unit:'u3',no:12,title:{id:'Siapkan Tas Sendiri',en:'Pack Your Own Bag'},color:CO,shade:SH,icon:'home',
     blurb:{id:'Di rumah: isi tas sesuai jadwal dan cuaca',en:'At home: pack by the timetable and the weather'},time:210,max:760,
     goal:{id:'Anak mandiri menyiapkan keperluannya sendiri! Rapikan tempat tidur, isi tas untuk 3 hari sesuai jadwal dan aturannya, lalu matikan lampu sebelum berangkat.',
           en:'Independent children get their own things ready! Make the bed, pack the bag for 3 days by the timetable and the rules, then turn off the lamp before you leave.'},
@@ -328,16 +345,16 @@ K.addPack({
       }
     }
   },
-  /* ---- 9: sports field, boss ---- */
+  /* ---- 13: sports field, boss ---- */
   {
-    id:'ep9',unit:'u3',no:9,title:{id:'Kode Gudang Olahraga',en:'The Sports Shed Code'},color:CO,shade:SH,icon:'lock',
+    id:'ep9',unit:'u3',no:13,title:{id:'Kode Gudang Olahraga',en:'The Sports Shed Code'},color:CO,shade:SH,icon:'lock',
     blurb:{id:'Di lapangan: pecahkan kode, lalu simpan alatnya',en:'On the field: crack the code and put things away'},time:270,max:880,
     goal:{id:'Olahraga selesai, tetapi gudangnya terkunci! Cari 3 kartu petunjuk di lapangan, pecahkan kodenya, lalu simpan kembali kerucut ke gudang.',
           en:'Sports class is over, but the shed is locked! Find 3 clue cards on the field, crack the code, then put the cones back in the shed.'},
     how:{id:'Ketuk tanda “?” untuk mencari kartu · atur 3 angka di gembok · kode salah mengurangi 50 poin',en:'Tap the “?” signs to look for cards · set the 3 numbers on the lock · a wrong code costs 50 points'},
     build(G,R){
       const U=T.lapangan(R);U.view(4.4,0.3,3.6);
-      kid(U,'guruL','',0,-3.3,-2.2,0.3);
+      const guru=kid(U,'guruL','',0,-3.3,-2.2,0.3);
       G.say(L('Pak Guru: "Alat olahraga harus kita simpan kembali. Tapi berapa kode gemboknya, ya?"','Teacher: "We have to put the sports things back. But what is the code of the lock?"'));
       G.task('kartu',L('Temukan 3 kartu petunjuk','Find 3 clue cards'),3,60);
       G.task('gembok',L('Buka gembok gudang','Open the lock of the shed'),1,300);
@@ -367,7 +384,7 @@ K.addPack({
         if(!b.dataset.open)return;
         const right=order.filter((s,i)=>wheel[i]===value[s]).length;
         if(right<3){U.wrong(G,50,V(2.9,1.6,-2.4));G.say(L(`Belum terbuka. ${right} angka sudah benar. Periksa lagi petunjuknya.`,`Still locked. Correct numbers: ${right}. Check the clues again.`));return;}
-        unlocked=true;K.sfx('unlock');show();U.openShed();U.after(350,()=>K.sfx('chest'));G.done('gembok',V(2.9,1.9,-2.4));
+        unlocked=true;K.sfx('unlock');show();U.openShed();T.walk(guru,1.35,-2.0,{face:0.4});U.after(350,()=>K.sfx('chest'));G.done('gembok',V(2.9,1.9,-2.4));
         cones.forEach(c=>G.draggable(c,'simpan'));
         const spare=[[-0.65,0],[0,0.05],[0.65,0]];
         G.zone({kinds:['simpan'],pos:V(2.9,0,-2.4),r:1.15,label:'',wrong:{},accept(c){const p=spare.shift();G.settle(c,V(2.9+p[0],0.03,-3.1+p[1]),0);return true;}});
