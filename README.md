@@ -9,6 +9,7 @@ Folder ini berisi paket episode yang diunduh aplikasi dari internet. Isinya **ti
 - `tempat.js`: lokasi di luar kelas yang bisa dipakai semua paket. Harus ditulis **sebelum** unit yang memakainya di `"files"`.
 - `membaca.js`: Episode 5-8 untuk Unit 2 (`ep4b`-`ep4e`): mencocokkan judul dan daftar isi, menyusun cerita, teka-teki, serta berita dengan fakta dan pendapat.
 - `unit3.js`: Unit 3 "Mandiri & Disiplin" (Episode 9-13, `id` tetap `ep5`-`ep9` supaya nilai pemain tidak hilang): perpustakaan, kantin, halaman sekolah, rumah, dan lapangan.
+- `event.js`: event berjangka beserta hadiahnya di Lemari. Dites dengan `node test/event.mjs`.
 - `test/teka.mjs`: memeriksa bahwa setiap teka-teki acak di `unit3.js` punya tepat satu jawaban. Jalankan dengan `node test/teka.mjs`. Tidak diunduh aplikasi.
 
 ## Hosting yang dipakai
@@ -54,6 +55,24 @@ Daftar lengkap fungsinya ada di komentar paling atas `tempat.js`. Barang siap pa
 ## Menambah bacaan
 
 Semua bacaan Episode 5-8 ada di bagian atas `membaca.js` (buku, cerita, teka-teki, kata, berita), ditulis sebagai `['Indonesia','English']`. Pada daftar jawaban, yang **pertama** adalah jawaban benar; urutannya diacak saat dimainkan. Setelah menambah bacaan, jalankan `node test/membaca.mjs`.
+
+## Membuat event (tanpa APK baru)
+
+Event ada di `event.js`. Salin blok yang ada di `events`, lalu ubah isinya:
+
+| Isian | Arti |
+|---|---|
+| `id` | Nama unik, misalnya `ramadan2027`. Jangan memakai ulang `id` lama, karena pemain yang sudah selesai tidak akan bisa ikut lagi. |
+| `start`, `end` | Hari pertama dan terakhir, `'2027-02-08'`. Mengikuti tanggal di HP pemain. |
+| `title`, `text` | Judul dan penjelasan dalam enam bahasa: `id`, `en`, `ar`, `ja`, `ko`, `zh`. |
+| `color`, `sky` | Warna kartu, dan dua warna latar halaman event. |
+| `art` | Gambar SVG dengan rasio 5:3. Gambar ini sekaligus menjadi puzzle-nya. |
+| `pieces` | Jumlah keping. Setiap episode yang selesai dengan minimal 1 bintang memberi 1 keping. |
+| `reward` | `gems` (permata) dan `item` (`id` barang di `items`). |
+
+Barang hadiah ditulis di `items` dengan `id`, `slot`, `icon`, `name`, dan `make(g,a)` yang membuat model 3D-nya. Barang ini tidak bisa dibeli. Barang event lama sebaiknya tetap dibiarkan di `items`, supaya pemain yang sudah mendapatkannya tetap bisa memakainya.
+
+Setelah itu jalankan `node test/event.mjs`, naikkan `version` di `index.json`, lalu unggah.
 
 ## Catatan
 
