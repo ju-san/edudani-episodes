@@ -1,5 +1,5 @@
 /* Episode pack: Unit 5 "Jelajah IPAS" (Episode 13-15), science and social studies for grade 4: plants, states of matter, and the
-   cultures of Indonesia. Needs tempat.js (places, labels, cards) listed before it in index.json.
+   cultures of Indonesia; in the other languages episode 15 is about the country of that language (negara.js). Needs tempat.js (places, labels, cards) listed before it in index.json.
    What is asked is picked at random by K.ipas, plain data without 3D, checked by test/ipas.mjs. */
 (function(){
 const rnd=n=>Math.floor(Math.random()*n);
@@ -22,7 +22,7 @@ const ipas={
   ASAL:{rendang:'sumatra',pempek:'sumatra',saman:'sumatra',gudeg:'jawa',angklung:'jawa',reog:'jawa',banjar:'kalimantan',sasirangan:'kalimantan',bekantan:'kalimantan',
     coto:'sulawesi',anoa:'sulawesi',pakarena:'sulawesi',noken:'papua',sentani:'papua',jaya:'papua'},
   // five things to find, at most two from one island
-  asal(){const n={},o=[];for(const id of shuffle(Object.keys(ipas.ASAL))){const p=ipas.ASAL[id];if((n[p]||0)>1)continue;n[p]=(n[p]||0)+1;o.push(id);if(o.length===5)break;}return o;},
+  asal(from=ipas.ASAL){const n={},o=[];for(const id of shuffle(Object.keys(from))){const p=from[id];if((n[p]||0)>1)continue;n[p]=(n[p]||0)+1;o.push(id);if(o.length===5)break;}return o;},
   SIKAP:3,dua:n=>shuffle([...Array(n).keys()]).slice(0,2)
 };
 K.ipas=ipas;
@@ -131,6 +131,17 @@ function peta(U){
   const s=M(0x9bc48a);for(const [a,b,w,h,r] of KECIL)part(new THREE.CylinderGeometry(1,1,0.1,18).scale(w*SK,1,h*SK),s,base,[mapX(a),0.1,mapZ(b)],[0,r||0,0]);
   return land;
 }
+// the map of another country (negara.js), drawn in the same way
+function petaNegara(U,N){
+  const land={},base=put(U,new THREE.Group(),0,0,0),{X,Z}=N,mid=M(0xbfcfae);
+  box(N.w+0.2,0.04,4.3,m.white,base,[0,0.015,ZC+0.05]);box(N.w,0.05,4.1,M(0x7fc6e6),base,[0,0.03,ZC+0.05]);
+  const add=(pts,g,mt,h)=>{const s=new THREE.Shape();pts.forEach(([a,b],i)=>s[i?'lineTo':'moveTo'](X(a),-Z(b)));s.closePath();
+    const geo=new THREE.ExtrudeGeometry(s,{depth:h,bevelEnabled:true,bevelSize:0.012,bevelThickness:0.012,bevelSegments:2});geo.rotateX(-PI/2);part(geo,mt,g);};
+  const low=grp(base,0,0.05,0);for(const p of N.netral)add(p,low,mid,0.05);
+  for(const id of N.daerah){land[id]=grp(base,0,0.06,0);const mt=M(N.warna[id]);for(const p of N.peta[id])add(p,land[id],mt,0.09);touch(land[id],tube(N.r*0.72,0.1),[X(N.titik[id][0]),0.08,Z(N.titik[id][1])]);} // small regions get a larger place to tap
+  if(N.bingkai){const [[a,b],[c,d]]=N.bingkai,x=(X(a)+X(c))/2,z=(Z(b)+Z(d))/2,w=X(c)-X(a),h=Z(b)-Z(d);for(const s of [-1,1]){box(w,0.02,0.025,m.white,base,[x,0.065,z+s*h/2],null,false);box(0.025,0.02,h,m.white,base,[x+s*w/2,0.065,z],null,false);}}
+  return land;
+}
 // traditional houses, about 1 wide
 const post=(g,xs,zs,h,mt=m.woodD)=>{for(const x of xs)for(const z of zs)box(0.05,h,0.05,mt,g,[x,h/2,z]);};
 function gable(w,h,d,lift){ // a saddle roof whose ends rise like horns by `lift`
@@ -150,6 +161,37 @@ const RUMAH={
   papua(){const g=grp();part(tube(0.3,0.3),m.wood,g,[0,0.15,0]);for(let i=0;i<14;i++){const a=i/14*PI*2;box(0.02,0.3,0.02,m.woodD,g,[Math.cos(a)*0.3,0.15,Math.sin(a)*0.3],null,false);}
     box(0.14,0.22,0.04,m.dark,g,[0,0.11,0.295],null,false);part(lathe([[0.44,0],[0.4,0.13],[0.28,0.27],[0.1,0.36],[0,0.38]],28),thatch,g,[0,0.27,0]);return g;}
 };
+ipas.bantu={gable,post,thatch}; // also used by negara.js
+
+/* ---------- episode 15: Indonesia here, the other countries in negara.js; both give the same kind of object ---------- */
+function nusantara(){
+  const PN={sumatra:L('Sumatra','Sumatra'),jawa:L('Jawa','Java'),kalimantan:L('Kalimantan','Kalimantan'),sulawesi:L('Sulawesi','Sulawesi'),papua:L('Papua','Papua')};
+  const HN={sumatra:L('Rumah Gadang','Rumah Gadang'),jawa:L('Joglo','Joglo'),kalimantan:L('Rumah Betang','Rumah Betang'),sulawesi:L('Tongkonan','Tongkonan'),papua:L('Honai','Honai')};
+  const SUKU={sumatra:L('rumah suku Minangkabau','home of the Minangkabau people'),jawa:L('rumah suku Jawa','home of the Javanese people'),kalimantan:L('rumah suku Dayak','home of the Dayak people'),
+    sulawesi:L('rumah suku Toraja','home of the Toraja people'),papua:L('rumah suku Dani','home of the Dani people')};
+  const CLUE={sumatra:L('Belum tepat. Suku Minangkabau berasal dari Sumatra Barat.','Not quite. The Minangkabau come from West Sumatra.'),jawa:L('Belum tepat. Joglo berasal dari Jawa Tengah dan Yogyakarta.','Not quite. The joglo comes from Central Java and Yogyakarta.'),
+    kalimantan:L('Belum tepat. Suku Dayak tinggal di Kalimantan.','Not quite. The Dayak live in Kalimantan.'),sulawesi:L('Belum tepat. Suku Toraja tinggal di Sulawesi Selatan.','Not quite. The Toraja live in South Sulawesi.'),
+    papua:L('Belum tepat. Suku Dani tinggal di pegunungan Papua.','Not quite. The Dani live in the mountains of Papua.')};
+  const IT={rendang:[L('rendang','rendang, a rich beef dish'),L('Sumatra Barat','West Sumatra')],pempek:[L('pempek','pempek fish cakes'),L('Sumatra Selatan','South Sumatra')],saman:[L('tari Saman','the Saman dance'),L('Aceh, Sumatra','Aceh, Sumatra')],
+    gudeg:[L('gudeg','gudeg, a sweet jackfruit stew'),L('Yogyakarta, Jawa','Yogyakarta, Java')],angklung:[L('angklung','the angklung, a bamboo instrument'),L('Jawa Barat','West Java')],reog:[L('reog Ponorogo','the Reog Ponorogo dance'),L('Jawa Timur','East Java')],
+    banjar:[L('soto Banjar','soto Banjar soup'),L('Kalimantan Selatan','South Kalimantan')],sasirangan:[L('kain sasirangan','sasirangan cloth'),L('Kalimantan Selatan','South Kalimantan')],
+    bekantan:[L('bekantan, monyet berhidung panjang','the long-nosed proboscis monkey'),L('hutan bakau Kalimantan','the mangrove forests of Kalimantan')],
+    coto:[L('coto Makassar','coto Makassar soup'),L('Sulawesi Selatan','South Sulawesi')],anoa:[L('anoa, kerbau kecil','the anoa, a tiny buffalo'),L('hutan Sulawesi','the forests of Sulawesi')],pakarena:[L('tari Pakarena','the Pakarena dance'),L('Sulawesi Selatan','South Sulawesi')],
+    noken:[L('noken, tas rajut','the noken, a knotted bag'),L('Papua','Papua')],sentani:[L('Danau Sentani','Lake Sentani'),L('Papua','Papua')],jaya:[L('Puncak Jaya, gunung tertinggi di Indonesia','Puncak Jaya, the highest mountain of Indonesia'),L('Papua','Papua')]};
+  const pos=id=>V(mapX(TGH[id][0]),0.17,mapZ(TGH[id][1]));
+  return {daerah:ipas.PULAU,PN,HN,SUKU,CLUE,IT,ASAL:ipas.ASAL,pos,model:RUMAH,gambar:peta,jarak:id=>id==='jawa'?0.6:0.72,besar:id=>id==='jawa'?0.62:0.72,
+    tanda(id){const p=pos(id),up=id==='kalimantan';return [up?p.x-0.15:p.x+(id==='sulawesi'?0.25:0),up?mapZ(3):p.z+(id==='jawa'?0.16:0.4),!up];},
+    teks:{guru:L('Bu Guru: "Indonesia punya banyak suku dan budaya. Ayo kita kenali!"','Teacher: "Indonesia has many peoples and cultures. Let us get to know them!"'),
+      tempat:L('Letakkan 5 rumah adat','Place 5 traditional houses'),asal:L('Temukan asal budaya daerah','Find where each culture comes from'),judul:L('Rumah adat','Traditional houses'),
+      nomor:n=>L(`Asal budaya ${n} dari 5`,`Where from? ${n} of 5`),tanya:x=>L(`Di pulau mana kita menemukan ${x}?`,`On which island do we find ${x}?`),ketuk:L('Ketuk pulaunya di peta.','Tap the island on the map.'),
+      bukan:d=>L(`Bukan di ${d}. Coba pulau lain.`,`Not on ${d}. Try another island.`),betul:t=>L(`Betul! Asalnya dari ${t}.`,`Right! It comes from ${t}.`)}};
+}
+function negara(D){
+  const [lon,lat]=D.proj,sx=D.sk*Math.cos(lat*PI/180),X=a=>(a-lon)*sx,Z=b=>ZC-(b-lat)*D.sk,col=(o,i)=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,i.map?i.map(j=>v[j]):v[i]]));
+  const pos=id=>V(X(D.titik[id][0]),0.17,Z(D.titik[id][1]));
+  return {...D,X,Z,PN:D.nama,HN:col(D.rumah,0),SUKU:col(D.rumah,1),CLUE:col(D.rumah,2),IT:col(D.asal,[1,2]),ASAL:col(D.asal,0),pos,gambar:U=>petaNegara(U,{...D,X,Z}),jarak:()=>D.r,besar:()=>D.s,
+    tanda:id=>[X(D.label[id][0]),Z(D.label[id][1]),true]};
+}
 
 K.addPack({
   units:[{id:'u5',premium:true,title:{id:'Jelajah IPAS',en:'Nature and Culture'},color:CO,shade:SH}],
@@ -283,52 +325,47 @@ K.addPack({
   },
   /* ---- 15: school yard, the cultures of Indonesia ---- */
   {
-    id:'ipa3',unit:'u5',no:15,title:{id:'Jelajah Nusantara',en:'Around Indonesia'},color:CO,shade:SH,icon:'home',
+    id:'ipa3',unit:'u5',no:15,title:{id:'Jelajah Nusantara',en:'Around the USA',ja:'日本めぐり',ko:'대한민국 한 바퀴',zh:'走遍中国',ar:'جولة في السعودية'},color:CO,shade:SH,icon:'home',
     blurb:{id:'Di halaman: susun rumah adat di peta raksasa',en:'In the school yard: put traditional houses on a giant map'},time:240,max:720,
     goal:{id:'Ada peta Indonesia raksasa di halaman sekolah! Letakkan rumah adat di pulaunya, temukan asal makanan dan kesenian daerah, lalu tunjukkan sikap saling menghormati.',
-          en:'There is a giant map of Indonesia in the school yard! Put the traditional houses on their islands, find where foods and arts come from, then show respect for each other.'},
-    how:{id:'Seret rumah adat ke pulaunya · ketuk pulau untuk menjawab · jawaban salah mengurangi 20 poin',en:'Drag the houses to their islands · tap an island to answer · a wrong answer costs 20 points'},
+          en:'There is a giant map of the United States in the school yard! Put the traditional homes in their regions, find where famous places and traditions belong, then show respect for each other.',
+          ja:'校庭に大きな日本地図があるよ！伝統の家を地方に置いて、名所や食べ物がどこのものか見つけ、おたがいを大切にする気持ちを見せよう。',
+          ko:'학교 운동장에 커다란 우리나라 지도가 있어요! 전통 집을 알맞은 지역에 놓고, 유명한 곳과 음식이 어느 지역 것인지 찾고, 서로 존중하는 마음을 보여 주세요.',
+          zh:'校园里有一张巨大的中国地图！把传统民居放到正确的地方，找出名胜和美食在哪里，再学会互相尊重。',
+          ar:'في ساحة المدرسة خريطة ضخمة للمملكة العربية السعودية! ضع البيوت التراثية في مناطقها، واعثر على موطن الأكلات والمعالم، ثم أظهر احترامك للآخرين.'},
+    how:{id:'Seret rumah adat ke pulaunya · ketuk pulau untuk menjawab · jawaban salah mengurangi 20 poin',en:'Drag the homes to their regions · tap a region to answer · a wrong answer costs 20 points',
+      ja:'家を地方へドラッグ · 地方をタップして答える · まちがえると20ポイントへる',ko:'집을 알맞은 지역으로 끌어요 · 지역을 눌러 답해요 · 틀리면 20점이 깎여요',
+      zh:'把房屋拖到正确的地方 · 点地图来回答 · 答错扣20分',ar:'اسحب البيوت إلى مناطقها · اضغط على المنطقة للإجابة · الإجابة الخاطئة تنقص 20 نقطة'},
     build(G,R){
       const U=T.halaman(R);const lie=K.camera.aspect>=0.9;U.view(lie?5.3:4.5,lie?1:0.25,2.5);U.tree.position.set(-6.3,0,-0.8);U.bench.visible=false;U.tap.visible=false;
       const guru=kid(U,'guruP',-2.9,-2.45,0.3),me=kid(U,'murJ2',1.7,-2.45,-0.15),me2=kid(U,'murL',2.6,-2.45,-0.3);
-      G.say(L('Bu Guru: "Indonesia punya banyak suku dan budaya. Ayo kita kenali!"','Teacher: "Indonesia has many peoples and cultures. Let us get to know them!"'));
-      G.task('rumah',L('Letakkan 5 rumah adat','Place 5 traditional houses'),5,45);
-      G.task('asal',L('Temukan asal budaya daerah','Find where each culture comes from'),5,40);
+      const N=(ipas.NEGARA&&ipas.NEGARA[K.lang]&&negara(ipas.NEGARA[K.lang]))||nusantara(),{daerah,PN,HN,SUKU,CLUE,IT,ASAL,teks}=N;
+      G.say(teks.guru);
+      G.task('rumah',teks.tempat,5,45);
+      G.task('asal',teks.asal,5,40);
       G.task('sikap',L('Pilih sikap saling menghormati','Choose to respect each other'),2,50);
       const card=U.card('');card.el.classList.add('tall');
-      const land=peta(U),PN={sumatra:L('Sumatra','Sumatra'),jawa:L('Jawa','Java'),kalimantan:L('Kalimantan','Kalimantan'),sulawesi:L('Sulawesi','Sulawesi'),papua:L('Papua','Papua')};
-      const pos=id=>V(mapX(TGH[id][0]),0.17,mapZ(TGH[id][1]));
-      for(const id of ipas.PULAU){const p=pos(id);const up=id==='kalimantan';U.tag(anchor(U,up?p.x-0.15:p.x+(id==='sulawesi'?0.25:0),up?mapZ(3):p.z+(id==='jawa'?0.16:0.4),0.1),PN[id],{dy:0,below:!up,color:CO});}
-      const HN={sumatra:L('Rumah Gadang','Rumah Gadang'),jawa:L('Joglo','Joglo'),kalimantan:L('Rumah Betang','Rumah Betang'),sulawesi:L('Tongkonan','Tongkonan'),papua:L('Honai','Honai')};
-      const SUKU={sumatra:L('rumah suku Minangkabau','home of the Minangkabau people'),jawa:L('rumah suku Jawa','home of the Javanese people'),kalimantan:L('rumah suku Dayak','home of the Dayak people'),
-        sulawesi:L('rumah suku Toraja','home of the Toraja people'),papua:L('rumah suku Dani','home of the Dani people')};
-      const CLUE={sumatra:L('Belum tepat. Suku Minangkabau berasal dari Sumatra Barat.','Not quite. The Minangkabau come from West Sumatra.'),jawa:L('Belum tepat. Joglo berasal dari Jawa Tengah dan Yogyakarta.','Not quite. The joglo comes from Central Java and Yogyakarta.'),
-        kalimantan:L('Belum tepat. Suku Dayak tinggal di Kalimantan.','Not quite. The Dayak live in Kalimantan.'),sulawesi:L('Belum tepat. Suku Toraja tinggal di Sulawesi Selatan.','Not quite. The Toraja live in South Sulawesi.'),
-        papua:L('Belum tepat. Suku Dani tinggal di pegunungan Papua.','Not quite. The Dani live in the mountains of Papua.')};
-      const set=new Set(),homes=shuffle(ipas.PULAU);let phase='rumah',n=-1,answer=()=>{};
+      const land=N.gambar(U),pos=N.pos;
+      for(const id of daerah){const [x,z,below]=N.tanda(id);U.tag(anchor(U,x,z,0.1),PN[id],{dy:0,below,color:CO});}
+      const set=new Set(),homes=shuffle(daerah);let phase='rumah',n=-1,answer=()=>{};
       const show=()=>card.set(`<ul>${homes.map(id=>li(set.has(id)?'✓':'?',`${esc(HN[id])}: ${esc(SUKU[id])}`,set.has(id)?'ok':'')).join('')}</ul>`);
-      card.title(L('Rumah adat','Traditional houses'));show();
-      for(const id of ipas.PULAU){const p=pos(id);G.zone({kinds:ipas.PULAU.slice(),pos:V(p.x,0,p.z),r:id==='jawa'?0.6:0.72,label:'',wrong:CLUE,accept(o){
+      card.title(teks.judul);show();
+      for(const id of daerah){const p=pos(id);G.zone({kinds:daerah.slice(),pos:V(p.x,0,p.z),r:N.jarak(id),label:'',wrong:CLUE,accept(o){
         if(o.userData.drag.kind!==id){U.wrong(G,20,V(p.x,1.1,p.z));return false;}
-        set.add(id);o.userData.tg.remove();o.userData.tap=()=>tapLand(id);G.settle(o,V(p.x,p.y,p.z-(id==='jawa'?0.05:0)),0,id==='jawa'?0.62:0.72);show();G.done('rumah',V(p.x,1.2,p.z));
+        set.add(id);o.userData.tg.remove();o.userData.tap=()=>tapLand(id);G.settle(o,V(p.x,p.y,p.z-(id==='jawa'?0.05:0)),0,N.besar(id));show();G.done('rumah',V(p.x,1.2,p.z));
         if(set.size===5){phase='';wave(U,guru,1500);U.after(1800,ask);}return true;}});
         land[id].userData.tap=()=>tapLand(id);}
-      homes.forEach((id,i)=>{const o=put(U,RUMAH[id](),-3.5+i*1.75,0,i%2?3.4:2.75);o.userData.tg=U.tag(o,HN[id],{dy:-0.05,below:true,color:CO});G.draggable(o,id);});
+      homes.forEach((id,i)=>{const o=put(U,N.model[id](),-3.5+i*1.75,0,i%2?3.4:2.75);o.userData.tg=U.tag(o,HN[id],{dy:-0.05,below:true,color:CO});G.draggable(o,id);});
       // where does it come from? tap the island
-      const qs=ipas.asal(),IT={rendang:[L('rendang','rendang, a rich beef dish'),L('Sumatra Barat','West Sumatra')],pempek:[L('pempek','pempek fish cakes'),L('Sumatra Selatan','South Sumatra')],saman:[L('tari Saman','the Saman dance'),L('Aceh, Sumatra','Aceh, Sumatra')],
-        gudeg:[L('gudeg','gudeg, a sweet jackfruit stew'),L('Yogyakarta, Jawa','Yogyakarta, Java')],angklung:[L('angklung','the angklung, a bamboo instrument'),L('Jawa Barat','West Java')],reog:[L('reog Ponorogo','the Reog Ponorogo dance'),L('Jawa Timur','East Java')],
-        banjar:[L('soto Banjar','soto Banjar soup'),L('Kalimantan Selatan','South Kalimantan')],sasirangan:[L('kain sasirangan','sasirangan cloth'),L('Kalimantan Selatan','South Kalimantan')],
-        bekantan:[L('bekantan, monyet berhidung panjang','the long-nosed proboscis monkey'),L('hutan bakau Kalimantan','the mangrove forests of Kalimantan')],
-        coto:[L('coto Makassar','coto Makassar soup'),L('Sulawesi Selatan','South Sulawesi')],anoa:[L('anoa, kerbau kecil','the anoa, a tiny buffalo'),L('hutan Sulawesi','the forests of Sulawesi')],pakarena:[L('tari Pakarena','the Pakarena dance'),L('Sulawesi Selatan','South Sulawesi')],
-        noken:[L('noken, tas rajut','the noken, a knotted bag'),L('Papua','Papua')],sentani:[L('Danau Sentani','Lake Sentani'),L('Papua','Papua')],jaya:[L('Puncak Jaya, gunung tertinggi di Indonesia','Puncak Jaya, the highest mountain of Indonesia'),L('Papua','Papua')]};
+      const qs=ipas.asal(ASAL);
       function ask(){
-        n++;if(n>4){phase='';U.after(300,()=>manner(0));return;}phase='asal';card.title(L(`Asal budaya ${n+1} dari 5`,`Where from? ${n+1} of 5`));
-        card.set(para(L(`Di pulau mana kita menemukan ${IT[qs[n]][0]}?`,`On which island do we find ${IT[qs[n]][0]}?`),'font-size:17px')+para(L('Ketuk pulaunya di peta.','Tap the island on the map.'),NOTE));card.fold(false);
+        n++;if(n>4){phase='';U.after(300,()=>manner(0));return;}phase='asal';card.title(teks.nomor(n+1));
+        card.set(para(teks.tanya(IT[qs[n]][0]),'font-size:17px')+para(teks.ketuk,NOTE));card.fold(false);
       }
       function tapLand(id){
         if(phase!=='asal')return;const p=pos(id),from=IT[qs[n]][1];
-        if(ipas.ASAL[qs[n]]!==id){U.wrong(G,20,V(p.x,1.1,p.z));G.say(L(`Bukan di ${PN[id]}. Coba pulau lain.`,`Not on ${PN[id]}. Try another island.`));return;}
-        phase='';G.done('asal',V(p.x,1.2,p.z));U.hop(land[id],0.16,420);U.after(800,()=>G.say(L(`Betul! Asalnya dari ${from}.`,`Right! It comes from ${from}.`)));U.after(2600,ask);
+        if(ASAL[qs[n]]!==id){U.wrong(G,20,V(p.x,1.1,p.z));G.say(teks.bukan(PN[id]));return;}
+        phase='';G.done('asal',V(p.x,1.2,p.z));U.hop(land[id],0.16,420);U.after(800,()=>G.say(teks.betul(from)));U.after(2600,ask);
       }
       const pair=ipas.dua(ipas.SIKAP);
       function manner(i){

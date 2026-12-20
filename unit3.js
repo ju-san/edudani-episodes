@@ -294,7 +294,7 @@ K.addPack({
       const U=T.rumah(R);U.view(4.0,0.35,2.6);
       const me=kid(U,'murL','',0,0.1,-1.5,0);
       const DAY=[['Senin','Monday'],['Selasa','Tuesday'],['Rabu','Wednesday'],['Kamis','Thursday'],['Jumat','Friday']].map(d=>L(...d));
-      const SUB={mtk:L('Matematika','Maths'),ind:L('Bahasa Indonesia','Indonesian'),ipa:L('IPAS','Science'),or:L('Olahraga','Sport'),seni:L('Seni','Art')};
+      const SUB={mtk:L('Matematika','Maths'),ind:L('Bahasa Indonesia','English'),ipa:L('IPAS','Science'),or:L('Olahraga','Sport'),seni:L('Seni','Art')};
       const RULE=[L('Bawa buku sesuai jadwal.','Take the books on the timetable.'),L('Botol minum selalu dibawa.','Always take the water bottle.'),L('Kalau ada Olahraga, bawa kaos. Kalau ada Seni, bawa krayon.','If there is Sport, take the T-shirt. If there is Art, take the crayons.'),
         L('Kalau hujan, bawa payung.','If it rains, take the umbrella.'),L('Kalau ada Olahraga DAN tidak hujan, bawa topi.','If there is Sport AND it does not rain, take the cap.')];
       const days=teka.jadwal(),need=days.map(teka.perlu);
@@ -317,7 +317,7 @@ K.addPack({
         ['botol',I.bottle(),L('Botol minum','Water bottle')],['kaos',I.shirt(),L('Kaos olahraga','T-shirt')],['krayon',I.crayons(),L('Krayon','Crayons')],['payung',I.umbrella(),L('Payung','Umbrella')],['topi',I.hat(),L('Topi','Cap')],['robot',I.robot(),L('Robot mainan','Toy robot')]]);
       const spots=[[-2.8,0],[-1.8,0.85],[-2.9,2.0],[-1.35,2.7],[0,1.95],[1.35,2.7],[2.9,2.0],[1.8,0.85],[2.8,0]];
       const items=list.map(([id,o,nm],i)=>{put(U,o,spots[i][0],0,spots[i][1]);o.scale.setScalar(1.3);U.tag(o,nm,{dy:0,below:true});G.draggable(o,'barang');Object.assign(o.userData,{id,h:o.position.clone(),d0:o.userData.drag});return o;});
-      const why=(id,d)=>({mtk:L('Hari ini tidak ada Matematika di jadwal.','There is no Maths on the timetable today.'),ind:L('Hari ini tidak ada Bahasa Indonesia di jadwal.','There is no Indonesian on the timetable today.'),ipa:L('Hari ini tidak ada IPAS di jadwal.','There is no Science on the timetable today.'),
+      const why=(id,d)=>({mtk:L('Hari ini tidak ada Matematika di jadwal.','There is no Maths on the timetable today.'),ind:L('Hari ini tidak ada Bahasa Indonesia di jadwal.','There is no English on the timetable today.'),ipa:L('Hari ini tidak ada IPAS di jadwal.','There is no Science on the timetable today.'),
         kaos:L('Kaos hanya dibawa kalau ada Olahraga.','Take the T-shirt only when there is Sport.'),krayon:L('Krayon hanya dibawa kalau ada Seni.','Take the crayons only when there is Art.'),payung:L('Hari ini tidak hujan, payung tidak perlu.','It is not raining today, no umbrella needed.'),
         topi:d.hatRule?L('Topi dibawa kalau ada Olahraga DAN tidak hujan. Dua-duanya harus terpenuhi.','Take the cap if there is Sport AND it does not rain. Both must be true.'):L('Tidak ada aturan yang meminta topi hari ini.','No rule asks for the cap today.'),robot:L('Mainan ditinggal di rumah, ya.','Toys stay at home.')}[id]||'');
       function start(i){

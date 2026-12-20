@@ -16,7 +16,10 @@ const inggris={
   teksPesan:o=>{const f=([id,n])=>inggris.ANGKA[n]+' '+inggris.BARANG[id][n>1?1:0];return `Can I have ${f(o[0])} and ${f(o[1])}, please?`;},
   pesanan:()=>shuffle(inggris.PESAN).slice(0,3),
   // what the customer says and the answer that fits; the other answers are the wrong choices
-  SOPAN:[['Good morning!','Good morning! Can I help you?'],['Thank you very much!',"You're welcome!"],['How much are the oranges?','They are ten thousand rupiah.'],['Do you have any carrots?','Yes, we do. Here they are.'],['Goodbye!','Goodbye! See you tomorrow!']],
+  // the price is in the money of the country that belongs to the language of the app
+  HARGA:{id:'ten thousand rupiah',en:'two dollars',ja:'two hundred yen',ko:'two thousand won',zh:'five yuan',ar:'five riyals'},
+  teksHarga:l=>`They are ${inggris.HARGA[l]||inggris.HARGA.id}.`,
+  get SOPAN(){return [['Good morning!','Good morning! Can I help you?'],['Thank you very much!',"You're welcome!"],['How much are the oranges?',inggris.teksHarga(K.lang)],['Do you have any carrots?','Yes, we do. Here they are.'],['Goodbye!','Goodbye! See you tomorrow!']];},
   // --- town: crossings in 4 columns and 3 rows, row 0 is far away; a direction is [dx,dz] ---
   ARAH:{straight:'Go straight.',left:'Turn left.',right:'Turn right.'},
   belok:([x,z],cmd)=>cmd==='left'?[z,-x]:cmd==='right'?[-z,x]:[x,z],
@@ -143,7 +146,7 @@ K.addPack({
   episodes:[
   /* ---- 19: market ---- */
   {
-    id:'ing1',unit:'u7',no:19,says:ayo,saysEn:()=>[...Object.values(inggris.BARANG).map(w=>w[0]),...inggris.PESAN.map(inggris.teksPesan),...inggris.SOPAN.flat()],
+    id:'ing1',unit:'u7',no:19,says:ayo,saysEn:()=>[...Object.values(inggris.BARANG).map(w=>w[0]),...inggris.PESAN.map(inggris.teksPesan),...inggris.SOPAN.flat(),...Object.keys(inggris.HARGA).map(inggris.teksHarga)],
     title:{id:'Belanja di Pasar',en:'At the Market'},color:CO,shade:SH,icon:'bag',
     blurb:{id:'Di pasar: kenali nama barang dan layani pembeli dalam bahasa Inggris',en:'At the market: learn the names of things and serve customers in English'},time:240,max:580,
     goal:{id:'Selamat datang di pasar! Dengarkan kata bahasa Inggris dan ketuk barangnya, siapkan pesanan pembeli, lalu jawab dengan sopan.',

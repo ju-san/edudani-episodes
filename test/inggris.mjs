@@ -9,6 +9,7 @@ const block=n=>{const i=src.indexOf(`const ${n}={`);assert.ok(i>0,n);return src.
 for(const [n,ids] of [['ONE',Object.keys(H.BARANG)],['HOUSE',Object.keys(H.GEDUNG)],['DO',Object.keys(H.AKSI)]])for(const id of ids)assert.match(block(n),new RegExp(`\\n  ${id}\\(`),n+' '+id);
 assert.equal(H.teksPesan([['apel',2],['pisang',1]]),'Can I have two apples and one banana, please?');
 for(const o of H.PESAN){assert.equal(o.length,2);assert.notEqual(o[0][0],o[1][0]);assert.ok(o[0][1]+o[1][1]<=8);for(const [id,n] of o)assert.ok(H.BARANG[id]&&H.ANGKA[n]);}
+for(const l of Object.keys(H.HARGA)){K.lang=l;assert.ok(H.SOPAN.some(x=>x[1]===`They are ${H.HARGA[l]}.`));}K.lang='id';
 uniq(H.PESAN.map(H.teksPesan),H.PESAN.length,'orders');
 for(const list of [H.SOPAN,H.KENALAN]){uniq(list.map(x=>x[0]),list.length,'questions');uniq(list.map(x=>x[1]),list.length,'answers');}
 for(const k of H.KALIMAT){const w=k.split(' ');uniq(w,w.length,k);assert.equal(w.filter(x=>/^[A-Z]/.test(x)&&x!=='I').length+(w[0]==='I'?1:0),1,k);}

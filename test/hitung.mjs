@@ -3,7 +3,9 @@ import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 const src=readFileSync(new URL('../unit4.js',import.meta.url),'utf8'),K={};new Function('K','THREE',src)(K,{});
 const H=K.hitung,N=3000;
-const sums=new Set([0]);for(const v of H.UANG)for(const s of [...sums])sums.add(s+v); // every amount the money on the table can make
+// every amount the money on the table can make, in every country
+const make=l=>{const r=new Set([0]);for(const v of l)for(const s of [...r])r.add(s+v);return r;},all5=make(H.UANG5),sums=new Set([...make(H.UANG)].filter(x=>all5.has(x)));
+for(const [l,c] of Object.entries(H.MATA)){assert.ok(c.tulis.includes('{n}'));for(const v of new Set(H.uang(l)))assert.ok(v*c.kali>=0.5,l);for(const v of c.koin)assert.ok(H.uang(l).includes(v),l);}
 const opts=(o,right,w)=>{assert.equal(o[0],right,w);assert.equal(o.length,3,w+': three answers');assert.equal(new Set(o).size,3,w+': no doubles');assert.ok(o.every(v=>Number.isInteger(v)&&v>0),w);};
 // whatever the prices are, there is a shopping list for every customer, and the money on the table can make the amount
 const all=Object.entries(H.HARGA).reduce((a,[k,v])=>a.flatMap(o=>v.map(x=>({...o,[k]:x}))),[{}]);let few=1e9;

@@ -9,8 +9,12 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[
 const tiga=(right,wrong)=>{const w=[...new Set(wrong)].filter(v=>v!==right&&v>0);return [right,...shuffle(w).slice(0,2)];};
 
 const hitung={
-  // --- money ---
-  UANG:[500,500,1000,1000,1000,2000,2000,2000,5000,5000,10000], // what lies on the table
+  // --- money ---  always counted in rupiah; other countries see their own money: value*kali, dp decimals, koin: round coins
+  MATA:{id:{kali:1,tulis:'Rp{n}',koin:[500]},en:{kali:0.001,dp:2,tulis:'${n}',koin:[500]},ja:{kali:0.1,tulis:'{n}円',koin:[500,1000,5000]},ko:{kali:1,tulis:'{n}원',koin:[500]},
+    zh:{kali:0.001,tulis:'{n}元',koin:[500,1000]},ar:{kali:0.001,tulis:'{n} ريال',koin:[500,1000,2000]}},
+  // what lies on the table; Japan and Korea have no money worth 2 of something in use
+  UANG:[500,500,1000,1000,1000,2000,2000,2000,5000,5000,10000],UANG5:[500,500,1000,1000,1000,1000,1000,1000,5000,5000,10000],
+  uang:l=>l==='ja'||l==='ko'?hitung.UANG5:hitung.UANG,
   HARGA:{hapus:[1000,1500,2000],buku:[3500,4000,5000],krayon:[6000,6500,7500],botol:[8000,9000,9500],topi:[7000,8500,10000]},
   harga:()=>Object.fromEntries(Object.entries(hitung.HARGA).map(([k,v])=>[k,pick(v)])),
   // every shopping list of k things (1 to 3 of each, at least one of them more than once) that costs lo to hi
@@ -83,7 +87,8 @@ const wave=(U,c,ms=2200)=>{c.userData.pose='lambai';U.after(ms,()=>{if(c.userDat
 const wait=(U,ms)=>new Promise(r=>U.after(ms,r));
 const KIDS=[['murL','Budi','#2f6ea8'],['murJ','Sari','#d7262e'],['murL','Umar','#3d9a62'],['murJ2','Aisyah','#7a55a8'],['murJ','Dina','#e98a2c']];
 const CO='#14a39a',SH='#0d7d76';
-const num=n=>Number(n).toLocaleString(K.locale?K.locale():'id-ID'),rp=n=>'Rp'+num(n);
+const mata=()=>hitung.MATA[K.lang]||hitung.MATA.id;
+const num=n=>{const c=mata(),v=Math.round(n*c.kali*100)/100;return v.toLocaleString(K.locale?K.locale():'id-ID',c.dp&&v%1?{minimumFractionDigits:c.dp}:undefined);},rp=n=>mata().tulis.replace('{n}',()=>num(n));
 // 3/4 in a sentence becomes a proper fraction, one number above the other
 const frac=h=>h.replace(/(\d+)\/(\d+)/g,'<span style="display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:900;margin:0 3px"><span style="border-bottom:2px solid currentColor;padding:0 3px">$1</span><span>$2</span></span>');
 const setTag=(t,text)=>{t.el.textContent=text;t.w=0;};
@@ -118,12 +123,12 @@ K.addPack({
 
       // the tray, and the money lying in front of it (made-up notes, one colour for each value)
       const TX=0.3,TZ=0.5,tray=put(U,new THREE.Group(),TX,0,TZ);K.part(new THREE.CylinderGeometry(1.05,1.0,0.06,44),m.woodD,tray,[0,0.03,0]);K.part(new THREE.CylinderGeometry(0.95,0.95,0.02,44),m.wood,tray,[0,0.06,0],null,false);
-      const COL={500:'#b8bec6',1000:'#8fa35a',2000:'#8d97a6',5000:'#c98a4b',10000:'#8a5fb0'},SPOT={500:-3.25,1000:-1.75,2000:-0.1,5000:1.6,10000:3.2};for(const k of Object.keys(SPOT))U.tag(put(U,new THREE.Group(),SPOT[k]+0.08,0,3.25),num(k),{dy:0,below:true,color:COL[k]});
+      const COL={500:'#b8bec6',1000:'#8fa35a',2000:'#8d97a6',5000:'#c98a4b',10000:'#8a5fb0'},SPOT={500:-3.25,1000:-1.75,2000:-0.1,5000:1.6,10000:3.2},coins=hitung.uang(K.lang),more=!coins.includes(2000);for(const k of Object.keys(SPOT))if(coins.includes(+k))U.tag(put(U,new THREE.Group(),SPOT[k]+0.08+(more&&+k===1000?0.82:0),0,3.25),num(k),{dy:0,below:true,color:COL[k]});
       const note=v=>{const g=new THREE.Group(),c=K.M(new THREE.Color(COL[v]).getHex());
-        if(v===500){K.part(new THREE.CylinderGeometry(0.26,0.26,0.05,28),c,g,[0,0.02,0]);const f=flat(0.46,0.46,(x,w,h)=>{x.fillStyle='#2b3138';x.font='900 104px Nunito, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('500',w/2,h/2+6);});f.position.y=0.053;g.add(f);}
+        if(mata().koin.includes(v)){K.part(new THREE.CylinderGeometry(0.26,0.26,0.05,28),c,g,[0,0.02,0]);const f=flat(0.46,0.46,(x,w,h)=>{x.fillStyle='#2b3138';const t=num(v);x.font=`900 ${t.length>3?84:104}px Nunito, sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(t,w/2,h/2+6);});f.position.y=0.053;g.add(f);}
         else{K.box(0.95,0.02,0.48,c,g,[0,0.012,0]);const f=flat(0.92,0.45,(x,w,h)=>{x.strokeStyle='#ffffffaa';x.lineWidth=6;x.strokeRect(8,8,w-16,h-16);x.fillStyle='#fff';x.font=`900 ${v>=10000?66:74}px Nunito, sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(num(v),w/2,h/2+4);});f.position.y=0.026;g.add(f);}
         return g;};
-      const cnt={},money=hitung.UANG.map(v=>{const k=cnt[v]=(cnt[v]||0)+1,o=put(U,note(v),SPOT[v]+(k-1)*0.08,0.004*k,2.1+(k-1)*0.46);o.userData.v=v;o.userData.in=false;G.draggable(o,'uang');return o;});
+      const cnt={},money=coins.map(v=>{const k=cnt[v]=(cnt[v]||0)+1,two=more&&v===1000&&k>3,r=two?k-4:k-1,o=put(U,note(v),(two?SPOT[2000]:SPOT[v])+r*0.08,0.004*k,2.1+r*0.46);o.userData.v=v;o.userData.in=false;G.draggable(o,'uang');return o;});
       const inTray=()=>money.filter(o=>o.userData.in),sum=()=>inTray().reduce((s,o)=>s+o.userData.v,0);
       const lay=()=>inTray().forEach((o,i,a)=>{const c=2,r=Math.floor(i/c),rows=Math.ceil(a.length/c);o.position.set(TX-0.45+(i%c)*0.9,0.075+i*0.004,TZ+(r-(rows-1)/2)*Math.min(0.5,1.35/rows));});
       let round=-1,busy=false,buyer=null;

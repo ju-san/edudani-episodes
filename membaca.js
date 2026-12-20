@@ -14,12 +14,12 @@ const baca={
     [['Mengapa lava panas bisa keluar dari dalam bumi?','Why does hot lava come out of the ground?'],['Rahasia Gunung Api','Secrets of Volcanoes']],
     [['Aku suka hewan yang hidup di air asin.','I like animals that live in salt water.'],['Penghuni Laut Dalam','Life in the Deep Sea']],
     [['Ibu berulang tahun. Aku mau membuat kue sendiri.','It is Mum\'s birthday. I want to make a cake myself.'],['Resep Mudah untuk Anak','Easy Recipes for Kids']],
-    [['Siapa saja yang berjuang merebut kemerdekaan?','Who fought for our independence?'],['Pahlawan Indonesia','Heroes of Indonesia']],
+    [['Siapa saja yang berjuang merebut kemerdekaan?','Who fought for our independence?'],['Pahlawan Indonesia','Heroes of America']],
     [['Aku suka dongeng tentang hewan yang bisa bicara.','I like tales about animals that can talk.'],['Kumpulan Fabel','A Book of Fables']],
     [['Aku menemukan kata “gigih”. Apa artinya, ya?','I found the word “diligent”. What does it mean?'],['Kamus Bahasa','Dictionary']],
     [['Malam ini langit cerah. Apa yang berkilau di atas sana?','The sky is clear tonight. What is twinkling up there?'],['Bintang dan Planet','Stars and Planets']],
     [['Aku punya bibit cabai. Bagaimana cara merawatnya?','I have chilli seedlings. How do I look after them?'],['Ayo Berkebun','Let\'s Garden']],
-    [['Pulau mana yang paling dekat dengan Bali?','Which island is closest to Bali?'],['Atlas Indonesia','Atlas of Indonesia']]
+    [['Pulau mana yang paling dekat dengan Bali?','Which state is bigger, Texas or California?'],['Atlas Indonesia','Atlas of the United States']]
   ],
   // chapters of one book, and what you would look up in them
   bab:[
