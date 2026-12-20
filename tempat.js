@@ -1,5 +1,6 @@
 /* Places outside the classroom, shared by episode packs. List this file before the units that use it in index.json.
-   In build(G,R):  const U=K.tempat.perpus(R);   // also kantin, halaman, rumah, lapangan, koperasi, kebun, lab, dapur, keluarga, jemuran
+   In build(G,R):  const U=K.tempat.perpus(R);   // also kantin, halaman, rumah, lapangan, koperasi, kebun, lab, dapur, keluarga, jemuran,
+   // pasar, kota, taman
    The engine always builds the classroom first; a place empties that room and puts its own things in R.world.
    Same footprint as the classroom: x -5..5, back wall z=-4, camera at +z. Things can be dragged within x ±4.6, z ±3.6.
    U.tag(obj,text,opt)   label that follows an object (readable on a phone, unlike text on a 3D sign)
@@ -317,7 +318,38 @@ function jemuran(R){
   const sg=sign(1.7,0.4,L('Halaman Belakang','Back Yard'),'#fff7d6','#9c3a5b');at(sg,-1.5,1.72,0.62);h.add(sg);
   return U;
 }
+// market square: a stand with two steps for crates (tops at y 0.52 and 0.12), other stalls behind; the front is free
+function pasar(R){
+  const U=begin(R,0xbfe6f7),W=U.W;ground(W,40,14,grass);const pv=ground(W,10.5,5,tiles('#e8d9bd','#dfcdab','#c8b48e'));pv.position.set(0,0.006,0.4);
+  const st=U.stand=grp(W,0,0,-0.85);box(7.1,0.5,1.05,m.wood,st,[0,0.25,0]);box(7.1,0.11,1.05,m.wood,st,[0,0.055,1.2]);box(7.1,0.06,0.04,m.teal,st,[0,0.46,0.53],null,false);
+  for(const x of [-3.5,3.5])box(0.08,2.35,0.08,m.woodD,st,[x,1.17,-1.75]);for(let i=0;i<15;i++)box(0.5,0.05,1.0,i%2?m.white:m.teal,st,[-3.5+i*0.5,2.32,-1.75],[0.3,0,0]);
+  for(const [x,mt] of [[-5.6,m.orange],[5.6,m.red]]){const g=grp(W,x,0,-3.6);box(2.4,0.75,0.8,m.woodD,g,[0,0.37,0]);for(const a of [-1.1,1.1])box(0.07,1.9,0.07,m.woodD,g,[a,0.95,0.3]);for(let i=0;i<6;i++)box(0.42,0.05,1.3,i%2?m.white:mt,g,[-1.05+i*0.42,1.9,0.1],[0.22,0,0]);for(let i=0;i<5;i++)part(new THREE.SphereGeometry(0.15,16,12),[m.red,m.yellow,m.green][i%3],g,[-0.8+i*0.4,0.86,0.1]);}
+  tree(W,-2.2,-6,1.4);tree(W,3.2,-6.3,1.5);
+  const s=sign(2.0,0.42,L('PASAR PAGI','MORNING MARKET'),'#0f7f77');at(s,0,2.02,-1.2);st.add(s);
+  return U;
+}
+// town seen from above: roads along x=-3.6 -1.2 1.2 3.6 and z=-2.6 0 2.6; six blocks between them
+function kota(R){
+  const U=begin(R,0xbfe6f7),W=U.W;ground(W,40,14,grass);
+  const road=M(0x6d7580),line=M(0xf4f1e6),xs=[-3.6,-1.2,1.2,3.6],zs=[-2.6,0,2.6];
+  for(const x of xs)box(0.78,0.012,6.0,road,W,[x,0.006,0],null,false);for(const z of zs)box(8.0,0.012,0.78,road,W,[0,0.007,z],null,false);
+  for(const z of zs)for(let i=0;i<3;i++)for(const a of [-0.45,0,0.45])box(0.26,0.005,0.045,line,W,[-2.4+i*2.4+a,0.0155,z],null,false);
+  for(const x of xs)for(const z of [-1.3,1.3])for(const a of [-0.5,0,0.5])box(0.045,0.005,0.26,line,W,[x,0.0155,z+a],null,false);
+  for(let i=0;i<3;i++)for(const z of [-1.3,1.3])box(1.62,0.03,1.8,mat.stone,W,[-2.4+i*2.4,0.015,z],null,false);
+  for(const [x,z,s] of [[-5.1,-3.4,0.9],[-5.3,-0.6,0.8],[5.2,-2.6,0.95],[5.3,0.9,0.8],[-2.6,-4.3,0.8],[0.4,-4.5,0.9],[2.9,-4.2,0.8],[-5.2,2.4,0.75]])tree(W,x,z,s);
+  return U;
+}
+// city park: grass with a path, a pond and flower beds; the middle is free
+function taman(R){
+  const U=begin(R,0xb5e2f6),W=U.W;ground(W,40,14,grass);
+  const sand=M(0xe6d5ae),dirt=M(0x9a7350);box(13,0.012,0.85,sand,W,[0,0.006,0.05],null,false);box(0.85,0.012,3.0,sand,W,[0,0.0065,-2.0],null,false);
+  part(new THREE.CylinderGeometry(1,1,0.02,44).scale(1.35,1,0.6),mat.stone,W,[-3.0,0.01,-3.5],null,false);part(new THREE.CylinderGeometry(1,1,0.02,44).scale(1.2,1,0.48),mat.water,W,[-3.0,0.02,-3.5],null,false);
+  for(const [x,z,s] of [[-5.4,-2.2,1.2],[5.3,-2.8,1.3],[-1.0,-4.7,1.2],[3.4,-4.6,1.35],[5.9,0.8,1.1],[-6.0,1.2,1.1]])tree(W,x,z,s);
+  const bed=grp(W,2.1,0,-3.5);part(new THREE.CylinderGeometry(1,1,0.08,36).scale(1.1,1,0.4),dirt,bed,[0,0.04,0]);for(let i=0;i<9;i++){const x=-0.8+i*0.2,z=i%2?0.14:-0.12;box(0.02,0.2,0.02,m.leaf,bed,[x,0.16,z]);part(new THREE.SphereGeometry(0.07,12,10),[m.red,m.yellow,m.pink][i%3],bed,[x,0.29,z]);}
+  const s=sign(1.5,0.4,L('TAMAN KOTA','CITY PARK'),'#3d7a3a'),b=grp(W,0,0,-3.5);for(const a of [-0.65,0.65])box(0.07,1.0,0.07,m.woodD,b,[a,0.5,0]);at(s,0,0.95,0.06);b.add(s);
+  return U;
+}
 // walk a character to x,z; apps from before K.walk just put it there
 const walk=(c,x,z,o={})=>{if(K.walk)return K.walk(c,{x,z},o);c.position.x=x;c.position.z=z;if(o.face!=null)c.rotation.y=o.face;if(o.pose)c.userData.pose=o.pose;return Promise.resolve();};
-K.tempat={walk,begin,perpus,kantin,halaman,rumah,lapangan,koperasi,kebun,lab,dapur,keluarga,jemuran,items:I,sign,table,bench,tree,bookcase,binOf,mat,esc};
+K.tempat={walk,begin,perpus,kantin,halaman,rumah,lapangan,koperasi,kebun,lab,dapur,keluarga,jemuran,pasar,kota,taman,items:I,sign,table,bench,tree,bookcase,binOf,mat,esc};
 })();

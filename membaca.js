@@ -1,5 +1,5 @@
-/* Episode pack: more reading episodes for Unit 2 "Gemar Membaca" (Episode 5-6) and Unit 7 "Jago Membaca" (Episode 19-20).
-   Unit 2 itself is made in unit2.js, Unit 7 in bagian2.js.
+/* Episode pack: more reading episodes for Unit 2 "Gemar Membaca" (Episode 5-6) and Unit 8 "Jago Membaca" (Episode 22-23).
+   Unit 2 itself is made in unit2.js, Unit 8 in bagian2.js.
    Needs tempat.js (places, labels, cards) listed before it in index.json.
    All reading texts are in K.baca as [Indonesian, English], so they can be changed without touching the episodes.
    In every list of answers the FIRST one is right; the game shuffles them. Checked by test/membaca.mjs. */
@@ -208,7 +208,7 @@ K.addPack({units:[],episodes:[
   },
   /* ---- 7: school yard, riddles and a secret word ---- */
   {
-    id:'ep4d',unit:'u7',no:19,title:{id:'Berburu Huruf',en:'Letter Hunt'},color:CO,shade:SH,icon:'gem',
+    id:'ep4d',unit:'u8',no:22,title:{id:'Berburu Huruf',en:'Letter Hunt'},color:CO,shade:SH,icon:'gem',
     blurb:{id:'Di halaman sekolah: pecahkan teka-teki, susun kata rahasia',en:'In the school yard: solve riddles, spell the secret word'},time:190,max:620,
     goal:{id:'Ada 5 huruf tersembunyi di halaman sekolah. Baca teka-tekinya, temukan benda yang dimaksud, lalu susun hurufnya menjadi kata rahasia!',
           en:'Five letters are hidden in the school yard. Read the riddles, find the things they describe, then put the letters together to spell the secret word!'},
@@ -254,7 +254,7 @@ K.addPack({units:[],episodes:[
   },
   /* ---- 8: field, the news: questions, then fact or opinion ---- */
   {
-    id:'ep4e',unit:'u7',no:20,title:{id:'Wartawan Cilik',en:'Young Reporter'},color:CO,shade:SH,icon:'chat',
+    id:'ep4e',unit:'u8',no:23,title:{id:'Wartawan Cilik',en:'Young Reporter'},color:CO,shade:SH,icon:'chat',
     blurb:{id:'Di lapangan: baca berita, jawab pertanyaan, pilah fakta',en:'On the field: read the news, answer questions, sort the facts'},time:250,max:720,
     goal:{id:'Ada berita baru di papan mading! Baca dengan teliti, jawab pertanyaan 4 teman, lalu bedakan mana fakta dan mana pendapat.',
           en:'There is news on the school board! Read it carefully, answer the questions of 4 friends, then tell facts from opinions.'},
