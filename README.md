@@ -5,6 +5,8 @@ Folder ini berisi paket episode yang diunduh aplikasi dari internet. Isinya **ti
 ## Isi folder
 
 - `index.json`: daftar paket dan nomor versinya.
+- `alamat.js`: memindahkan HP yang memakai APK lama dari alamat GitHub Pages ke alamat Cloudflare Pages, termasuk rekaman suara yang sudah tersimpan. Dites dengan `node test/alamat.mjs`.
+- `_headers`: pengaturan Cloudflare Pages supaya aplikasi boleh mengambil file dari alamat ini.
 - `unit2.js`: contoh paket berisi Unit 2 "Gemar Membaca" dengan Episode 4 "Ayo Membaca".
 - `tempat.js`: lokasi di luar kelas yang bisa dipakai semua paket. Harus ditulis **sebelum** unit yang memakainya di `"files"`.
 - `membaca.js`: Episode 5-6 untuk Unit 2 (`ep4b`, `ep4c`) dan Episode 31-32 untuk Unit 11 (`ep4d`, `ep4e`): mencocokkan judul dan daftar isi, menyusun cerita, teka-teki, serta berita dengan fakta dan pendapat.
@@ -31,8 +33,9 @@ Folder ini berisi paket episode yang diunduh aplikasi dari internet. Isinya **ti
 ## Hosting yang dipakai
 
 - Repo: https://github.com/ju-san/edudani-episodes (publik, branch `main`)
-- GitHub Pages: https://ju-san.github.io/edudani-episodes/index.json
-- Alamat ini sudah diisi di `K.PACK_URL` (`www/js/packs.js`). APK yang dibuild setelah ini otomatis mengecek episode baru.
+- Cloudflare Pages (proyek `edudani-episodes`, terbit otomatis setiap `git push` ke `main`): https://edudani-episodes.pages.dev/index.json
+- GitHub Pages (alamat lama, masih dipakai APK 1.20 ke bawah sampai menerima `alamat.js`): https://ju-san.github.io/edudani-episodes/index.json
+- Alamat Cloudflare sudah diisi di `K.PACK_URL` (`www/js/packs.js`). APK yang dibuild setelah ini otomatis mengecek episode baru.
 
 ## Menambah episode baru (tanpa APK baru)
 
@@ -51,7 +54,7 @@ Folder ini berisi paket episode yang diunduh aplikasi dari internet. Isinya **ti
    git commit -m "Tambah episode 5"
    git push
    ```
-   GitHub Pages memperbarui situs dalam sekitar 1 menit.
+   Cloudflare Pages dan GitHub Pages memperbarui situs dalam sekitar 1 menit.
 
 Aplikasi mengecek server setiap kali beranda dibuka, paling sering 30 menit sekali, atau saat tombol **Lainnya → Cek episode baru** ditekan. Episode yang sudah diunduh tersimpan di HP dan tetap bisa dimainkan tanpa internet.
 

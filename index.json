@@ -1,5 +1,5 @@
 {
-  "version": 14,
+  "version": 15,
   "minApp": 1,
-  "files": ["unit2.js", "tempat.js", "membaca.js", "unit3.js", "unit4.js", "ipas.js", "negara.js", "mandiri.js", "inggris.js", "logika.js", "bumi.js", "ruang.js", "bagian2.js", "event.js", "arab.js", "jepang.js", "korea.js", "cina.js", "suara.js"]
+  "files": ["alamat.js", "unit2.js", "tempat.js", "membaca.js", "unit3.js", "unit4.js", "ipas.js", "negara.js", "mandiri.js", "inggris.js", "logika.js", "bumi.js", "ruang.js", "bagian2.js", "event.js", "arab.js", "jepang.js", "korea.js", "cina.js", "suara.js"]
 }
