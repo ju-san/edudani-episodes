@@ -11,6 +11,7 @@
    U.view(halfWidth,z,up) move the camera closer so that x ±halfWidth fills the screen; z / up: look further to the
                          front (landscape / upright phone, where a higher `up` keeps the scene above the card)
    U.hop(obj)            a little jump
+   K.tempat.alat         small helpers: put, grp, kid, touch, opts, quiz (questions with answer buttons), ...
    K.tempat.walk(char,x,z,{speed,face,pose})  walk there (apps without walking: jump there); returns a Promise */
 (function(){
 const {P,m,PI,V}=K.kit,L=K.kit.L||((id)=>id);
@@ -351,5 +352,37 @@ function taman(R){
 }
 // walk a character to x,z; apps from before K.walk just put it there
 const walk=(c,x,z,o={})=>{if(K.walk)return K.walk(c,{x,z},o);c.position.x=x;c.position.z=z;if(o.face!=null)c.rotation.y=o.face;if(o.pose)c.userData.pose=o.pose;return Promise.resolve();};
-K.tempat={walk,begin,perpus,kantin,halaman,rumah,lapangan,koperasi,kebun,lab,dapur,keluarga,jemuran,pasar,kota,taman,items:I,sign,table,bench,tree,bookcase,binOf,mat,esc};
+/* ---------- small helpers for episodes: const {put,grp,kid,...}=K.tempat.alat ---------- */
+const rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const ghost=new THREE.MeshBasicMaterial({visible:false});
+const alat={
+  rnd,pick,shuffle,grp,
+  put(U,o,x,y,z,ry=0){at(o,x,y,z,ry);U.W.add(o);return o;},
+  kid(U,id,x,z,ry=0,s=1,nm=''){const c=K.makeChar(id,'diri');at(c,x,0,z,ry);U.W.add(c);c.scale.multiplyScalar(s);if(nm)c.userData.nm=nm;K.snapPose(c);return c;},
+  // the child the player chose; dressed in the player's accessories by the game (userData.me)
+  me(U,x,z,ry=0,s=1){const c=alat.kid(U,(K.player&&K.player()||{}).kind==='p'?'murJ2':'murL',x,z,ry,s);c.userData.me=true;return c;},
+  wave(U,c,ms=2200){c.userData.pose='lambai';U.after(ms,()=>{if(c.userData.pose==='lambai')c.userData.pose='diri';});},
+  cyl:(r,h,r2=r,n=28)=>new THREE.CylinderGeometry(r,r2,h,n),ball:(r,w=24,h=16)=>new THREE.SphereGeometry(r,w,h),cone:(r,h,n=32)=>new THREE.ConeGeometry(r,h,n),
+  // an unseen block that makes a thing easier to tap: touch(group,[w,h,d],[x,y,z])
+  touch(g,s,p){const o=part(new THREE.BoxGeometry(...s),ghost,g,p,null,false);K.noEdge.push(o);return o;},
+  gone(U,o){o.visible=false;U.W.remove(o);},
+  para:(t,st='')=>`<p${st?` style="${st}"`:''}>${esc(t)}</p>`,
+  big:(t,px=20)=>`<p style="font-size:${px}px;font-weight:900;line-height:1.25;text-align:center;margin:0 0 8px">${esc(t)}</p>`,
+  // answer buttons: list of [value,text]; `out`: values that were tried already. Read with card.on(b=>b.dataset.a)
+  opts:(list,out=new Set(),basis=100)=>`<div class="opts">${list.map(([i,t])=>`<button type="button" data-a="${i}"${out.has(i)?' disabled':''} style="flex-basis:${basis}%;min-height:46px">${esc(t)}</button>`).join('')}</div>`,
+  /* Questions with answer buttons, one after the other. o: list [{q,opsi:[right,wrong,...]}], task, title(n,total), body(q), hint(q), next(),
+     optional show(q,n) when a question appears, right(q,n), pos(q) for the points, basis (button width in %), gap (ms before the next one), cost */
+  quiz(U,G,card,o){
+    let n=0,live=false,out=null,order=[];
+    const draw=()=>card.set(o.body(o.list[n])+alat.opts(order.map(i=>[i,o.list[n].opsi[i]]),out,o.basis||100));
+    const show=()=>{const q=o.list[n];out=new Set();order=shuffle(q.opsi.map((_,i)=>i));card.title(o.title(n,o.list.length));if(o.show)o.show(q,n);draw();card.fold(false);live=true;};
+    const pos=q=>o.pos?o.pos(q):new THREE.Vector3(0,1.7,0);
+    card.on(b=>{if(!live||!G.running||b.dataset.a==null)return;const i=+b.dataset.a,q=o.list[n];
+      if(i){if(out.has(i))return;out.add(i);U.wrong(G,o.cost||15,pos(q));G.say(o.hint(q));draw();return;}
+      live=false;G.done(o.task,pos(q));if(o.right)o.right(q,n);n++;U.after(o.gap||1400,()=>{if(n<o.list.length)show();else o.next();});});
+    return {show};
+  }
+};
+K.tempat={alat,walk,begin,ground,walls,perpus,kantin,halaman,rumah,lapangan,koperasi,kebun,lab,dapur,keluarga,jemuran,pasar,kota,taman,items:I,sign,table,bench,tree,bookcase,binOf,mat,esc};
 })();

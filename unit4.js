@@ -1,4 +1,4 @@
-/* Episode pack: Unit 4 "Petualangan Matematika" (Episode 10-12) and Unit 10 of part 2, made in bagian2.js (Episode 26-27): maths for grade 4 in five places: money, fractions, area and
+/* Episode pack: Unit 4 "Petualangan Matematika" (Episode 10-12) and Unit 13 of part 2, made in bagian2.js (Episode 35-36): maths for grade 4 in five places: money, fractions, area and
    perimeter, time, and data. Needs tempat.js (places, labels, cards) listed before it in index.json.
    All exercises are made at random by K.hitung, plain arithmetic without 3D, checked by test/hitung.mjs. */
 (function(){
@@ -274,7 +274,7 @@ K.addPack({
   },
   /* ---- 17: home, telling and working out the time ---- */
   {
-    id:'mtk4',unit:'u10',no:26,title:{id:'Tepat Waktu',en:'Right on Time'},color:CO,shade:SH,icon:'ring',
+    id:'mtk4',unit:'u13',no:35,title:{id:'Tepat Waktu',en:'Right on Time'},color:CO,shade:SH,icon:'ring',
     blurb:{id:'Di rumah: atur jarum jam supaya tidak terlambat',en:'At home: set the clock so nobody is late'},time:230,max:600,
     goal:{id:'Anak disiplin pandai mengatur waktu! Hitung kapan harus berangkat, belajar, dan tidur, lalu putar jarum jam besar ke waktu yang tepat.',
           en:'Good planners are never late! Work out when to leave, to study and to sleep, then turn the hands of the big clock to the right time.'},
@@ -322,7 +322,7 @@ K.addPack({
   },
   /* ---- 18: field, data and lengths (boss) ---- */
   {
-    id:'mtk5',unit:'u10',no:27,title:{id:'Hari Olahraga',en:'Sports Day'},color:CO,shade:SH,icon:'trophy',
+    id:'mtk5',unit:'u13',no:36,title:{id:'Hari Olahraga',en:'Sports Day'},color:CO,shade:SH,icon:'trophy',
     blurb:{id:'Di lapangan: buat diagram batang dan tentukan juara lompat jauh',en:'On the field: build a bar chart and find the long jump winners'},time:290,max:700,
     goal:{id:'Hari Olahraga tiba! Hitung bola di lapangan, buat diagram batangnya, jawab pertanyaan Pak Guru, lalu tentukan juara lompat jauh.',
           en:'It is Sports Day! Count the balls on the field, build the bar chart, answer the teacher\'s questions, then find the winners of the long jump.'},
