@@ -6,6 +6,7 @@ Folder ini berisi paket episode yang diunduh aplikasi dari internet. Isinya **ti
 
 - `index.json`: daftar paket dan nomor versinya.
 - `alamat.js`: memindahkan HP yang memakai APK lama dari alamat GitHub Pages ke alamat Cloudflare Pages, termasuk rekaman suara yang sudah tersimpan. Dites dengan `node test/alamat.mjs`.
+- `privasi.html` dan `hapus-akun.html`: halaman wajib untuk Google Play (https://edudani-episodes.pages.dev/privasi dan /hapus-akun). Jangan dihapus atau dipindah. Aslinya di `playstore/web`; ubah di sana, lalu salin ke sini.
 - `_headers`: pengaturan Cloudflare Pages supaya aplikasi boleh mengambil file dari alamat ini.
 - `unit2.js`: contoh paket berisi Unit 2 "Gemar Membaca" dengan Episode 4 "Ayo Membaca".
 - `tempat.js`: lokasi di luar kelas yang bisa dipakai semua paket. Harus ditulis **sebelum** unit yang memakainya di `"files"`.
