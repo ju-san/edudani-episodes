@@ -16,6 +16,8 @@
 (function(){
 const {P,m,PI,V}=K.kit,L=K.kit.L||((id)=>id);
 const {box,part,ell,lathe,M}=K;
+// grown-ups are about 30% taller than the children, also in apps up to 1.24 where it was only 15%
+if(K.makeChar&&!K.makeChar.tinggi){const buat=K.makeChar;K.makeChar=(id,pose)=>{const c=buat(id,pose);if(/^guru/.test(id)&&c.scale.x<1.22)c.scale.setScalar(1.22);return c;};K.makeChar.tinggi=true;}
 const DIM=0.78; // how much softer the light is outside the classroom
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const at=(o,x,y,z,ry=0)=>{o.position.set(x,y,z);o.rotation.y=ry;return o;};

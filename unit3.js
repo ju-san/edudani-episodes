@@ -285,7 +285,7 @@ K.addPack({
   },
   /* ---- 12: home, if-then rules ---- */
   {
-    id:'ep8',unit:'u12',no:33,title:{id:'Siapkan Tas Sendiri',en:'Pack Your Own Bag'},color:CO,shade:SH,icon:'home',
+    id:'ep8',unit:'u12',no:42,title:{id:'Siapkan Tas Sendiri',en:'Pack Your Own Bag'},color:CO,shade:SH,icon:'home',
     blurb:{id:'Di rumah: isi tas sesuai jadwal dan cuaca',en:'At home: pack by the timetable and the weather'},time:210,max:760,
     goal:{id:'Anak mandiri menyiapkan keperluannya sendiri! Rapikan tempat tidur, isi tas untuk 3 hari sesuai jadwal dan aturannya, lalu matikan lampu sebelum berangkat.',
           en:'Independent children get their own things ready! Make the bed, pack the bag for 3 days by the timetable and the rules, then turn off the lamp before you leave.'},
@@ -347,7 +347,7 @@ K.addPack({
   },
   /* ---- 13: sports field, boss ---- */
   {
-    id:'ep9',unit:'u12',no:34,title:{id:'Kode Gudang Olahraga',en:'The Sports Shed Code'},color:CO,shade:SH,icon:'lock',
+    id:'ep9',unit:'u12',no:43,title:{id:'Kode Gudang Olahraga',en:'The Sports Shed Code'},color:CO,shade:SH,icon:'lock',
     blurb:{id:'Di lapangan: pecahkan kode, lalu simpan alatnya',en:'On the field: crack the code and put things away'},time:270,max:880,
     goal:{id:'Olahraga selesai, tetapi gudangnya terkunci! Cari 3 kartu petunjuk di lapangan, pecahkan kodenya, lalu simpan kembali kerucut ke gudang.',
           en:'Sports class is over, but the shed is locked! Find 3 clue cards on the field, crack the code, then put the cones back in the shed.'},

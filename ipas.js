@@ -19,7 +19,7 @@ const ipas={
   ubah(){const k=Object.keys(ipas.UBAH);return shuffle(k).slice(0,4).map(id=>({id,opsi:[id,...shuffle(k.filter(x=>x!==id)).slice(0,2)]}));},
   // --- Indonesia ---
   PULAU:['sumatra','jawa','kalimantan','sulawesi','papua'],
-  ASAL:{rendang:'sumatra',pempek:'sumatra',saman:'sumatra',gudeg:'jawa',angklung:'jawa',reog:'jawa',banjar:'kalimantan',sasirangan:'kalimantan',bekantan:'kalimantan',
+  ASAL:{rendang:'sumatra',pempek:'sumatra',saman:'sumatra',gudeg:'jawa',batik:'jawa',reog:'jawa',banjar:'kalimantan',sasirangan:'kalimantan',bekantan:'kalimantan',
     coto:'sulawesi',anoa:'sulawesi',pakarena:'sulawesi',noken:'papua',sentani:'papua',jaya:'papua'},
   // five things to find, at most two from one island
   asal(from=ipas.ASAL){const n={},o=[];for(const id of shuffle(Object.keys(from))){const p=from[id];if((n[p]||0)>1)continue;n[p]=(n[p]||0)+1;o.push(id);if(o.length===5)break;}return o;},
@@ -173,7 +173,7 @@ function nusantara(){
     kalimantan:L('Belum tepat. Suku Dayak tinggal di Kalimantan.','Not quite. The Dayak live in Kalimantan.'),sulawesi:L('Belum tepat. Suku Toraja tinggal di Sulawesi Selatan.','Not quite. The Toraja live in South Sulawesi.'),
     papua:L('Belum tepat. Suku Dani tinggal di pegunungan Papua.','Not quite. The Dani live in the mountains of Papua.')};
   const IT={rendang:[L('rendang','rendang, a rich beef dish'),L('Sumatra Barat','West Sumatra')],pempek:[L('pempek','pempek fish cakes'),L('Sumatra Selatan','South Sumatra')],saman:[L('tari Saman','the Saman dance'),L('Aceh, Sumatra','Aceh, Sumatra')],
-    gudeg:[L('gudeg','gudeg, a sweet jackfruit stew'),L('Yogyakarta, Jawa','Yogyakarta, Java')],angklung:[L('angklung','the angklung, a bamboo instrument'),L('Jawa Barat','West Java')],reog:[L('reog Ponorogo','the Reog Ponorogo dance'),L('Jawa Timur','East Java')],
+    gudeg:[L('gudeg','gudeg, a sweet jackfruit stew'),L('Yogyakarta, Jawa','Yogyakarta, Java')],batik:[L('kain batik Megamendung','Megamendung batik cloth'),L('Jawa Barat','West Java')],reog:[L('reog Ponorogo','the Reog Ponorogo dance'),L('Jawa Timur','East Java')],
     banjar:[L('soto Banjar','soto Banjar soup'),L('Kalimantan Selatan','South Kalimantan')],sasirangan:[L('kain sasirangan','sasirangan cloth'),L('Kalimantan Selatan','South Kalimantan')],
     bekantan:[L('bekantan, monyet berhidung panjang','the long-nosed proboscis monkey'),L('hutan bakau Kalimantan','the mangrove forests of Kalimantan')],
     coto:[L('coto Makassar','coto Makassar soup'),L('Sulawesi Selatan','South Sulawesi')],anoa:[L('anoa, kerbau kecil','the anoa, a tiny buffalo'),L('hutan Sulawesi','the forests of Sulawesi')],pakarena:[L('tari Pakarena','the Pakarena dance'),L('Sulawesi Selatan','South Sulawesi')],

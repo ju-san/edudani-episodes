@@ -37,7 +37,7 @@ const NEGARA={
       west:['Plank house','home of the Makah people','Not quite. The Makah live on the Pacific coast of Washington, in the West.']},
     asal:{
       liberty:['ne','the Statue of Liberty','New York City'],maple:['ne','the state that makes the most maple syrup','Vermont'],chowder:['ne','New England clam chowder','Massachusetts'],
-      jazz:['se','the city where jazz was born','New Orleans, Louisiana'],glades:['se','the Everglades, a wetland full of alligators','Florida'],mammoth:['se','Mammoth Cave, the longest cave in the world','Kentucky'],
+      gumbo:['se','gumbo, a thick seafood stew','New Orleans, Louisiana'],glades:['se','the Everglades, a wetland full of alligators','Florida'],mammoth:['se','Mammoth Cave, the longest cave in the world','Kentucky'],
       rushmore:['mw','Mount Rushmore','South Dakota'],pizza:['mw','the home of deep-dish pizza','Chicago, Illinois'],arch:['mw','the Gateway Arch','St. Louis, Missouri'],
       canyon:['sw','the Grand Canyon','Arizona'],navajo:['sw','the home of Navajo rugs','Arizona and New Mexico'],alamo:['sw','the Alamo','San Antonio, Texas'],
       golden:['west','the Golden Gate Bridge','San Francisco, California'],geyser:['west','Old Faithful, a famous geyser','Yellowstone, Wyoming'],hula:['west','the home of hula dancing','Hawaii']},
@@ -77,7 +77,7 @@ const NEGARA={
       nebuta:['tohoku','大きな灯ろうのねぶた祭','青森県'],wanko:['tohoku','わんこそば','岩手県'],wappa:['tohoku','木のおべんとう箱「曲げわっぱ」','秋田県'],
       fuji:['chubu','日本一高い富士山','静岡県と山梨県'],kishimen:['chubu','平たいめんのきしめん','愛知県'],wajima:['chubu','うるしの器「輪島ぬり」','石川県'],
       himeji:['kinki','白くて美しい姫路城','兵庫県'],takoyaki:['kinki','たこ焼き','大阪府'],biwa:['kinki','日本一大きな湖、びわ湖','滋賀県'],
-      sakura:['kyushu','けむりを上げる火山、桜島','鹿児島県'],arita:['kyushu','焼き物の有田焼','佐賀県'],sanshin:['kyushu','三本のげんの楽器「三線」','沖縄県']},
+      sakura:['kyushu','けむりを上げる火山、桜島','鹿児島県'],arita:['kyushu','焼き物の有田焼','佐賀県'],goya:['kyushu','にがい野菜のゴーヤーチャンプルー','沖縄県']},
     teks:{guru:'先生: "日本には、地方ごとにちがう文化があります。いっしょに知りましょう！"',tempat:'伝統の家を5つ置く',asal:'どの地方か見つける',judul:'伝統の家',
       nomor:n=>`どこのもの？ ${n}/5`,tanya:x=>`${x}で有名なのは、どの地方？`,ketuk:'地図の地方をタップしよう。',bukan:d=>`${d}ではありません。ほかの地方をさがそう。`,betul:t=>`正かい！${t}です。`}
   },
@@ -107,7 +107,7 @@ const NEGARA={
       jeju:['돌담집','센 바람에 견디게 줄로 지붕을 묶은 집','아쉬워요. 바람과 돌이 많은 곳은 제주도예요.']},
     asal:{
       palace:['seoul','경복궁','서울'],hwaseong:['seoul','수원 화성','경기도 수원'],dojagi:['seoul','이천 도자기','경기도 이천'],
-      seorak:['gangwon','설악산','강원도 속초와 인제'],dak:['gangwon','춘천 닭갈비','강원도 춘천'],arirang:['gangwon','정선 아리랑','강원도 정선'],
+      seorak:['gangwon','설악산','강원도 속초와 인제'],dak:['gangwon','춘천 닭갈비','강원도 춘천'],gamja:['gangwon','감자로 만든 감자옹심이','강원도 강릉'],
       bibim:['jeolla','전주비빔밥','전라도 전주'],ganggang:['jeolla','둥글게 돌며 노는 강강술래','전라도 남쪽 바닷가'],nokcha:['jeolla','보성 녹차밭','전라도 보성'],
       hahoe:['gyeongsang','안동 하회탈','경상도 안동'],cheom:['gyeongsang','별을 보던 첨성대','경상도 경주'],haeundae:['gyeongsang','해운대 바닷가','부산'],
       halla:['jeju','남한에서 가장 높은 한라산','제주도'],haenyeo:['jeju','바닷속에서 일하는 해녀','제주도'],gyul:['jeju','감귤이 가장 많이 나는 곳','제주도']},
@@ -140,8 +140,8 @@ const NEGARA={
       yunnan:['竹楼','傣族人住的竹子高脚屋','还差一点。傣族人生活在云南。']},
     asal:{
       gugong:['beijing','故宫','北京'],jingju:['beijing','京剧','北京'],chengde:['beijing','避暑山庄','河北承德'],
-      nadam:['neimeng','赛马和摔跤的那达慕大会','内蒙古'],matou:['neimeng','马头琴','内蒙古'],hulun:['neimeng','呼伦贝尔大草原','内蒙古'],
-      bingma:['shaanxi','兵马俑','陕西西安'],paomo:['shaanxi','西安羊肉泡馍','陕西西安'],yaogu:['shaanxi','安塞腰鼓','陕西延安'],
+      nadam:['neimeng','赛马和摔跤的那达慕大会','内蒙古'],naicha:['neimeng','咸奶茶','内蒙古'],hulun:['neimeng','呼伦贝尔大草原','内蒙古'],
+      bingma:['shaanxi','兵马俑','陕西西安'],paomo:['shaanxi','西安羊肉泡馍','陕西西安'],dayan:['shaanxi','大雁塔','陕西西安'],
       wuyi:['fujian','武夷山','福建武夷山市'],dehua:['fujian','德化白瓷','福建德化'],gulang:['fujian','鼓浪屿','福建厦门'],
       mixian:['yunnan','过桥米线','云南蒙自'],shilin:['yunnan','石头像树林一样的石林','云南昆明'],gajah:['yunnan','野生亚洲象','云南西双版纳']},
     teks:{guru:'老师: "我们国家有许多民族和文化。一起来认识吧！"',tempat:'摆放5座传统民居',asal:'找到它在哪里',judul:'传统民居',
