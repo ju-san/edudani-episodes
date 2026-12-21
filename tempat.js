@@ -364,6 +364,8 @@ const alat={
   kid(U,id,x,z,ry=0,s=1,nm=''){const c=K.makeChar(id,'diri');at(c,x,0,z,ry);U.W.add(c);c.scale.multiplyScalar(s);if(nm)c.userData.nm=nm;K.snapPose(c);return c;},
   // the child the player chose; dressed in the player's accessories by the game (userData.me)
   me(U,x,z,ry=0,s=1){const c=alat.kid(U,(K.player&&K.player()||{}).kind==='p'?'murJ2':'murL',x,z,ry,s);c.userData.me=true;return c;},
+  // a friend for that child: a boy plays with a boy, a girl with a girl (a boy and a girl are never alone together)
+  teman(U,x,z,ry=0,s=1){return alat.kid(U,(K.player&&K.player()||{}).kind==='p'?'murJ':'murL',x,z,ry,s);},
   wave(U,c,ms=2200){c.userData.pose='lambai';U.after(ms,()=>{if(c.userData.pose==='lambai')c.userData.pose='diri';});},
   cyl:(r,h,r2=r,n=28)=>new THREE.CylinderGeometry(r,r2,h,n),ball:(r,w=24,h=16)=>new THREE.SphereGeometry(r,w,h),cone:(r,h,n=32)=>new THREE.ConeGeometry(r,h,n),
   // an unseen block that makes a thing easier to tap: touch(group,[w,h,d],[x,y,z])

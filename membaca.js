@@ -13,7 +13,7 @@ const baca={
   buku:[
     [['Mengapa lava panas bisa keluar dari dalam bumi?','Why does hot lava come out of the ground?'],['Rahasia Gunung Api','Secrets of Volcanoes']],
     [['Aku suka hewan yang hidup di air asin.','I like animals that live in salt water.'],['Penghuni Laut Dalam','Life in the Deep Sea']],
-    [['Ibu berulang tahun. Aku mau membuat kue sendiri.','It is Mum\'s birthday. I want to make a cake myself.'],['Resep Mudah untuk Anak','Easy Recipes for Kids']],
+    [['Adik ingin camilan sehat. Aku mau membuatnya sendiri.','My little brother wants a healthy snack. I want to make it myself.'],['Resep Mudah untuk Anak','Easy Recipes for Kids']],
     [['Siapa saja yang berjuang merebut kemerdekaan?','Who fought for our independence?'],['Pahlawan Indonesia','Heroes of America']],
     [['Aku suka dongeng tentang hewan yang bisa bicara.','I like tales about animals that can talk.'],['Kumpulan Fabel','A Book of Fables']],
     [['Aku menemukan kata “gigih”. Apa artinya, ya?','I found the word “diligent”. What does it mean?'],['Kamus Bahasa','Dictionary']],
@@ -35,8 +35,8 @@ const baca={
      judul:[['Kacang Hijau Dina','Dina\'s Bean Plant'],['Pot yang Pecah','The Broken Pot'],['Dina Pergi ke Pasar','Dina Goes to the Market']]},
     {hal:[['Budi membuat layang-layang dari kertas dan bambu.','Budi makes a kite from paper and bamboo.'],['Setelah jadi, ia menerbangkannya di lapangan.','When it is finished, he flies it on the field.'],['Tiba-tiba angin kencang datang dan layang-layang itu tersangkut di pohon.','Suddenly a strong wind blows and the kite gets stuck in a tree.'],['Ayah menurunkannya dengan tangga, dan Budi tersenyum lagi.','Dad gets it down with a ladder, and Budi smiles again.']],
      judul:[['Layang-Layang yang Tersangkut','The Stuck Kite'],['Ayah Memanjat Gunung','Dad Climbs a Mountain'],['Cara Menanam Bambu','How to Plant Bamboo']]},
-    {hal:[['Pagi itu langit mendung, jadi Sari membawa payung.','The morning sky is cloudy, so Sari takes an umbrella.'],['Benar saja, hujan turun saat sekolah usai.','Sure enough, it is raining when school ends.'],['Di gerbang, Umar berteduh karena tidak membawa payung.','At the gate, Umar is waiting because he has no umbrella.'],['Akhirnya, mereka pulang berdua di bawah payung Sari.','In the end, they walk home together under Sari\'s umbrella.']],
-     judul:[['Satu Payung Berdua','One Umbrella for Two'],['Payung yang Hilang','The Lost Umbrella'],['Umar Lupa Mengerjakan PR','Umar Forgets His Homework']]},
+    {hal:[['Pagi itu langit mendung, jadi Sari membawa payung.','The morning sky is cloudy, so Sari takes an umbrella.'],['Benar saja, hujan turun saat sekolah usai.','Sure enough, it is raining when school ends.'],['Di gerbang, Aisyah berteduh karena tidak membawa payung.','At the gate, Aisyah is waiting because she has no umbrella.'],['Akhirnya, mereka pulang berdua di bawah payung Sari.','In the end, they walk home together under Sari\'s umbrella.']],
+     judul:[['Satu Payung Berdua','One Umbrella for Two'],['Payung yang Hilang','The Lost Umbrella'],['Aisyah Lupa Mengerjakan PR','Aisyah Forgets Her Homework']]},
     {hal:[['Seekor semut terjatuh ke sungai saat sedang minum.','An ant falls into the river while it is drinking.'],['Merpati melihatnya dan segera menjatuhkan sehelai daun.','A dove sees this and quickly drops a leaf.'],['Semut naik ke daun itu dan selamat sampai ke tepi.','The ant climbs onto the leaf and gets safely to the bank.'],['Esoknya, semut membalas: ia menggigit kaki pemburu yang mengincar merpati.','The next day the ant pays it back: it bites a hunter who is after the dove.']],
      judul:[['Semut dan Merpati Saling Menolong','The Ant and the Dove Help Each Other'],['Pemburu yang Baik Hati','The Kind Hunter'],['Mengapa Daun Bisa Gugur','Why Leaves Fall']]},
     {hal:[['Aisyah mendengar suara mengeong dari balik semak.','Aisyah hears something meowing behind a bush.'],['Ternyata di sana ada anak kucing yang kakinya terluka.','It turns out to be a kitten with a hurt leg.'],['Ia membersihkan luka itu, lalu membalutnya.','She cleans the wound and puts a bandage on it.'],['Seminggu kemudian, anak kucing itu sudah bisa berlari.','A week later, the kitten can run again.']],
@@ -215,7 +215,7 @@ K.addPack({units:[],episodes:[
     how:{id:'Ketuk benda yang cocok dengan teka-teki · salah benda mengurangi 20 poin, salah kata 30 poin',en:'Tap the thing that fits the riddle · a wrong thing costs 20 points, a wrong word 30 points'},
     build(G,R){
       const U=T.halaman(R);U.view(4.5,0.2,2.6);
-      const kids=[kid(U,'murL','',0,-1.2,0.2,0.2),kid(U,'murJ2','',0,0.1,0.0,-0.1)];
+      const kids=[kid(U,'murL','',0,-1.2,0.2,0.2),kid(U,'murJ2','',0,0.1,0.0,-0.1)];kid(U,'guruP','',0,1.25,-0.5,-0.25); // the teacher is with them: a boy and a girl are never alone together
       G.say(L('Budi: "Benda apa yang dimaksud? Kita baca pelan-pelan!"','Budi: "What could it be? Let\'s read it slowly!"'));
       G.task('teka',L('Pecahkan 5 teka-teki','Solve 5 riddles'),5,60);
       G.task('kata',L('Susun kata rahasia','Spell the secret word'),1,150);

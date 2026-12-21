@@ -80,7 +80,7 @@ K.logika=logika;
 if(!K.kit||!K.tempat)return; // plain data only (tests)
 
 const {m,PI,V}=K.kit,L=K.kit.L||((id)=>id),T=K.tempat,{box,part,M}=K,esc=T.esc;
-const {put,grp,kid,me:player,wave,para,big,touch,cyl,ball,cone,opts,quiz,gone}=T.alat;
+const {put,grp,kid,me:player,teman,wave,para,big,touch,cyl,ball,cone,opts,quiz,gone}=T.alat;
 const CO='#0f8fb0',SH='#0a6a84';
 const glow=c=>new THREE.MeshBasicMaterial({color:c}),screen=glow(0x8ff0ff),lampOn=glow(0xffe27a),lampOff=M(0x7d858d);
 
@@ -186,7 +186,7 @@ K.addPack({
       G.task('jika',L('Pilah 9 benda','Sort 9 things'),9,12);
       G.task('urut',L('Urutkan 2 baris angka','Sort 2 rows of numbers'),2,60);
       const card=U.card('');let n=0,phase='';const stuff=[];const clear=()=>stuff.splice(0).forEach(o=>{if(o.remove&&o.el)o.remove();else gone(U,o);});
-      player(U,-2.5,-1.75,0.5);kid(U,'murJ',3.9,-1.9,-0.7);
+      player(U,-2.5,-1.75,0.5);teman(U,3.9,-1.9,-0.7);
       /* part 1: a long bench with eight things, one is missing */
       const bench=put(U,new THREE.Group(),0,0,-0.55);box(7.2,0.42,0.75,m.wood,bench,[0,0.21,0]);box(7.3,0.06,0.85,m.woodD,bench,[0,0.44,0]);
       const pola=logika.pola();
@@ -235,7 +235,7 @@ K.addPack({
       G.task('lampu',L('Nyalakan semua lampu 2 kali','Switch on all the lamps twice'),2,50);
       G.task('kode',L('Pecahkan 3 kode','Crack 3 codes'),3,40);
       const card=U.card('');card.el.classList.add('tall');let n=0,phase='';
-      player(U,-3.4,-1.4,0.6);kid(U,'murJ',3.4,-1.4,-0.6);
+      player(U,-3.4,-1.4,0.6);teman(U,3.4,-1.4,-0.6);
       /* part 1 */
       const Wn=WR(),tell=([self,k,ada])=>{const W=WR();return self===k?(ada?L('Kuncinya ada di sini.','The key is in here.'):L('Kuncinya tidak ada di sini.','The key is not in here.')):ada?L(`Kuncinya ada di kotak ${W[k]}.`,`The key is in the ${W[k]} box.`):L(`Kuncinya tidak ada di kotak ${W[k]}.`,`The key is not in the ${W[k]} box.`);};
       const peti=logika.KOTAK.map((k,i)=>{const g=put(U,new THREE.Group(),-2.2+i*2.2,0,0.5),mt=MAT[k];box(1.3,0.7,0.95,mt,g,[0,0.35,0]);box(1.36,0.09,1.0,m.woodD,g,[0,0.06,0]);const lid=grp(g,0,0.7,-0.47);box(1.36,0.16,1.0,mt,lid,[0,0.08,0.47]);box(0.2,0.24,0.05,m.gold,lid,[0,0,0.98]);g.userData.lid=lid;touch(g,[1.8,1.3,1.5],[0,0.6,0]);U.tag(g,Wn[k],{dy:1.12,color:HEX[k],cls:'big'});g.userData.tap=()=>open(k,g);return g;});

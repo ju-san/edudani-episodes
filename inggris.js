@@ -154,7 +154,7 @@ K.addPack({
     how:{id:'Ketuk barang yang disebut · ketuk barang untuk memasukkannya ke keranjang · jawaban salah mengurangi 20 poin',en:'Tap the thing you hear · tap things to put them into the basket · a wrong answer costs 20 points'},
     build(G,R){
       const U=T.pasar(R);U.view(3.7,0.5,2.2);const S=talk(G,U);
-      const me=kid(U,'murL',-0.75,-1.95),me2=kid(U,'murJ2',0.75,-1.95);
+      const girl=(K.player&&K.player()||{}).kind==='p',me=kid(U,girl?'murJ2':'murL',-0.75,-1.95),me2=kid(U,girl?'murJ':'murL',0.75,-1.95);me.userData.me=true; // two boys or two girls
       G.say(L('Bu Guru: "Hari ini kita berjualan memakai bahasa Inggris. Selamat mencoba!"','Teacher: "Today we run our stall in English. Have fun!"'));
       G.task('kata',L('Kenali 6 kata','Learn 6 words'),6,20);
       G.task('pesan',L('Siapkan 3 pesanan','Pack 3 orders'),3,60);
@@ -255,9 +255,10 @@ K.addPack({
       G.say(L('Bu Guru: "Lihat, semua anak punya kegiatan. Siapa sedang apa, ya?"','Teacher: "Look, every child is busy. Who is doing what?"'));
       G.task('siapa',L('Temukan 6 anak','Find 6 children'),6,20);
       G.task('susun',L('Susun 3 kalimat','Make 3 sentences'),3,50);
-      G.task('kenal',L('Berkenalan dengan Adam','Get to know Adam'),3,35);
+      const girl=(K.player&&K.player()||{}).kind==='p';
+      G.task('kenal',girl?L('Berkenalan dengan Aisyah','Get to know Aisyah'):L('Berkenalan dengan Adam','Get to know Adam'),3,35); // a girl meets a girl, a boy meets a boy
       const card=U.card('');card.el.classList.add('tall');
-      const girl=(K.player&&K.player()||{}).kind==='p',me=kid(U,girl?'murJ2':'murL',1.1,0.6,-0.9,1.25);me.userData.me=true;me.visible=false; // the player's own child comes in part 3
+      const me=kid(U,girl?'murJ2':'murL',1.1,0.6,-0.9,1.25);me.userData.me=true;me.visible=false; // the player's own child comes in part 3
       const list=inggris.aksi(),ask=shuffle(list);
       // the kite needs the sky: its child stands in the back row, where nobody is behind it
       for(let i=3;i<6;i++)if(list[i][1]==='layang'){const j=[0,1,2].find(k=>list[k][1]!=='layang');[list[i],list[j]]=[list[j],list[i]];}
@@ -277,7 +278,7 @@ K.addPack({
         k++;K.sfx('pick');z();if(k<q.w.length)return;phase='';const t=q.w.join(' ')+'.';G.done('susun',v);S.say(t,1300);n++;U.after(4200,()=>{if(n<3)words();else{n=0;friend();}});}
       // part 3: a new friend
       const qs=inggris.tanya(inggris.KENALAN,3);let adam=null;
-      function friend(){S.hush();all.forEach(g=>{g.visible=false;});me.visible=true;adam=kid(U,'murL',-4.4,0.6,PI/2,1.25,'Adam');if(K.dress)K.dress(adam,{baju:'kaos:0'});U.tag(adam,'Adam',{dy:1.55,color:CO});
+      function friend(){S.hush();all.forEach(g=>{g.visible=false;});me.visible=true;const nm=girl?'Aisyah':'Adam';adam=kid(U,girl?'murJ':'murL',-4.4,0.6,PI/2,1.25,nm);if(K.dress)K.dress(adam,{baju:girl?'gamis:0':'kaos:0'});U.tag(adam,nm,{dy:1.55,color:CO});
         T.walk(adam,-1.1,0.6,{speed:2,face:0.9}).then(()=>{if(U.alive()){wave(U,adam,1500);talkTo();}});}
       function talkTo(){const q=qs[n],order=shuffle([0,1,2]),out=new Set();phase='kenal';z=()=>card.set(EN(`“${q.q}”`,20)+again()+opts(order.map(i=>[i,q.opsi[i]]),out));z.out=out;card.title(L(`Berkenalan ${n+1} dari 3`,`Getting to know ${n+1} of 3`));z();card.fold(false);S.say(q.q,n?1300:500);}
       card.on(b=>{if(!G.running)return;if(b.dataset.d){S.again();return;}if(b.dataset.a==null)return;const i=+b.dataset.a;if(phase==='susun'){word(i);return;}if(phase!=='kenal')return;

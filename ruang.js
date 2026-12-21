@@ -48,7 +48,7 @@ K.ruang=ruang;
 if(!K.kit||!K.tempat)return; // plain data only (tests)
 
 const {m,PI,V}=K.kit,L=K.kit.L||((id)=>id),T=K.tempat,{box,part,ell,M}=K,esc=T.esc;
-const {put,grp,kid,me:player,wave,para,big,touch,cyl,ball,cone,quiz,gone}=T.alat;
+const {put,grp,kid,me:player,teman,wave,para,big,touch,cyl,ball,cone,quiz,gone}=T.alat;
 const CO='#cf4f88',SH='#973161',v3=(x,y,z)=>new THREE.Vector3(x,y,z);
 const pinkM=M(0xe58ab0),soft=M(0xf6dbe6),line=M(0x4a2a3a),mark=M(0xd7262e);
 
@@ -98,7 +98,7 @@ K.addPack({
         g.userData.tap=()=>{if(!G.running||phase!=='kenal'||g.userData.set)return;const v=V(g.position.x,1.7,g.position.z);if(b!==ask[n]){U.wrong(G,15,v);G.say(bentuk()[0]);return;}
           g.userData.set=true;phase='';U.hop(g,0.25);show.push(U.tag(g,N[b],{dy:1.45,color:CO}));G.done('kenal',v);n++;U.after(1300,()=>{if(n<6)p1();else{show.splice(0).forEach(o=>o.el?o.remove():gone(U,o));kids();q2.show();}});};});
       function p1(){phase='kenal';card.title(L(`Bangun ${n+1} dari 6`,`Solid ${n+1} of 6`));card.set(big(C[ask[n]],17)+para(L('Bangun mana itu? Ketuk di pameran.','Which solid is it? Tap it in the exhibition.'),'margin:0;text-align:center'));card.fold(false);}
-      const kids=()=>{const a=player(U,-3.1,-0.3,0.7,1.1);kid(U,'murJ',3.1,-0.3,-0.7,1.1);wave(U,a,1500);part(cyl(1.5,0.3,1.6,48),m.white,U.W,[0,0.15,0.4]);};
+      const kids=()=>{const a=player(U,-3.1,-0.3,0.7,1.1);teman(U,3.1,-0.3,-0.7,1.1);wave(U,a,1500);part(cyl(1.5,0.3,1.6,48),m.white,U.W,[0,0.15,0.4]);};
       let cur=null;const stage=s=>{if(cur)gone(U,cur);cur=put(U,s,0,0.3,0.4);const o=cur;o.scale.setScalar(0.01);K.tween(400,k=>o.scale.setScalar(0.01+0.99*k));};U.tick((dt)=>{if(cur)cur.rotation.y+=dt*0.55;});
       /* part 2: the edges or corners that must be counted are red */
       const Q={sisi:L('Berapa banyak sisinya?','How many faces does it have?'),rusuk:L('Berapa banyak rusuknya?','How many edges does it have?'),titik:L('Berapa banyak titik sudutnya?','How many corners does it have?')};
@@ -123,7 +123,7 @@ K.addPack({
       G.task('jaring',L('Pilih 3 jaring-jaring','Choose 3 nets'),3,35);
       G.task('isi',L('Hitung 4 tumpukan','Count 4 piles'),4,25);
       G.task('sisa',L('Penuhi 2 kotak','Fill 2 boxes'),2,30);
-      const card=U.card('');let n=0,phase='',live=[];player(U,-4.0,-1.6,0.8);kid(U,'murJ',4.0,-1.6,-0.8);
+      const card=U.card('');let n=0,phase='',live=[];player(U,-4.0,-1.6,0.8);teman(U,4.0,-1.6,-0.8);
       /* part 1: every square hangs on its neighbour, so the net can really be folded */
       const S=0.5,face=[m.red,m.blue,m.green,m.orange,m.purple,m.teal];
       function net(sel,col){const g=grp(),hs=[],k=c=>c+'',w=Math.max(...sel.map(c=>c[0]))+1,h=Math.max(...sel.map(c=>c[1]))+1;
@@ -168,7 +168,7 @@ K.addPack({
       const NJ={lancip:[L('Sudut lancip','Acute angle'),L('Lebih kecil dari 90 derajat.','Smaller than 90 degrees.')],siku:[L('Sudut siku-siku','Right angle'),L('Tepat 90 derajat.','Exactly 90 degrees.')],tumpul:[L('Sudut tumpul','Obtuse angle'),L('Lebih besar dari 90 derajat.','Bigger than 90 degrees.')]},rad=d=>d*PI/180;
       const arm=(g,d,len,w,mt,z)=>{const a=grp(g);a.rotation.z=rad(d);box(len,w,0.07,mt,a,[len/2,0,z]);part(cone(w*0.95,w*1.8,4),mt,a,[len+w*0.7,0,z],[0,0,-PI/2],false).scale.z=0.4;return a;};
       const board=(x,w,h,z=-0.6)=>{const g=put(U,new THREE.Group(),x,0.45,z);g.rotation.x=LEAN;box(w+0.12,h+0.12,0.08,m.woodD,g,[0,h/2+0.28,-0.06]);box(w,h,0.06,m.white,g,[0,h/2+0.28,-0.02],null,false);for(const s of [-1,1]){box(0.09,0.9,0.09,m.woodD,g,[s*(w/2-0.2),0,-0.1]);box(0.09,1.9,0.09,m.woodD,g,[s*(w/2-0.2),0.55,-0.5],[0.45,0,0]);}return g;};
-      player(U,-3.2,1.5,0.5);kid(U,'murJ',3.2,1.5,-0.5);
+      player(U,-3.2,1.5,0.5);teman(U,3.2,1.5,-0.5);
       /* part 1 */
       const list=ruang.jenis();
       function p1(){phase='jenis';live.splice(0).forEach(o=>gone(U,o));const q=list[n],[a,b]=NJ[q.tanya];card.title(L(`Sudut ${n+1} dari 6`,`Angle ${n+1} of 6`));card.set(big(a,21)+para(b+' '+L('Ketuk papan yang cocok.','Tap the board that fits.'),'margin:0;text-align:center'));card.fold(false);
