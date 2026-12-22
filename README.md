@@ -25,6 +25,8 @@ Folder ini berisi paket episode yang diunduh aplikasi dari internet. Isinya **ti
 - `tubuh.js`: Unit 13 "Tubuh Sehat" (`u16`, Episode 37-39, `id` `tub1`-`tub3`): organ dan pancaindra, pemanasan dan kebersihan, serta pertolongan pertama. Datanya di `K.tubuh`, dites dengan `node test/tubuh.mjs`.
 - Materi Unit 8-13 tidak terikat pada satu negara, jadi sama untuk semua bahasa.
 - `bagian2.js`: unit Bagian 2 (materi sama, level lebih tinggi): `u11` "Jago Membaca", `u12` "Makin Mandiri", `u13` "Jago Matematika". Hanya berisi daftar unit; episodenya ada di file lain. Di aplikasi nomornya dihitung ulang per bagian, jadi `u11` tampil sebagai "Bagian 2 · Unit 1".
+- `tema.js`: jadwal bulanan dan daftar tema maskot di halaman Belajar. Dites dengan `node test/tema.mjs`.
+- `gerakan.js`: model 3D dan pose untuk tema di `tema.js`. Tidak perlu dibuka untuk mengganti jadwal.
 - `event.js`: event berjangka beserta hadiahnya di Lemari. Dites dengan `node test/event.mjs`.
 - `test/teka.mjs`: memeriksa bahwa setiap teka-teki acak di `unit3.js` punya tepat satu jawaban. Jalankan dengan `node test/teka.mjs`. Tidak diunduh aplikasi.
 
@@ -96,6 +98,39 @@ Event ada di `event.js`. Salin blok yang ada di `events`, lalu ubah isinya:
 Barang hadiah ditulis di `items` dengan `id`, `slot`, `icon`, `name`, dan `make(g,a)` yang membuat model 3D-nya. Barang ini tidak bisa dibeli. Barang event lama sebaiknya tetap dibiarkan di `items`, supaya pemain yang sudah mendapatkannya tetap bisa memakainya.
 
 Setelah itu jalankan `node test/event.mjs`, naikkan `version` di `index.json`, lalu unggah.
+
+## Tema gerakan maskot (tanpa APK baru)
+
+Maskot di samping jalur episode bisa memakai tema yang berbeda tiap bulan. Jadwal dan daftar temanya ada di `tema.js`, sebuah berkas pendek. Butuh EduSmart 1.34 atau lebih baru; aplikasi lama tetap memakai gerakan bawaan.
+
+**Mengganti jadwal**, langsung dari halaman GitHub:
+
+1. Buka `tema.js`, klik ikon pensil, lalu ubah bagian `JADWAL`. `'01'` sampai `'12'` berlaku setiap tahun. Nama bulan Hijriah, misalnya `'ramadan'`, tanggalnya dicari sendiri setiap tahun dan mengalahkan bulan Masehi. `'2027-03'` hanya untuk Maret 2027 dan mengalahkan semuanya. Bulan yang dihapus memakai gerakan campuran bawaan.
+2. Klik **Commit changes**.
+3. Buka `index.json`, naikkan `version` satu angka, lalu **Commit changes** lagi. Tanpa langkah ini, HP tidak mengunduh perubahannya.
+
+HP memeriksa versi baru saat aplikasi dibuka. Kalau isi berkas salah tulis, aplikasi tetap memakai versi sebelumnya. Pergantian bulan mengikuti tanggal di HP dan tidak perlu diunggah lagi.
+
+| Tema | Gerakan |
+|---|---|
+| `olahraga` | futsal, badminton, berkuda, panah, tenis, renang, basket, padel |
+| `profesi` | koki, pemadam, laptop, petani, dokter, tukang |
+| `sains` | roket, mikroskop, planet, kimia, baca, teropong |
+| `negara` | indonesia, jepang, dadah, prancis, belanda, uea |
+| `transportasi` | mobil, pesawat, otopet, perahu |
+| `hewan` | kucing, ayam, berkuda, kelinci, ikan |
+| `ibadah` | mengaji, sedekah, doa, wudu |
+| `lingkungan` | pohon, sampah, sapu, petani, lampu |
+| `kreatif` | lukis, balok, robot, laptop, pesawatkertas |
+| `petualangan` | kemah, pancing, daki, dayung, panah |
+
+Tema `ibadah` menyala otomatis selama Ramadan (`'ramadan':'ibadah'`), dari 1 Ramadan sampai hari terakhirnya. Setelah itu tema bulan Masehi dipakai lagi. Bulan yang bisa ditulis: `muharram`, `safar`, `rabiulawal`, `rabiulakhir`, `jumadilawal`, `jumadilakhir`, `rajab`, `syaban`, `ramadan`, `syawal`, `zulkaidah`, `zulhijah`.
+
+Tanggalnya mengikuti kalender Umm al-Qura di HP. Kalau sidang isbat menetapkan tanggal yang berbeda, ubah `hijriShift` di `tema.js`: `-1` berarti mulai sehari lebih lambat, `1` sehari lebih cepat. Koreksi ini juga berlaku untuk animasi dan kartu ucapan di beranda. Kembalikan ke `0` setelah bulan itu selesai.
+
+**Membuat tema baru** dari gerakan yang sudah ada: tambahkan satu baris di bagian `TEMA`, misalnya `santai:['baca','dadah','peace','berkuda']`, lalu pakai namanya di `JADWAL`.
+
+**Membuat gerakan baru** perlu menulis model 3D dan posenya di `gerakan.js`. Formatnya dijelaskan di sana. Setelah itu jalankan `node test/tema.mjs`.
 
 ## Catatan
 
