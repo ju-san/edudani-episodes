@@ -306,7 +306,7 @@ function dapur(R){
 function keluarga(R){
   const U=begin(R),W=U.W;ground(W,10,5,planks('#e2bd8c','#d8ae7a','#c2955f'));walls(U,0xfdf1e2,0xb8cfa8,[-2.4,0.9]);
   part(new THREE.CylinderGeometry(1.95,1.95,0.015,48),mat.quiltD,W,[-0.2,0.008,0.3],null,false);part(new THREE.CylinderGeometry(1.75,1.75,0.02,48),mat.quilt,W,[-0.2,0.01,0.3],null,false);
-  for(const [x,z,mt] of [[0.95,-0.45,m.yellow],[-1.5,0.75,m.pink]])part(ell(0.34,0.12,0.34),mt,W,[x,0.12,z]);
+  U.bantal=grp(W);for(const [x,z,mt] of [[0.95,-0.45,m.yellow],[-1.5,0.75,m.pink]])part(ell(0.34,0.12,0.34),mt,U.bantal,[x,0.12,z]);
   for(const x of [-0.95,0.95]){const w=grp(U.walls.back,x,2.15,-3.98);box(1.5,1.0,0.05,m.frame,w);box(1.38,0.88,0.02,mat.sky,w,[0,0,0.02],null,false);part(new THREE.SphereGeometry(0.14,18,12),mat.lampOn,w,[0.35,0.18,0.02],null,false).scale.z=0.1;box(0.05,0.95,0.06,m.frame,w);for(const s of [-1,1])box(0.2,1.12,0.07,mat.rug,w,[s*0.74,-0.02,0.04]);}
   const fr=sign(1.3,0.42,L('Keluargaku','My Family'),'#e8f1ff','#1d4f91');at(fr,-3.2,2.2,-3.97);U.walls.back.add(fr);const ck=P.clock();at(ck,3.1,2.25,-3.97);U.walls.back.add(ck);W.add(at(P.plant(false),4.5,0,-3.3));
   return U;
@@ -386,6 +386,29 @@ const alat={
       if(i){if(out.has(i))return;out.add(i);U.wrong(G,o.cost||15,pos(q));G.say(o.hint(q));draw();return;}
       live=false;G.done(o.task,pos(q));if(o.right)o.right(q,n);n++;U.after(o.gap||1400,()=>{if(n<o.list.length)show();else o.next();});});
     return {show};
+  },
+  // a round white stage; every one has its own material, so it can be coloured
+  panggung(U,x=0,z=0.6,r=0.95){const g=alat.put(U,new THREE.Group(),x,0,z);g.userData.alas=part(alat.cyl(r,0.08,r,44),M(0xffffff),g,[0,0.04,0]);return g;},
+  // things and labels that are taken away together: keep(o) gives o back, clear() removes all of them
+  simpan(U){const s=[];return {keep(o){s.push(o);return o;},clear(){s.splice(0).forEach(o=>{if(o.el)o.remove();else alat.gone(U,o);});}};},
+  // places for n (4-8) things in rows, for a view of about 3.4 (lying) or 2.4 (upright): [x, z, dy for the label: every other one hangs lower]
+  kisi(i,n,tl){const k=tl?(n===4?2:3):(n>6?4:n===6?3:n),b=Math.floor(i/k),isi=Math.min(k,n-b*k),baris=Math.ceil(n/k),dx=tl?(k===2?2.0:1.55):(k===4?1.7:k===5?1.4:1.9);return [(i%k-(isi-1)/2)*dx,baris===1?0.8:tl?(baris===2?0:-0.55)+b*(k===2?1.9:1.55):0.1+b*1.75,i%k%2?-0.36:0];},
+  strong:(t,c='#17202b')=>`<p style="margin:0;font-weight:900;color:${c}">${esc(t)}</p>`,
+  /* Tap the things in the right order. o: ids (in the right order), nama {id:text}, model {id(g)}, task, hint(), next(), color, s (size) */
+  urut(U,G,o){
+    const tl=K.camera.aspect<0.9,kp=alat.simpan(U);let n=0,ac;do ac=shuffle(o.ids);while(ac.join()===o.ids.join());
+    ac.forEach((id,i)=>{const [x,z,dy]=alat.kisi(i,ac.length,tl),g=kp.keep(alat.panggung(U,x,z,0.62)),h=grp(g,0,0.08,0,-0.2);o.model[id](h);h.scale.setScalar(o.s||0.9);alat.touch(g,[1.3,1.4,1.3],[0,0.6,0]);
+      const tg=kp.keep(U.tag(grp(g,0,0,0.6),o.nama[id],{dy,below:true,color:o.color}));
+      g.userData.tap=()=>{if(!G.running||g.userData.set||n>=o.ids.length)return;const w=new THREE.Vector3(x,1.7,z);if(o.ids[n]!==id){U.wrong(G,15,w);G.say(o.hint());U.hop(g,0.08,240);return;}
+        n++;g.userData.set=true;g.userData.alas.material.color.setHex(0x8fdca6);tg.el.textContent=n+'. '+o.nama[id];tg.w=0;tg.el.style.setProperty('--c','#2f9e5b');U.hop(g,0.3);G.done(o.task,w);if(n===o.ids.length)U.after(1700,()=>{kp.clear();o.next();});};});
+  },
+  /* Find all the right things. o: ids, benar(id), nama {id:text} (optional), model {id(g)}, task, hint(id), next(), color, s, on(g,id) when one is found */
+  cari(U,G,o){
+    const tl=K.camera.aspect<0.9,kp=alat.simpan(U);let sisa=o.ids.filter(o.benar).length;
+    o.ids.forEach((id,i)=>{const [x,z,dy]=alat.kisi(i,o.ids.length,tl),g=kp.keep(alat.panggung(U,x,z,0.58)),h=grp(g,0,0.08,0,-0.2);o.model[id](h);h.scale.setScalar(o.s||0.9);alat.touch(g,[1.3,1.3,1.3],[0,0.55,0]);
+      const tg=o.nama?kp.keep(U.tag(grp(g,0,0,0.58),o.nama[id],{dy,below:true,color:o.color})):null;
+      g.userData.tap=()=>{if(!G.running||g.userData.set||!sisa)return;const w=new THREE.Vector3(x,1.6,z);if(!o.benar(id)){U.wrong(G,15,w);G.say(o.hint(id));U.hop(g,0.08,240);return;}
+        g.userData.set=true;g.userData.alas.material.color.setHex(0x8fdca6);if(tg)tg.el.style.setProperty('--c','#2f9e5b');U.hop(g,0.35);if(o.on)o.on(h,id);G.done(o.task,w);if(!--sisa)U.after(1700,()=>{kp.clear();o.next();});};});
   }
 };
 K.tempat={alat,walk,begin,ground,walls,perpus,kantin,halaman,rumah,lapangan,koperasi,kebun,lab,dapur,keluarga,jemuran,pasar,kota,taman,items:I,sign,table,bench,tree,bookcase,binOf,mat,esc};
