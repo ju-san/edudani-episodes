@@ -31,18 +31,28 @@ hijriShift:0,
 
 /* ===== TEMA: nama -> daftar gerakan =====
    Bawaan aplikasi: dadah, futsal, baca, badminton, peace, berkuda, laptop, panah, tenis, renang, basket, padel.
-   Gerakan lain dibuat di gerakan.js. Tema baru cukup satu baris, misalnya  santai:['baca','dadah','kucing','lukis'],  */
+   Gerakan lain dibuat di gerakan.js sampai gerakan4.js. Tema baru cukup satu baris, misalnya  santai:['baca','dadah','kucing','lukis'],  */
 themes:{
-  olahraga:['futsal','badminton','berkuda','panah','tenis','renang','basket','padel'],
-  profesi:['koki','pemadam','laptop','petani','dokter','tukang'],
-  sains:['roket','mikroskop','planet','kimia','baca','teropong'],
-  negara:['indonesia','jepang','dadah','prancis','belanda','uea'],
-  transportasi:['mobil','pesawat','otopet','perahu'],
-  hewan:['kucing','ayam','berkuda','kelinci','ikan'],
-  ibadah:['mengaji','sedekah','doa','wudu'],
-  lingkungan:['pohon','sampah','sapu','petani','lampu'],
-  kreatif:['lukis','balok','robot','laptop','pesawatkertas'],
-  petualangan:['kemah','pancing','daki','dayung','panah'],
+  olahraga:['futsal','badminton','berkuda','panah','tenis','renang','basket','padel',
+    'voli','pingpong','golf','lompattali','skateboard','silat','lari','dumbel','boling','frisbee'],
+  profesi:['koki','pemadam','laptop','petani','dokter','tukang',
+    'polisi','guru','astronot','montir','kurir','arsitek','fotografer','penjahit','pedagang','dokterhewan'],
+  sains:['roket','mikroskop','planet','kimia','baca','teropong',
+    'magnet','gunungapi','listrik','pelangi','dna','fosil','satelit','cuaca','timbangan','globe'],
+  negara:['indonesia','jepang','dadah','prancis','belanda','uea',
+    'malaysia','singapura','turki','maroko','italia','jerman','cina','korea','kanada','india'],
+  transportasi:['mobil','pesawat','otopet','perahu',
+    'sepeda','motor','bus','kereta','truk','traktor','helikopter','balonudara','kapalselam','kapallaut'],
+  hewan:['kucing','ayam','berkuda','kelinci','ikan',
+    'sapi','domba','bebek','kurakura','burung','gajah','jerapah','unta','kupukupu','penguin'],
+  ibadah:['mengaji','sedekah','doa','wudu',
+    'salat','tasbih','masjid','bukapuasa','ketupat','lentera','kabah','zakat','sahur','sajadah'],
+  lingkungan:['pohon','sampah','sapu','petani','lampu',
+    'siram','panelsurya','kincir','keran','tasbelanja','sungai','panen','botol','rumahburung','kompos'],
+  kreatif:['lukis','balok','robot','laptop','pesawatkertas',
+    'origami','tanahliat','gunting','layang','puzzle','rajut','gelembung','pasir','menulis','batik'],
+  petualangan:['kemah','pancing','daki','dayung','panah',
+    'peta','senter','harta','jembatan','selam','panjat','binokular','flyingfox','airterjun','rakit'],
 },
 
 });

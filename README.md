@@ -26,7 +26,7 @@ Folder ini berisi paket episode yang diunduh aplikasi dari internet. Isinya **ti
 - Materi Unit 8-13 tidak terikat pada satu negara, jadi sama untuk semua bahasa.
 - `bagian2.js`: unit Bagian 2 (materi sama, level lebih tinggi): `u11` "Jago Membaca", `u12` "Makin Mandiri", `u13` "Jago Matematika". Hanya berisi daftar unit; episodenya ada di file lain. Di aplikasi nomornya dihitung ulang per bagian, jadi `u11` tampil sebagai "Bagian 2 · Unit 1".
 - `tema.js`: jadwal bulanan dan daftar tema maskot di halaman Belajar. Dites dengan `node test/tema.mjs`.
-- `gerakan.js`: model 3D dan pose untuk tema di `tema.js`. Tidak perlu dibuka untuk mengganti jadwal.
+- `gerakan.js`, `gerakan2.js`, `gerakan3.js`, `gerakan4.js`: model 3D dan pose untuk tema di `tema.js`. Urutannya di `index.json` harus seperti ini, karena berkas berikutnya memakai alat bantu dari berkas sebelumnya. Tidak perlu dibuka untuk mengganti jadwal.
 - `event.js`: event berjangka beserta hadiahnya di Lemari. Dites dengan `node test/event.mjs`.
 - `test/teka.mjs`: memeriksa bahwa setiap teka-teki acak di `unit3.js` punya tepat satu jawaban. Jalankan dengan `node test/teka.mjs`. Tidak diunduh aplikasi.
 
@@ -103,6 +103,8 @@ Setelah itu jalankan `node test/event.mjs`, naikkan `version` di `index.json`, l
 
 Maskot di samping jalur episode bisa memakai tema yang berbeda tiap bulan. Jadwal dan daftar temanya ada di `tema.js`, sebuah berkas pendek. Butuh EduSmart 1.34 atau lebih baru; aplikasi lama tetap memakai gerakan bawaan.
 
+**Mulai EduSmart 1.35, superadmin bisa mengatur ini langsung dari HP:** Peringkat → Semua pengguna → Pengaturan aplikasi. Selama pengaturan itu tersimpan, jadwal, koreksi Hijriah, dan isi tema yang diubah di sana mengalahkan `tema.js`. Tekan "Pakai jadwal dari GitHub" di halaman itu supaya `tema.js` berlaku lagi. Model 3D baru tetap ditambahkan lewat GitHub.
+
 **Mengganti jadwal**, langsung dari halaman GitHub:
 
 1. Buka `tema.js`, klik ikon pensil, lalu ubah bagian `JADWAL`. `'01'` sampai `'12'` berlaku setiap tahun. Nama bulan Hijriah, misalnya `'ramadan'`, tanggalnya dicari sendiri setiap tahun dan mengalahkan bulan Masehi. `'2027-03'` hanya untuk Maret 2027 dan mengalahkan semuanya. Bulan yang dihapus memakai gerakan campuran bawaan.
@@ -113,16 +115,16 @@ HP memeriksa versi baru saat aplikasi dibuka. Kalau isi berkas salah tulis, apli
 
 | Tema | Gerakan |
 |---|---|
-| `olahraga` | futsal, badminton, berkuda, panah, tenis, renang, basket, padel |
-| `profesi` | koki, pemadam, laptop, petani, dokter, tukang |
-| `sains` | roket, mikroskop, planet, kimia, baca, teropong |
-| `negara` | indonesia, jepang, dadah, prancis, belanda, uea |
-| `transportasi` | mobil, pesawat, otopet, perahu |
-| `hewan` | kucing, ayam, berkuda, kelinci, ikan |
-| `ibadah` | mengaji, sedekah, doa, wudu |
-| `lingkungan` | pohon, sampah, sapu, petani, lampu |
-| `kreatif` | lukis, balok, robot, laptop, pesawatkertas |
-| `petualangan` | kemah, pancing, daki, dayung, panah |
+| `olahraga` | futsal, badminton, berkuda, panah, tenis, renang, basket, padel, voli, pingpong, golf, lompattali, skateboard, silat, lari, dumbel, boling, frisbee |
+| `profesi` | koki, pemadam, laptop, petani, dokter, tukang, polisi, guru, astronot, montir, kurir, arsitek, fotografer, penjahit, pedagang, dokterhewan |
+| `sains` | roket, mikroskop, planet, kimia, baca, teropong, magnet, gunungapi, listrik, pelangi, dna, fosil, satelit, cuaca, timbangan, globe |
+| `negara` | indonesia, jepang, dadah, prancis, belanda, uea, malaysia, singapura, turki, maroko, italia, jerman, cina, korea, kanada, india |
+| `transportasi` | mobil, pesawat, otopet, perahu, sepeda, motor, bus, kereta, truk, traktor, helikopter, balonudara, kapalselam, kapallaut |
+| `hewan` | kucing, ayam, berkuda, kelinci, ikan, sapi, domba, bebek, kurakura, burung, gajah, jerapah, unta, kupukupu, penguin |
+| `ibadah` | mengaji, sedekah, doa, wudu, salat, tasbih, masjid, bukapuasa, ketupat, lentera, kabah, zakat, sahur, sajadah |
+| `lingkungan` | pohon, sampah, sapu, petani, lampu, siram, panelsurya, kincir, keran, tasbelanja, sungai, panen, botol, rumahburung, kompos |
+| `kreatif` | lukis, balok, robot, laptop, pesawatkertas, origami, tanahliat, gunting, layang, puzzle, rajut, gelembung, pasir, menulis, batik |
+| `petualangan` | kemah, pancing, daki, dayung, panah, peta, senter, harta, jembatan, selam, panjat, binokular, flyingfox, airterjun, rakit |
 
 Tema `ibadah` menyala otomatis selama Ramadan (`'ramadan':'ibadah'`), dari 1 Ramadan sampai hari terakhirnya. Setelah itu tema bulan Masehi dipakai lagi. Bulan yang bisa ditulis: `muharram`, `safar`, `rabiulawal`, `rabiulakhir`, `jumadilawal`, `jumadilakhir`, `rajab`, `syaban`, `ramadan`, `syawal`, `zulkaidah`, `zulhijah`.
 
@@ -130,7 +132,7 @@ Tanggalnya mengikuti kalender Umm al-Qura di HP. Kalau sidang isbat menetapkan t
 
 **Membuat tema baru** dari gerakan yang sudah ada: tambahkan satu baris di bagian `TEMA`, misalnya `santai:['baca','dadah','peace','berkuda']`, lalu pakai namanya di `JADWAL`.
 
-**Membuat gerakan baru** perlu menulis model 3D dan posenya di `gerakan.js`. Formatnya dijelaskan di sana. Setelah itu jalankan `node test/tema.mjs`.
+**Membuat gerakan baru** perlu menulis model 3D dan posenya di `gerakan4.js` (atau berkas baru sesudahnya). Formatnya dijelaskan di `gerakan.js`. Setelah itu jalankan `node test/tema.mjs`.
 
 ## Catatan
 

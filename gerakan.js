@@ -335,5 +335,7 @@ const daki={n:28,hat:true,cam:[1.15,3.6,0.76],ry:0.5,build(o){k.hat(o,(g,r)=>{co
  pose(t,o){step(o,(t*2)%1,0.42);const s=Math.sin(TAU*2*t),b=0.012*Math.abs(Math.cos(TAU*2*t));const z=0.24+0.07*s,H=[-0.27,0.74+b,z];hold(o,'r',o.f,H,[-1,-0.3,-0.4]);o.sk.userData.to(V(-0.275,0.9+b,z-0.02),V(-0.3,Math.max(0,0.035*s),z+0.06+0.03*s));arm(o,'l',[0.27,0.56,0.04+0.12*s*-1],[1,0,-0.6]);o.bk.position.set(0,0.66+b,o.girl?-0.3:-0.235);
   o.rk.forEach((q,i)=>{const u=(t+i/4)%1,zz=0.62-1.15*u,x=[0.4,-0.46,-0.4,0.44][i];q.position.set(x,0,zz);q.scale.setScalar(Math.max(0.01,Math.min(1,u*7,(1-u)*7)));});rot(o,'spine',0.08,0.05*s,0);head(o,-0.03,-0.12+0.05*Math.sin(TAU*t),0);}};
 
+// for gerakan2.js to gerakan4.js, which come after this file in index.json
+k.kit={box,grp,glow,soft,table,hold,rbox,cloud,legs,inside,noLegs,step,clothOf,floorKit,floor,wheel,road,drive,star,negara,stripes,rug,lantern,moon};
 K.addPack({moves:{koki,pemadam,petani,dokter,tukang,mikroskop,kimia,teropong,roket,planet,mobil,pesawat,otopet,perahu,kucing,ayam,kelinci,ikan,mengaji,doa,sedekah,wudu,sampah,sapu,pohon,lampu,lukis,balok,robot,pesawatkertas,kemah,pancing,dayung,daki,indonesia,jepang,prancis,belanda,uea}});
 })();
