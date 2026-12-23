@@ -394,7 +394,7 @@ const alat={
   // places for n (4-8) things in rows, for a view of about 3.4 (lying) or 2.4 (upright): [x, z, dy for the label: every other one hangs lower]
   kisi(i,n,tl){const k=tl?(n===4?2:3):(n>6?4:n===6?3:n),b=Math.floor(i/k),isi=Math.min(k,n-b*k),baris=Math.ceil(n/k),dx=tl?(k===2?2.0:1.55):(k===4?1.7:k===5?1.4:1.9);return [(i%k-(isi-1)/2)*dx,baris===1?0.8:tl?(baris===2?0:-0.55)+b*(k===2?1.9:1.55):0.1+b*1.75,i%k%2?-0.36:0];},
   // the same with the rows further apart so the names of the back row do not cover the front row
-  kisiL(i,n,tl){const r=alat.kisi(i,n,tl);if(tl&&n>4){const b=Math.floor(i/3);r[1]+=n>6?b*0.27-0.1:b*0.4-0.2;}else if(!tl&&n>5)r[1]+=i<(n===6?3:4)?-0.6:0.15;return r;},
+  kisiL(i,n,tl){const r=alat.kisi(i,n,tl);if(tl&&n>4){const b=Math.floor(i/3);r[1]+=n>6?b*0.27-0.1:b*0.4-0.2;}else if(tl&&n===4)r[1]+=Math.floor(i/2)*0.35-0.25;else if(!tl&&n>5)r[1]+=i<(n===6?3:4)?-0.6:0.15;return r;},
   strong:(t,c='#17202b')=>`<p style="margin:0;font-weight:900;color:${c}">${esc(t)}</p>`,
   /* Tap the things in the right order. o: ids (in the right order), nama {id:text}, model {id(g)}, task, hint(), next(), color, s (size) */
   urut(U,G,o){

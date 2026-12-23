@@ -208,7 +208,7 @@ K.addPack({units:[],episodes:[
   },
   /* ---- 7: school yard, riddles and a secret word ---- */
   {
-    id:'ep4d',unit:'u11',no:94,title:{id:'Berburu Huruf',en:'Letter Hunt'},color:CO,shade:SH,icon:'gem',
+    id:'ep4d',unit:'u11',no:103,title:{id:'Berburu Huruf',en:'Letter Hunt'},color:CO,shade:SH,icon:'gem',
     blurb:{id:'Di halaman sekolah: pecahkan teka-teki, susun kata rahasia',en:'In the school yard: solve riddles, spell the secret word'},time:190,max:620,
     goal:{id:'Ada 5 huruf tersembunyi di halaman sekolah. Baca teka-tekinya, temukan benda yang dimaksud, lalu susun hurufnya menjadi kata rahasia!',
           en:'Five letters are hidden in the school yard. Read the riddles, find the things they describe, then put the letters together to spell the secret word!'},
@@ -254,7 +254,7 @@ K.addPack({units:[],episodes:[
   },
   /* ---- 8: field, the news: questions, then fact or opinion ---- */
   {
-    id:'ep4e',unit:'u11',no:95,title:{id:'Wartawan Cilik',en:'Young Reporter'},color:CO,shade:SH,icon:'chat',
+    id:'ep4e',unit:'u11',no:104,title:{id:'Wartawan Cilik',en:'Young Reporter'},color:CO,shade:SH,icon:'chat',
     blurb:{id:'Di lapangan: baca berita, jawab pertanyaan, pilah fakta',en:'On the field: read the news, answer questions, sort the facts'},time:250,max:720,
     goal:{id:'Ada berita baru di papan mading! Baca dengan teliti, jawab pertanyaan 4 teman, lalu bedakan mana fakta dan mana pendapat.',
           en:'There is news on the school board! Read it carefully, answer the questions of 4 friends, then tell facts from opinions.'},
