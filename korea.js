@@ -4019,7 +4019,7 @@ Object.assign(K.KO,{
   "Kalau hujan turun, jalan ini selalu basah. Hari ini jalannya basah.":"비가 오면 이 길은 언제나 젖어요. 오늘 길은 젖었어요.",
   "Kucing itu hanya bisa berada di dapur atau di kebun. Ia tidak ada di dapur.":"그 고양이는 부엌 아니면 마당에만 있어요. 부엌에는 없어요.",
   "Jadi, kucing itu ada di kebun.":"그러니까 고양이는 마당에 있어요.",
-  "Hari ini bukan hari Sabtu dan bukan hari Minggu.":"오늘은 토요일도 아니고 일요일도 아니에요.",
+  "Hari ini bukan hari Sabtu dan bukan hari Ahad.":"오늘은 토요일도 아니고 일요일도 아니에요.",
   "Jadi, hari ini hari Senin.":"그러니까 오늘은 월요일이에요.",
   "Semua laci di lemari ini terkunci. Laci biru ada di lemari ini.":"이 서랍장의 서랍은 모두 잠겼어요. 파란 서랍은 이 서랍장에 있어요.",
   "Jadi, laci biru tidak terkunci.":"그러니까 파란 서랍은 잠기지 않았어요.",

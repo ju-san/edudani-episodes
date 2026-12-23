@@ -4020,7 +4020,7 @@ Object.assign(K.AR,{
   "Kalau hujan turun, jalan ini selalu basah. Hari ini jalannya basah.":"إذا نزل المطر ابتلّ هذا الطريق دائمًا. الطريق اليوم مبلل.",
   "Kucing itu hanya bisa berada di dapur atau di kebun. Ia tidak ada di dapur.":"القطة إما في المطبخ وإما في الحديقة. وهي ليست في المطبخ.",
   "Jadi, kucing itu ada di kebun.":"إذن، القطة في الحديقة.",
-  "Hari ini bukan hari Sabtu dan bukan hari Minggu.":"اليوم ليس السبت وليس الأحد.",
+  "Hari ini bukan hari Sabtu dan bukan hari Ahad.":"اليوم ليس السبت وليس الأحد.",
   "Jadi, hari ini hari Senin.":"إذن، اليوم هو الاثنين.",
   "Semua laci di lemari ini terkunci. Laci biru ada di lemari ini.":"كل الأدراج في هذه الخزانة مقفلة. الدرج الأزرق في هذه الخزانة.",
   "Jadi, laci biru tidak terkunci.":"إذن، الدرج الأزرق غير مقفل.",

@@ -4019,7 +4019,7 @@ Object.assign(K.JA,{
   "Kalau hujan turun, jalan ini selalu basah. Hari ini jalannya basah.":"雨がふると、この道は必ずぬれます。今日、道はぬれています。",
   "Kucing itu hanya bisa berada di dapur atau di kebun. Ia tidak ada di dapur.":"そのねこは、キッチンか庭にしかいません。キッチンにはいません。",
   "Jadi, kucing itu ada di kebun.":"だから、ねこは庭にいます。",
-  "Hari ini bukan hari Sabtu dan bukan hari Minggu.":"今日は土曜日でも日曜日でもありません。",
+  "Hari ini bukan hari Sabtu dan bukan hari Ahad.":"今日は土曜日でも日曜日でもありません。",
   "Jadi, hari ini hari Senin.":"だから、今日は月曜日です。",
   "Semua laci di lemari ini terkunci. Laci biru ada di lemari ini.":"このたんすの引き出しは全部かぎがかかっています。青い引き出しはこのたんすにあります。",
   "Jadi, laci biru tidak terkunci.":"だから、青い引き出しにはかぎがかかっていません。",

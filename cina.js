@@ -4019,7 +4019,7 @@ Object.assign(K.ZH,{
   "Kalau hujan turun, jalan ini selalu basah. Hari ini jalannya basah.":"只要下雨，这条路就会湿。今天路是湿的。",
   "Kucing itu hanya bisa berada di dapur atau di kebun. Ia tidak ada di dapur.":"那只猫只可能在厨房或花园里。它不在厨房。",
   "Jadi, kucing itu ada di kebun.":"所以，那只猫在花园里。",
-  "Hari ini bukan hari Sabtu dan bukan hari Minggu.":"今天不是星期六，也不是星期日。",
+  "Hari ini bukan hari Sabtu dan bukan hari Ahad.":"今天不是星期六，也不是星期日。",
   "Jadi, hari ini hari Senin.":"所以，今天是星期一。",
   "Semua laci di lemari ini terkunci. Laci biru ada di lemari ini.":"这个柜子的抽屉全都锁着。蓝色抽屉在这个柜子里。",
   "Jadi, laci biru tidak terkunci.":"所以，蓝色抽屉没有锁。",

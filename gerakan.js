@@ -8,6 +8,11 @@ const k=K.gerak,{THREE,part,ell,capsule,PI,TAU,V,mat,ease,mix,key,cyl,rod,arm,ro
 const box=K.boxG,grp=(p,at)=>{const g=new THREE.Group();if(at)g.position.set(...at);p.add(g);return g;};
 const glow=(c,op)=>new THREE.MeshBasicMaterial({color:c,transparent:op!=null,opacity:op==null?1:op,depthWrite:op==null});
 const soft=(t,a,b,w=0.08)=>ease((t-a)/w)*(1-ease((t-b)/w)); // 0, then 1 between a and b, then 0
+// turns an open hand (after arm): dir = where the fingers point, face = where the palm looks. The thumb follows by itself, so it is always on the right side
+const pX=V(),pY=V(),pZ=V(),pM=new THREE.Matrix4(),pQ=new THREE.Quaternion(),pC=new THREE.Quaternion();
+const palm=(o,side,dir,face,f=1)=>{const h=o.J[side+'H'];o.c.updateMatrixWorld(true);pY.set(...dir).normalize().negate();pZ.set(...face);pZ.addScaledVector(pY,-pZ.dot(pY)).normalize();pX.crossVectors(pY,pZ);pQ.setFromRotationMatrix(pM.makeBasis(pX,pY,pZ)).premultiply(o.c.getWorldQuaternion(pC));h.parent.getWorldQuaternion(pC).invert();pQ.premultiply(pC);h.quaternion.slerp(pQ,f);};
+// two open hands in prayer: next to each other, the palms up and towards the face, the thumbs on the outside
+const pray=(o,y,z,f=1,x=0.05)=>{for(const [n,q] of [['l',1],['r',-1]]){arm(o,n,[q*x,y,z],[q*0.9,-1,-0.1]);palm(o,n,[-q*0.12,0.8,0.55],[-q*0.3,0.62,-0.8],f);}};
 const table=(o,top=0xd9a566,w=0.76)=>{part(box(w,0.035,0.36),mat(top),o.g,[0,0.5,0.5]);for(const x of [-w/2+0.05,w/2-0.05])for(const z of [0.36,0.64])part(cyl(0.018,0.014,0.5),mat(0xb27f45),o.g,[x,0.25,z]);return 0.518;};
 const hold=(o,side,g,p,hint)=>{arm(o,side,p,hint);g.position.set(...p);};
 
@@ -241,7 +246,7 @@ const mengaji={n:36,cam:[1.12,3.05,0.47],ry:0.12,build(o){rug(o);floorKit(o);con
   const r=(t*3)%1,read=t<0.62,x=read?mix(0.1,-0.09,r):mix(0.1,-0.1,f);arm(o,'r',[x-0.03,read?0.33-0.02*Math.floor(t*3/0.62*0.9):0.33+0.07*Math.sin(PI*f),z-0.07],[-1,-0.4,-0.3]);head(o,0.32,read?0.1*(0.5-r):0,0);}};
 
 const doa={n:36,cam:[1.2,3.5,0.8],build(o){ground(o,0x24507e,0.66);rug(o);moon(o.g,[-0.48,1.36,-0.2],0.1);o.st=[[0.2,1.55,0.03],[0.52,1.5,0.04],[0.44,1.18,0.026],[-0.2,1.56,0.026],[-0.58,1.05,0.03]].map(([x,y,r])=>part(star(r),mat(0xffd86b),o.g,[x,y,-0.2],null,false));o.ln=[lantern(o.g,[0.5,0.02,0.1],1.35),lantern(o.g,[-0.5,0.02,0.1],1.35)];},
- pose(t,o){const s=Math.sin(TAU*t),z=o.front+0.07,y=0.8+0.008*s;for(const [n,q] of [['l',1],['r',-1]]){arm(o,n,[q*0.058,y,z],[q*0.9,-1,-0.1]);rot(o,n+'H',-0.55,q*1.35,0);}o.st.forEach((m,i)=>m.scale.setScalar(1+0.22*Math.sin(TAU*(2*t+i*0.21))));head(o,0.14+0.02*s,0,0);rot(o,'spine',0.02);}};
+ pose(t,o){const s=Math.sin(TAU*t),z=o.front+0.07,y=0.8+0.008*s;pray(o,y-0.03,z);o.st.forEach((m,i)=>m.scale.setScalar(1+0.22*Math.sin(TAU*(2*t+i*0.21))));head(o,0.14+0.02*s,0,0);rot(o,'spine',0.02);}};
 
 const sedekah={n:28,cam:[1.2,3.2,0.76],ry:0.05,build(o){ground(o,0xd9e6d2,0.66);const g=grp(o.g,[0.34,0,0.3]),m=mat(0x2f9e6b,{rough:0.45});part(rbox(0.3,0.42,0.24,0.02),mat(0xb27f45),g,[0,0.21,0]);part(rbox(0.28,0.22,0.22,0.02),m,g,[0,0.53,0]);part(rbox(0.3,0.03,0.24,0.012),mat(0xf3c33c),g,[0,0.65,0]);part(box(0.1,0.006,0.02),mat(0x23262b),g,[0,0.667,0],null,false);
   const s=new THREE.Shape();s.moveTo(0,-0.06);s.bezierCurveTo(-0.1,0.01,-0.06,0.08,0,0.035);s.bezierCurveTo(0.06,0.08,0.1,0.01,0,-0.06);part(new THREE.ExtrudeGeometry(s,{depth:0.008,bevelEnabled:false,curveSegments:16}),mat(0xffffff),g,[0,0.53,0.11],null,false);
@@ -336,6 +341,6 @@ const daki={n:28,hat:true,cam:[1.15,3.6,0.76],ry:0.5,build(o){k.hat(o,(g,r)=>{co
   o.rk.forEach((q,i)=>{const u=(t+i/4)%1,zz=0.62-1.15*u,x=[0.4,-0.46,-0.4,0.44][i];q.position.set(x,0,zz);q.scale.setScalar(Math.max(0.01,Math.min(1,u*7,(1-u)*7)));});rot(o,'spine',0.08,0.05*s,0);head(o,-0.03,-0.12+0.05*Math.sin(TAU*t),0);}};
 
 // for gerakan2.js to gerakan4.js, which come after this file in index.json
-k.kit={box,grp,glow,soft,table,hold,rbox,cloud,legs,inside,noLegs,step,clothOf,floorKit,floor,wheel,road,drive,star,negara,stripes,rug,lantern,moon};
+k.kit={palm,pray,box,grp,glow,soft,table,hold,rbox,cloud,legs,inside,noLegs,step,clothOf,floorKit,floor,wheel,road,drive,star,negara,stripes,rug,lantern,moon};
 K.addPack({moves:{koki,pemadam,petani,dokter,tukang,mikroskop,kimia,teropong,roket,planet,mobil,pesawat,otopet,perahu,kucing,ayam,kelinci,ikan,mengaji,doa,sedekah,wudu,sampah,sapu,pohon,lampu,lukis,balok,robot,pesawatkertas,kemah,pancing,dayung,daki,indonesia,jepang,prancis,belanda,uea}});
 })();
