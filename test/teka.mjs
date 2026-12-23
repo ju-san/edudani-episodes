@@ -13,9 +13,10 @@ for(let i=0;i<N;i++){
   assert.equal(fits.length,1,'queue: one order');assert.deepEqual(fits[0],q.sol);assert.ok(q.clues.length>=4&&q.clues.length<=5);
 
   for(const n of [3,4]){
-    const s=T.saksi(n),who=[...Array(n).keys()].filter(w=>T.lies(s.says,w).filter(Boolean).length===1);
-    assert.deepEqual(who,[s.who],'witnesses: one answer');assert.equal(new Set(s.says).size,n);
-    assert.ok(s.says.every(([,w,ref],k)=>w.length>=2&&w.length<n&&ref!==k),'a clue fits at least two children and never names the speaker');
+    const s=T.saksi(n),c=s.says.filter(Boolean);
+    assert.equal(s.says[s.who],null,'the one who did it says: not me');assert.equal(c.length,n-1);assert.equal(new Set(c).size,n-1);
+    assert.deepEqual([...Array(n).keys()].filter(i=>c.every(x=>x[1].includes(i))),[s.who],'the true clues fit one child');
+    assert.ok(s.says.every((x,k)=>!x||x[1].length>=2&&x[1].length<n&&x[2]!==k),'a clue fits at least two children and never names the speaker');
   }
   const m=T.nomor();assert.equal(new Set(m.nums).size,4);
   assert.deepEqual(m.nums.filter((_,k)=>m.conds.every(c=>T.condOk(c,m.nums,k))),[m.answer],'numbers: one child');
