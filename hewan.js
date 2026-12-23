@@ -80,6 +80,7 @@ const HW={
   berudu(g,kaki){part(cyl(0.55,0.04,0.55,36),m.aqua,g,[0,0.03,0],null,false);const mt=kaki?c2.hijauT:m.dark;part(ell(0.21,0.15,0.16),mt,g,[0.16,0.24,0]);for(let i=0;i<6;i++)part(ell(0.07,0.1-i*0.012,0.025),mt,g,[-0.08-i*0.08,0.25,Math.sin(i*1.1)*0.05]);if(kaki)for(const s of [-1,1]){part(ell(0.13,0.04,0.04),mt,g,[0.02,0.15,s*0.18],[0,s*0.7,0]);part(ell(0.07,0.02,0.06),mt,g,[-0.08,0.11,s*0.26]);}},
   berudukaki(g){HW.berudu(g,true);}
 };
+K.modelHewan=HW; // also used by desa.js and laut.js
 const buat=(id,s=1,ry=-0.45)=>{const g=grp(),h=grp(g);HW[id](h);h.rotation.y=ry;h.scale.setScalar(s);g.userData.h=h;return g;};
 const N=()=>({sapi:L('Sapi','Cow'),kelinci:L('Kelinci','Rabbit'),belalang:L('Belalang','Grasshopper'),elang:L('Elang','Eagle'),ular:L('Ular','Snake'),singa:L('Singa','Lion'),ayam:L('Ayam betina','Hen'),beruang:L('Beruang','Bear'),katak:L('Katak','Frog'),kucing:L('Kucing','Cat'),penyu:L('Penyu','Sea turtle'),paus:L('Paus','Whale'),
   unta:L('Unta','Camel'),kadal:L('Kadal','Lizard'),pinguin:L('Pinguin','Penguin'),beruangkutub:L('Beruang kutub','Polar bear'),gurita:L('Gurita','Octopus'),monyet:L('Monyet','Monkey'),harimau:L('Harimau','Tiger'),bebek:L('Bebek','Duck'),

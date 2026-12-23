@@ -92,9 +92,12 @@ function talk(G,U){
     hush(){now='';n++;},
     // first: wait for the opening line of the episode, which is read when play starts
     say(t,ms=1500,first=false){now=t;const my=++n;when(my,()=>U.after(first?Math.max(4600,long(G.opening)+600):ms,()=>when(my,()=>eng(t))));},
-    hint(t){const s=now;G.say(t);if(s)this.say(s,Math.max(4200,long(t)+600));}
+    hint(t){const s=now;G.say(t);if(s)this.say(s,Math.max(4200,long(t)+600));},
+    // the same for a hint that somebody else says (quiz, tunjuk, urut): gives the hint back
+    lagi(t){const s=now;if(s)this.say(s,Math.max(4200,long(t)+600));return t;}
   };
 }
+inggris.bicara={talk,EN,again}; // also used by inggris2.js
 const ayo=()=>[L('Belum tepat. Dengarkan kata bahasa Inggrisnya sekali lagi.','Not quite. Listen to the English word once more.'),L('Belum pas. Dengarkan lagi: berapa banyak dan barang apa?','Not right yet. Listen again: how many, and of what?'),L('Belum tepat. Jawaban mana yang cocok dengan ucapan itu?','Not quite. Which answer fits what was said?')];
 const jalan=()=>[L('Straight artinya lurus, left artinya kiri, dan right artinya kanan. Lihat arah hadapnya.','Straight on, left or right? Look which way the child is facing.'),L('Next to artinya di sebelah, between artinya di antara, dan across from artinya di seberang jalan.','Next to means beside, between means in the middle, and across from means on the other side of the road.'),L('Belum tepat. Tempat mana yang cocok untuk keperluan itu?','Not quite. Which place is the right one for that?')];
 const hari=()=>[L('Belum tepat. He untuk anak laki-laki, she untuk anak perempuan. Lihat juga kegiatannya.','Not quite. He is a boy, she is a girl. Look at what they are doing, too.'),L('Belum tepat. Kata apa yang datang berikutnya?','Not quite. Which word comes next?'),L('Belum tepat. Jawaban mana yang cocok dengan pertanyaan itu?','Not quite. Which answer fits the question?')];

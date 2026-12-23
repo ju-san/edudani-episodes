@@ -10,9 +10,10 @@ Folder ini berisi paket episode yang diunduh aplikasi dari internet. Isinya **ti
 - `_headers`: pengaturan Cloudflare Pages supaya aplikasi boleh mengambil file dari alamat ini.
 - `unit2.js`: contoh paket berisi Unit 2 "Gemar Membaca" dengan Episode 4 "Ayo Membaca".
 - `tempat.js`: lokasi di luar kelas yang bisa dipakai semua paket. Harus ditulis **sebelum** unit yang memakainya di `"files"`.
-- `membaca.js`: Episode 5-6 untuk Unit 2 (`ep4b`, `ep4c`) dan Episode 73-74 untuk Bagian 2 Unit 1 (`u11`; `ep4d`, `ep4e`): mencocokkan judul dan daftar isi, menyusun cerita, teka-teki, serta berita dengan fakta dan pendapat.
-- `unit3.js`: Unit 3 "Mandiri & Disiplin" (Episode 7-9) dan Episode 75-76 untuk Bagian 2 Unit 2 (`u12`). `id` tetap `ep5`-`ep9` supaya nilai pemain tidak hilang: perpustakaan, kantin, halaman sekolah, rumah, dan lapangan.
-- `unit4.js`: Unit 4 "Petualangan Matematika" (Episode 10-12) dan Episode 77-78 untuk Bagian 2 Unit 3 (`u13`), `id` `mtk1`-`mtk5`: uang, pecahan, luas dan keliling, waktu, serta data. Mata uang Episode 10 mengikuti bahasa (Rp, $, 円, 원, 元, ريال), diatur di `K.hitung.MATA`. Soalnya dibuat acak oleh `K.hitung` dan dites dengan `node test/hitung.mjs`.
+- `tempat2.js`: lokasi tambahan (`pantai`, `bawahLaut`, `peternakan`, `sawah`, `kemah`, `gunungapi`) dan pembantu `K.tempat.alat2`. Ditulis tepat sesudah `tempat.js`.
+- `membaca.js`: Episode 5-6 untuk Unit 2 (`ep4b`, `ep4c`) dan Episode 94-95 untuk Bagian 2 Unit 1 (`u11`; `ep4d`, `ep4e`): mencocokkan judul dan daftar isi, menyusun cerita, teka-teki, serta berita dengan fakta dan pendapat.
+- `unit3.js`: Unit 3 "Mandiri & Disiplin" (Episode 7-9) dan Episode 96-97 untuk Bagian 2 Unit 2 (`u12`). `id` tetap `ep5`-`ep9` supaya nilai pemain tidak hilang: perpustakaan, kantin, halaman sekolah, rumah, dan lapangan.
+- `unit4.js`: Unit 4 "Petualangan Matematika" (Episode 10-12) dan Episode 98-99 untuk Bagian 2 Unit 3 (`u13`), `id` `mtk1`-`mtk5`: uang, pecahan, luas dan keliling, waktu, serta data. Mata uang Episode 10 mengikuti bahasa (Rp, $, 円, 원, 元, ريال), diatur di `K.hitung.MATA`. Soalnya dibuat acak oleh `K.hitung` dan dites dengan `node test/hitung.mjs`.
 - `ipas.js`: Unit 5 "Jelajah IPAS" (Episode 13-15, `id` `ipa1`-`ipa3`): bagian tumbuhan dan fotosintesis, wujud zat, serta budaya Indonesia di peta raksasa. Episode 15 memakai negara sesuai bahasa aplikasi (lihat `negara.js`). Soalnya dipilih acak oleh `K.ipas` dan dites dengan `node test/ipas.mjs`.
 - `negara.js`: peta, rumah adat, dan soal Episode 15 untuk bahasa lain: Inggris → Amerika Serikat, Jepang, Korea → Korea Selatan, Mandarin → Cina, Arab → Arab Saudi. Bahasa Indonesia tetap memakai peta Indonesia di `ipas.js`. Ditulis **sesudah** `ipas.js` di `"files"`. Cara menambah negara ada di komentar paling atas filenya.
 - `mandiri.js`: Unit 6 "Mandiri di Rumah" (Episode 16-18, `id` `rmh1`-`rmh3`): dapur aman dan gizi seimbang, hemat energi, serta cucian keluarga. Soalnya dipilih acak oleh `K.mandiri` dan dites dengan `node test/mandiri.mjs`.
@@ -34,7 +35,14 @@ Folder ini berisi paket episode yang diunduh aplikasi dari internet. Isinya **ti
 - `jalan.js`: Unit 22 "Aman di Jalan" (`u25`, Episode 64-66, `id` `jln1`-`jln3`): menyeberang dan rambu, berkendara dengan aman, serta angkutan umum dan jadwal. Tidak bergantung pada jalur kiri atau kanan. Datanya di `K.jalan`, dites dengan `node test/jalan.mjs`.
 - `olahraga.js`: Unit 23 "Olahraga & Sportivitas" (`u26`, Episode 67-69, `id` `olr1`-`olr3`): alat dan aturan olahraga, panahan dan skor, serta sikap sportif. Datanya di `K.olah`, dites dengan `node test/olahraga.mjs`.
 - `ibadah.js`: Unit 24 "Ibadah Harian" (`u27`, Episode 70-72, `id` `ibd1`-`ibd3`): wudu, salat lima waktu, serta puasa dan sedekah. Hanya hal yang sama di semua mazhab; mintalah ustaz memeriksa kalau teksnya diubah. Datanya di `K.ibadah`, dites dengan `node test/ibadah.mjs`.
-- Materi Unit 8-24 tidak terikat pada satu negara, jadi sama untuk semua bahasa.
+- `tumbuhan.js`: Unit 25 "Dunia Tumbuhan" (`u28`, Episode 73-75, `id` `tbh1`-`tbh3`): bagian yang kita makan dan akar, fotosintesis dan percobaan yang adil, serta penyerbukan dan perjalanan biji. Datanya di `K.tumbuh`, dites dengan `node test/tumbuhan.mjs`.
+- `ukur.js`: Unit 26 "Ukur & Peluang" (`u29`, Episode 76-78, `id` `ukr1`-`ukr3`): penggaris, timbangan, dan gelas ukur, tangga satuan, serta grafik gambar dan peluang. Peluang hanya memakai kelereng di mangkuk, tanpa dadu atau kartu. Datanya di `K.ukur`, dites dengan `node test/ukur.mjs`.
+- `profesi.js`: Unit 27 "Profesi & Cita-cita" (`u30`, Episode 79-81, `id` `prf1`-`prf3`): ahli dan alat kerjanya, membangun kota kecil, serta tangga cita-cita. Pekerjaan ditampilkan lewat alatnya, tanpa gambar orang. Datanya di `K.profesi`, dites dengan `node test/profesi.mjs`.
+- `inggris2.js`: Unit 28 "Bahasa Inggris Lanjutan" (`u31`, Episode 82-84, `id` `inl1`-`inl3`): kegiatan sehari-hari, jam dan jadwal, serta kalimat dan obrolan. Memakai pembantu dari `inggris.js` (`K.inggris.bicara`), jadi harus ditulis sesudahnya di `index.json`. Datanya di `K.inggris2`, dites dengan `node test/inggris2.mjs`.
+- `laut.js`: Unit 29 "Pantai & Bawah Laut" (`u32`, Episode 85-87, `id` `lau1`-`lau3`): penghuni terumbu karang, pasang surut dan ombak, serta menjaga laut. Datanya di `K.laut`, dites dengan `node test/laut.mjs`.
+- `desa.js`: Unit 30 "Peternakan & Desa" (`u33`, Episode 88-90, `id` `des1`-`des3`): merawat ternak, dari sawah ke piring, serta hitungan panen. Datanya di `K.desa`, dites dengan `node test/desa.mjs`.
+- `gunung.js`: Unit 31 "Berkemah di Gunung" (`u34`, Episode 91-93, `id` `kem1`-`kem3`): persiapan, arah, dan simpul; gunung api; sandi senter dan rasi bintang. Datanya di `K.gunung`, dites dengan `node test/gunung.mjs`.
+- Materi Unit 8-28 tidak terikat pada satu negara, jadi sama untuk semua bahasa.
 - `bagian2.js`: unit Bagian 2 (materi sama, level lebih tinggi): `u11` "Jago Membaca", `u12` "Makin Mandiri", `u13` "Jago Matematika". Hanya berisi daftar unit; episodenya ada di file lain. Di aplikasi nomornya dihitung ulang per bagian, jadi `u11` tampil sebagai "Bagian 2 · Unit 1".
 - `tema.js`: jadwal bulanan dan daftar tema maskot di halaman Belajar. Dites dengan `node test/tema.mjs`.
 - `gerakan.js`, `gerakan2.js`, `gerakan3.js`, `gerakan4.js`: model 3D dan pose untuk tema di `tema.js`. Urutannya di `index.json` harus seperti ini, karena berkas berikutnya memakai alat bantu dari berkas sebelumnya. Tidak perlu dibuka untuk mengganti jadwal.
@@ -90,7 +98,7 @@ Daftar lengkap fungsinya ada di komentar paling atas `tempat.js`. Barang siap pa
 
 ## Menambah bacaan
 
-Semua bacaan Episode 5, 6, 73, dan 74 ada di bagian atas `membaca.js` (buku, cerita, teka-teki, kata, berita), ditulis sebagai `['Indonesia','English']`. Pada daftar jawaban, yang **pertama** adalah jawaban benar; urutannya diacak saat dimainkan. Setelah menambah bacaan, jalankan `node test/membaca.mjs`.
+Semua bacaan Episode 5, 6, 94, dan 95 ada di bagian atas `membaca.js` (buku, cerita, teka-teki, kata, berita), ditulis sebagai `['Indonesia','English']`. Pada daftar jawaban, yang **pertama** adalah jawaban benar; urutannya diacak saat dimainkan. Setelah menambah bacaan, jalankan `node test/membaca.mjs`.
 
 ## Membuat event (tanpa APK baru)
 
