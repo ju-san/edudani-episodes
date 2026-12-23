@@ -14,7 +14,8 @@ for(let i=0;i<N;i++){
 
   for(const n of [3,4]){
     const s=T.saksi(n),who=[...Array(n).keys()].filter(w=>T.lies(s.says,w).filter(Boolean).length===1);
-    assert.deepEqual(who,[s.who],'witnesses: one answer');assert.ok(!s.says.some(([is,w],k)=>is&&w===k),'nobody gives themselves away');
+    assert.deepEqual(who,[s.who],'witnesses: one answer');assert.equal(new Set(s.says).size,n);
+    assert.ok(s.says.every(([,w,ref],k)=>w.length>=2&&w.length<n&&ref!==k),'a clue fits at least two children and never names the speaker');
   }
   const m=T.nomor();assert.equal(new Set(m.nums).size,4);
   assert.deepEqual(m.nums.filter((_,k)=>m.conds.every(c=>T.condOk(c,m.nums,k))),[m.answer],'numbers: one child');

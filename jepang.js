@@ -354,12 +354,17 @@ Object.assign(K.JA||(K.JA={}),{
   "Tas merah ada di bawah pohon.":"赤いかばんは木の下にあるよ。",
   "Tas kuning ada di bawah pohon.":"黄色いかばんは木の下にあるよ。",
   "Tas biru ada di bawah pohon.":"青いかばんは木の下にあるよ。",
-  "{1} yang menjatuhkan pot.":"{1}が植木ばちをたおしたんだよ。",
-  "Bukan aku yang menjatuhkan pot.":"植木ばちをたおしてなんかいないよ。",
-  "Bukan {1} yang menjatuhkan pot.":"植木ばちをたおしたのは{1}じゃないよ。",
-  "{1} yang lupa menutup keran.":"じゃ口をしめわすれたのは{1}だよ。",
-  "Bukan aku yang lupa menutup keran.":"じゃ口をしめわすれてなんかいないよ。",
-  "Bukan {1} yang lupa menutup keran.":"じゃ口をしめわすれたのは{1}じゃないよ。"
+  "Dia memakai dasi.":"その子はネクタイをしているよ。",
+  "Dia memakai kerudung.":"その子はスカーフをかぶっているよ。",
+  "Dia berdiri di ujung barisan.":"その子は列のはしに立っているよ。",
+  "Dia berdiri di antara dua teman.":"その子は2人の友だちの間に立っているよ。",
+  "Dia berdiri tepat di sebelah Sari.":"その子はサリのすぐとなりに立っているよ。",
+  "Dia berdiri tepat di sebelah Umar.":"その子はウマルのすぐとなりに立っているよ。",
+  "Bukan yang paling dekat dengan pohon.":"木にいちばん近い子じゃないよ。",
+  "Bukan yang paling dekat dengan bangku.":"ベンチにいちばん近い子じゃないよ。",
+  "Dia lebih dekat ke bangku daripada Budi.":"その子はブディよりベンチに近いよ。",
+  "Dia lebih dekat ke bangku daripada Sari.":"その子はサリよりベンチに近いよ。",
+  "Dia lebih dekat ke pohon daripada Umar.":"その子はウマルより木に近いよ。"
 });
 /* Unit 4 */
 Object.assign(K.JA,{

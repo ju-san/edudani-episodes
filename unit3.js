@@ -32,15 +32,19 @@ const teka={
       if(cl.length>=4&&cl.length<=5&&plain<=2&&kids.size>=n-1)return {sol,clues:cl};
     }
   },
-  // n children, one of them did it, exactly one lies. says[i] = [is,who]: "it was who" / "it was not who"
-  lies(says,who){return says.map(([is,w])=>(w===who)!==is);},
+  // n children in a row (tree on the left, bench on the right), one of them did it, exactly one lies. Nobody is named as the one who
+  // did it: each child gives a clue that fits at least two children. CIRI: [clue, whom it fits, child in the sentence (does not say it)]
+  CIRI:{
+    3:[['dasi',[0,2]],['ujung',[0,2]],['sSari',[0,2],1],['xpohon',[1,2]],['bBudi',[1,2],0],['xbangku',[0,1]],['pUmar',[0,1],2]],
+    4:[['dasi',[0,2]],['kerudung',[1,3]],['ujung',[0,3]],['antara',[1,2]],['sSari',[0,2],1],['sUmar',[1,3],2],['xpohon',[1,2,3]],['bBudi',[1,2,3],0],['xbangku',[0,1,2]],['pUmar',[0,1],2],['bSari',[2,3],1]]},
+  lies(says,who){return says.map(c=>!c[1].includes(who));},
   saksi(n){
     const ids=[...Array(n).keys()];
     for(;;){
-      const says=ids.map(i=>{const w=rnd(n);return [w===i?false:Math.random()<0.5,w];});
+      const says=shuffle(teka.CIRI[n].slice()).slice(0,n);
+      if(says.some((c,i)=>c[2]===i))continue;
       const ok=ids.filter(w=>teka.lies(says,w).filter(Boolean).length===1);
-      if(ok.length!==1||new Set(says.map(s=>s[1])).size<n-1||!says.some(s=>s[0]))continue;
-      if(new Set(says.map(s=>s.join())).size<n)continue; // nobody repeats somebody else
+      if(ok.length!==1||new Set(says.map(c=>c[1].join())).size<n-1)continue;
       return {says,who:ok[0],liar:teka.lies(says,ok[0]).indexOf(true)};
     }
   },
@@ -79,6 +83,24 @@ function kid(U,id,name,color,x,z,ry=0,pose='diri'){
 const wave=(U,c,ms=2200)=>{c.userData.pose='lambai';U.after(ms,()=>{if(c.userData.pose==='lambai')c.userData.pose='diri';});};
 const KIDS=[['murL','Budi','#2f6ea8'],['murJ','Sari','#d7262e'],['murL','Umar','#3d9a62'],['murJ2','Aisyah','#7a55a8'],['murJ','Dina','#e98a2c']];
 const CO='#ef6a2e',SH='#c44f1a';
+// what the children of Episode 9 say. Boys and girls have their own voice; the sound is found by the text, so a girl's sentence
+// gets an invisible sign at the end and becomes another recording than the same sentence said by a boy
+const putri=i=>i%2===1,ucap=(i,s)=>putri(i)?s+'\u200b':s;
+const CIRI=()=>({
+  dasi:L('Dia memakai dasi.','That child wears a tie.'),kerudung:L('Dia memakai kerudung.','That child wears a headscarf.'),
+  ujung:L('Dia berdiri di ujung barisan.','That child stands at one end of the row.'),antara:L('Dia berdiri di antara dua teman.','That child stands between two friends.'),
+  sSari:L('Dia berdiri tepat di sebelah Sari.','That child stands right next to Sari.'),sUmar:L('Dia berdiri tepat di sebelah Umar.','That child stands right next to Umar.'),
+  xpohon:L('Bukan yang paling dekat dengan pohon.','Not the child closest to the tree.'),xbangku:L('Bukan yang paling dekat dengan bangku.','Not the child closest to the bench.'),
+  bBudi:L('Dia lebih dekat ke bangku daripada Budi.','That child is closer to the bench than Budi.'),bSari:L('Dia lebih dekat ke bangku daripada Sari.','That child is closer to the bench than Sari.'),
+  pUmar:L('Dia lebih dekat ke pohon daripada Umar.','That child is closer to the tree than Umar.')});
+const nBola=n=>L(`Ada ${n} bola di halaman.`,`There are ${n} balls in the yard.`),nPot=n=>L(`Ada ${n} pot tanaman di depan kelas.`,`There are ${n} potted plants in front of the classroom.`);
+const WTAS=[['merah','red'],['kuning','yellow'],['biru','blue']],nTas=(c,b)=>b?L(`Tas ${c[0]} ada di bangku.`,`The ${c[1]} bag is on the bench.`):L(`Tas ${c[0]} ada di bawah pohon.`,`The ${c[1]} bag is under the tree.`);
+const nPintu=o=>o?L('Pintu kelas terbuka.','The classroom door is open.'):L('Pintu kelas tertutup.','The classroom door is closed.');
+const aku=i=>L('Iya, itu aku. Maaf, ya. Aku akan membereskannya.','Yes, it was me. I am sorry. I will put it right.',putri(i)?{ar:'نعم، أنا فعلت ذلك. آسفة. سأصلح الأمر.'}:null);
+// every sentence with its speaker, for tools/voice.mjs
+const saksiKata=()=>[...[2,3,4,5].flatMap(n=>[nBola(n),nPot(n)]).map(s=>[ucap(0,s),'anakL']),
+  ...[...WTAS.flatMap(c=>[nTas(c,true),nTas(c,false)]),nPintu(true),nPintu(false)].map(s=>[ucap(1,s),'anakP']),
+  ...[0,1].flatMap(i=>[...Object.values(CIRI()),aku(i)].map(s=>[ucap(i,s),i?'anakP':'anakL']))];
 
 K.addPack({
   units:[{id:'u3',premium:true,title:{id:'Mandiri & Disiplin',en:'On My Own'},color:CO,shade:SH}],
@@ -214,7 +236,7 @@ K.addPack({
   },
   /* ---- 11: school yard, who is not honest? ---- */
   {
-    id:'ep7',unit:'u3',no:9,title:{id:'Berani Jujur',en:'Brave and Honest'},color:CO,shade:SH,icon:'chat',
+    id:'ep7',unit:'u3',no:9,saysKid:saksiKata,title:{id:'Berani Jujur',en:'Brave and Honest'},color:CO,shade:SH,icon:'chat',
     blurb:{id:'Di halaman sekolah: satu saksi tidak jujur',en:'In the school yard: one witness is not honest'},time:240,max:760,
     goal:{id:'Ada 3 kejadian di halaman sekolah. Dengarkan semua anak, tetapi hati-hati: di setiap kejadian, tepat satu anak tidak jujur. Temukan jawabannya dengan berpikir!',
           en:'Three things happened in the school yard. Listen to every child, but be careful: each time, exactly one child is not honest. Think it through to find the answer!'},
@@ -227,20 +249,17 @@ K.addPack({
       G.task('k2',L('Kejadian 2: pot yang jatuh','Case 2: the fallen pot'),1,200);
       G.task('k3',L('Kejadian 3: keran yang terbuka','Case 3: the running tap'),1,280);
       const card=U.card(''),cast=KIDS.slice(0,4).map(([id,n,c])=>kid(U,id,n,c,0,0.5)),nm=i=>KIDS[i][1];
-      let choose=()=>{};card.on(b=>{if(b.dataset.i)choose(+b.dataset.i);});
+      card.el.classList.add('tall');let choose=()=>{};card.on(b=>{if(b.dataset.i)choose(+b.dataset.i);});
       cast.forEach(c=>G.tappable(c,()=>{}));
 
       // things in the yard the children talk about
-      const balls=2+rnd(3),pots=3+rnd(3),onBench=Math.random()<0.5,open=Math.random()<0.5,bagC=pick([['merah','red',m.red],['kuning','yellow',m.yellow],['biru','blue',m.blue]]);
+      const balls=2+rnd(3),pots=3+rnd(3),onBench=Math.random()<0.5,open=Math.random()<0.5,iw=rnd(3),bagC=WTAS[iw],bagM=[m.red,m.yellow,m.blue][iw];
       [[-3.2,1.9],[3.4,1.5],[2.1,2.6],[-1.6,2.5]].slice(0,balls).forEach(([x,z])=>put(U,P.ball(),x,0,z).scale.setScalar(1.25));
       const potObj=[];for(let i=0;i<pots;i++)potObj.push(put(U,P.plant(false),0.95+i*0.48,0,-2.65));
-      if(onBench)put(U,P.bag(bagC[2]),3.95,0.39,-0.6,-0.3);else put(U,P.bag(bagC[2]),-3.65,0,0.75,0.4);
+      if(onBench)put(U,P.bag(bagM),3.95,0.39,-0.6,-0.3);else put(U,P.bag(bagM),-3.65,0,0.75,0.4);
       if(open)U.door.rotation.y=-1.5;
-      const facts=shuffle([
-        t=>{const n=t?balls:balls+1;return L(`Ada ${n} bola di halaman.`,`There are ${n} balls in the yard.`);},
-        t=>{const n=t?pots:pots-1;return L(`Ada ${n} pot tanaman di depan kelas.`,`There are ${n} potted plants in front of the classroom.`);},
-        t=>t===onBench?L(`Tas ${bagC[0]} ada di bangku.`,`The ${bagC[1]} bag is on the bench.`):L(`Tas ${bagC[0]} ada di bawah pohon.`,`The ${bagC[1]} bag is under the tree.`),
-        t=>t===open?L('Pintu kelas terbuka.','The classroom door is open.'):L('Pintu kelas tertutup.','The classroom door is closed.')]).slice(0,3);
+      // the boys count, the girl looks at the bag or the door
+      const hitung=shuffle([t=>nBola(t?balls:balls+1),t=>nPot(t?pots:pots-1)]),lihat=pick([t=>nTas(bagC,t===onBench),t=>nPintu(t===open)]),facts=[hitung[0],lihat,hitung[1]];
 
       function round(no,n,title,ask,lines,answer,explain,after){
         const heard=new Set(),out=new Set();let over=false;
@@ -249,7 +268,7 @@ K.addPack({
           (heard.size<n?`<p style="margin-top:8px">${esc(L('Ketuk semua anak untuk mendengarkan.','Tap every child to listen.'))}</p>`
             :`<p style="margin-top:8px">${esc(ask)}</p><div class="opts">${cast.slice(0,n).map((c,i)=>`<button type="button" data-i="${i}"${over||out.has(i)?' disabled':''}>${esc(nm(i))}</button>`).join('')}</div>`));
         card.title(title);card.fold(false);show();
-        cast.forEach((c,i)=>{if(i<n)c.userData.tap=()=>{if(over)return;K.sfx('pick');heard.add(i);cast.forEach(o=>{o.userData.pose='diri';});c.userData.pose='tanya';G.say(`${nm(i)}: "${lines[i]}"`);show();};});
+        cast.forEach((c,i)=>{if(i<n)c.userData.tap=()=>{if(over)return;K.sfx('pick');heard.add(i);cast.forEach(o=>{o.userData.pose='diri';});c.userData.pose='tanya';G.say(`${nm(i)}: "${ucap(i,lines[i])}"`);show();};});
         choose=i=>{
           if(over||!G.running||heard.size<n)return;
           if(i!==answer){out.add(i);U.wrong(G,50,cast[i].position.clone().setY(1.5));G.say(explain(i));show();return;}
@@ -262,23 +281,23 @@ K.addPack({
         round(1,3,L('Kejadian 1 dari 3','Case 1 of 3'),L('Tepat satu anak tidak jujur. Siapa?','Exactly one child is not honest. Who is it?'),facts.map((f,i)=>f(i!==liar)),liar,
           i=>L(`Ucapan ${nm(i)} benar. Cocokkan setiap ucapan dengan yang kamu lihat.`,`What ${nm(i)} said is true. Check each sentence with what you see.`),()=>U.after(2600,case2));
       }
-      function logicCase(no,n,title,ask,did,didEn,after){
+      function logicCase(no,n,title,ask,after){
         const q=teka.saksi(n);
-        const lines=q.says.map(([is,w],i)=>is?L(`${nm(w)} yang ${did}.`,`It was ${nm(w)} who ${didEn}.`):w===i?L(`Bukan aku yang ${did}.`,`It was not me who ${didEn}.`):L(`Bukan ${nm(w)} yang ${did}.`,`It was not ${nm(w)} who ${didEn}.`));
+        const ciri=CIRI(),lines=q.says.map(c=>ciri[c[0]]);
         round(no,n,title,ask,lines,q.who,i=>{const c=teka.lies(q.says,i).filter(Boolean).length;
           return c?L(`Kalau ${nm(i)} yang melakukannya, ada ${c} anak yang tidak jujur. Padahal tepat satu.`,`If it was ${nm(i)}, then ${c} children are not honest. But it is exactly one.`)
             :L(`Kalau ${nm(i)} yang melakukannya, semua anak jujur. Padahal ada satu yang tidak.`,`If it was ${nm(i)}, then everybody is honest. But one of them is not.`);},()=>{
-          U.after(900,()=>G.say(`${nm(q.who)}: "${L('Iya, itu aku. Maaf, ya. Aku akan membereskannya.','Yes, it was me. I am sorry. I will put it right.')}"`));after(cast[q.who]);});
+          U.after(900,()=>G.say(`${nm(q.who)}: "${ucap(q.who,aku(q.who))}"`));after(cast[q.who]);});
       }
       function case2(){
         const p=potObj[0],home=p.position.clone(),down=V(0.3,0.16,-1.6);K.sfx('drop');K.tween(400,k=>{p.rotation.z=1.5*k;p.position.lerpVectors(home,down,k);});
-        logicCase(2,3,L('Kejadian 2 dari 3','Case 2 of 3'),L('Tepat satu anak tidak jujur. Siapa yang menjatuhkan pot?','Exactly one child is not honest. Who knocked over the pot?'),'menjatuhkan pot','knocked over the pot',async c=>{
+        logicCase(2,3,L('Kejadian 2 dari 3','Case 2 of 3'),L('Tepat satu anak tidak jujur. Siapa yang menjatuhkan pot?','Exactly one child is not honest. Who knocked over the pot?'),async c=>{
           U.after(5200,case3);const back=c.position.clone();await new Promise(r=>U.after(1300,r));await T.walk(c,0.9,-1.3,{face:-2.2});
           await K.tween(600,k=>{p.rotation.z=1.5*(1-k);p.position.lerpVectors(down,home,k);});T.walk(c,back.x,back.z,{face:0});});
       }
       function case3(){
         U.drip.visible=U.puddle.visible=true;K.sfx('rub');
-        logicCase(3,4,L('Kejadian 3 dari 3','Case 3 of 3'),L('Tepat satu anak tidak jujur. Siapa yang lupa menutup keran?','Exactly one child is not honest. Who forgot to turn off the tap?'),'lupa menutup keran','forgot to turn off the tap',async c=>{await new Promise(r=>U.after(1100,r));await T.walk(c,3.1,-1.9,{face:2.6});U.drip.visible=false;K.sfx('drop');});
+        logicCase(3,4,L('Kejadian 3 dari 3','Case 3 of 3'),L('Tepat satu anak tidak jujur. Siapa yang lupa menutup keran?','Exactly one child is not honest. Who forgot to turn off the tap?'),async c=>{await new Promise(r=>U.after(1100,r));await T.walk(c,3.1,-1.9,{face:2.6});U.drip.visible=false;K.sfx('drop');});
       }
       case1();
     }

@@ -354,12 +354,17 @@ Object.assign(K.ZH||(K.ZH={}),{
   "Tas merah ada di bawah pohon.":"红书包在树下。",
   "Tas kuning ada di bawah pohon.":"黄书包在树下。",
   "Tas biru ada di bawah pohon.":"蓝书包在树下。",
-  "{1} yang menjatuhkan pot.":"是{1}把花盆碰倒的。",
-  "Bukan aku yang menjatuhkan pot.":"不是我把花盆碰倒的。",
-  "Bukan {1} yang menjatuhkan pot.":"不是{1}把花盆碰倒的。",
-  "{1} yang lupa menutup keran.":"是{1}忘了关水龙头。",
-  "Bukan aku yang lupa menutup keran.":"不是我忘了关水龙头。",
-  "Bukan {1} yang lupa menutup keran.":"不是{1}忘了关水龙头。"
+  "Dia memakai dasi.":"那个小朋友系着领带。",
+  "Dia memakai kerudung.":"那个小朋友戴着头巾。",
+  "Dia berdiri di ujung barisan.":"那个小朋友站在队伍的一头。",
+  "Dia berdiri di antara dua teman.":"那个小朋友站在两个朋友中间。",
+  "Dia berdiri tepat di sebelah Sari.":"那个小朋友紧挨着莎丽站着。",
+  "Dia berdiri tepat di sebelah Umar.":"那个小朋友紧挨着奥马尔站着。",
+  "Bukan yang paling dekat dengan pohon.":"不是离树最近的小朋友。",
+  "Bukan yang paling dekat dengan bangku.":"不是离长椅最近的小朋友。",
+  "Dia lebih dekat ke bangku daripada Budi.":"那个小朋友比布迪离长椅更近。",
+  "Dia lebih dekat ke bangku daripada Sari.":"那个小朋友比莎丽离长椅更近。",
+  "Dia lebih dekat ke pohon daripada Umar.":"那个小朋友比奥马尔离树更近。"
 });
 /* Unit 4 */
 Object.assign(K.ZH,{

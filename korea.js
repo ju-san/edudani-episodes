@@ -354,12 +354,17 @@ Object.assign(K.KO||(K.KO={}),{
   "Tas merah ada di bawah pohon.":"빨간 가방은 나무 아래에 있어.",
   "Tas kuning ada di bawah pohon.":"노란 가방은 나무 아래에 있어.",
   "Tas biru ada di bawah pohon.":"파란 가방은 나무 아래에 있어.",
-  "{1} yang menjatuhkan pot.":"화분이 떨어진 건 {1} 때문이야.",
-  "Bukan aku yang menjatuhkan pot.":"화분을 떨어뜨린 건 내가 아니야.",
-  "Bukan {1} yang menjatuhkan pot.":"화분이 떨어진 건 {1} 때문이 아니야.",
-  "{1} yang lupa menutup keran.":"수도꼭지가 열려 있는 건 {1} 때문이야.",
-  "Bukan aku yang lupa menutup keran.":"수도꼭지 잠그는 걸 잊은 건 내가 아니야.",
-  "Bukan {1} yang lupa menutup keran.":"수도꼭지가 열려 있는 건 {1} 때문이 아니야."
+  "Dia memakai dasi.":"그 아이는 넥타이를 매고 있어.",
+  "Dia memakai kerudung.":"그 아이는 히잡을 쓰고 있어.",
+  "Dia berdiri di ujung barisan.":"그 아이는 줄 끝에 서 있어.",
+  "Dia berdiri di antara dua teman.":"그 아이는 두 친구 사이에 서 있어.",
+  "Dia berdiri tepat di sebelah Sari.":"그 아이는 사리 바로 옆에 서 있어.",
+  "Dia berdiri tepat di sebelah Umar.":"그 아이는 우마르 바로 옆에 서 있어.",
+  "Bukan yang paling dekat dengan pohon.":"나무에 가장 가까운 아이는 아니야.",
+  "Bukan yang paling dekat dengan bangku.":"벤치에 가장 가까운 아이는 아니야.",
+  "Dia lebih dekat ke bangku daripada Budi.":"그 아이는 부디보다 벤치에 더 가까워.",
+  "Dia lebih dekat ke bangku daripada Sari.":"그 아이는 사리보다 벤치에 더 가까워.",
+  "Dia lebih dekat ke pohon daripada Umar.":"그 아이는 우마르보다 나무에 더 가까워."
 });
 /* Unit 4 */
 Object.assign(K.KO,{

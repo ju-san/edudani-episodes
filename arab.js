@@ -355,12 +355,17 @@ Object.assign(K.AR||(K.AR={}),{
   "Tas merah ada di bawah pohon.":"الحقيبة الحمراء تحت الشجرة.",
   "Tas kuning ada di bawah pohon.":"الحقيبة الصفراء تحت الشجرة.",
   "Tas biru ada di bawah pohon.":"الحقيبة الزرقاء تحت الشجرة.",
-  "{1} yang menjatuhkan pot.":"من أسقط الأصيص هو {1}.",
-  "Bukan aku yang menjatuhkan pot.":"لستُ أنا من أسقط الأصيص.",
-  "Bukan {1} yang menjatuhkan pot.":"ليس {1} من أسقط الأصيص.",
-  "{1} yang lupa menutup keran.":"من نسي إغلاق الصنبور هو {1}.",
-  "Bukan aku yang lupa menutup keran.":"لستُ أنا من نسي إغلاق الصنبور.",
-  "Bukan {1} yang lupa menutup keran.":"ليس {1} من نسي إغلاق الصنبور."
+  "Dia memakai dasi.":"ذلك الطفل يرتدي ربطة عنق.",
+  "Dia memakai kerudung.":"ذلك الطفل يرتدي حجابًا.",
+  "Dia berdiri di ujung barisan.":"ذلك الطفل يقف في طرف الصف.",
+  "Dia berdiri di antara dua teman.":"ذلك الطفل يقف بين صديقين.",
+  "Dia berdiri tepat di sebelah Sari.":"ذلك الطفل يقف بجانب ساري مباشرة.",
+  "Dia berdiri tepat di sebelah Umar.":"ذلك الطفل يقف بجانب عمر مباشرة.",
+  "Bukan yang paling dekat dengan pohon.":"ليس الطفل الأقرب إلى الشجرة.",
+  "Bukan yang paling dekat dengan bangku.":"ليس الطفل الأقرب إلى المقعد.",
+  "Dia lebih dekat ke bangku daripada Budi.":"ذلك الطفل أقرب إلى المقعد من بودي.",
+  "Dia lebih dekat ke bangku daripada Sari.":"ذلك الطفل أقرب إلى المقعد من ساري.",
+  "Dia lebih dekat ke pohon daripada Umar.":"ذلك الطفل أقرب إلى الشجرة من عمر."
 });
 /* Unit 4 */
 Object.assign(K.AR,{
