@@ -1,5 +1,5 @@
 {
-  "version": 27,
+  "version": 28,
   "minApp": 1,
-  "files": ["alamat.js", "unit2.js", "tempat.js", "tempat2.js", "tempat3.js", "membaca.js", "unit3.js", "unit4.js", "ipas.js", "negara.js", "mandiri.js", "inggris.js", "logika.js", "bumi.js", "ruang.js", "gaya.js", "hewan.js", "tubuh.js", "uang.js", "dunia.js", "listrik.js", "adab.js", "alam.js", "digital.js", "kali.js", "penemu.js", "jalan.js", "olahraga.js", "ibadah.js", "tumbuhan.js", "ukur.js", "profesi.js", "inggris2.js", "laut.js", "desa.js", "gunung.js", "koki.js", "bandara.js", "detektif.js", "bagian2.js", "event.js", "gerakan.js", "gerakan2.js", "gerakan3.js", "gerakan4.js", "tema.js", "arab.js", "jepang.js", "korea.js", "cina.js", "suara.js"]
+  "files": ["alamat.js", "unit2.js", "tempat.js", "tempat2.js", "tempat3.js", "tempat4.js", "membaca.js", "unit3.js", "unit4.js", "ipas.js", "negara.js", "mandiri.js", "inggris.js", "logika.js", "bumi.js", "ruang.js", "gaya.js", "hewan.js", "tubuh.js", "uang.js", "dunia.js", "listrik.js", "adab.js", "alam.js", "digital.js", "kali.js", "penemu.js", "jalan.js", "olahraga.js", "ibadah.js", "tumbuhan.js", "ukur.js", "profesi.js", "inggris2.js", "laut.js", "desa.js", "gunung.js", "koki.js", "bandara.js", "detektif.js", "sains.js", "kereta.js", "arsitek.js", "penulis.js", "bagian2.js", "event.js", "gerakan.js", "gerakan2.js", "gerakan3.js", "gerakan4.js", "tema.js", "arab.js", "jepang.js", "korea.js", "cina.js", "suara.js"]
 }
