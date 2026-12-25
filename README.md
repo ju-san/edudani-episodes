@@ -11,9 +11,9 @@ Folder ini berisi paket episode yang diunduh aplikasi dari internet. Isinya **ti
 - `unit2.js`: contoh paket berisi Unit 2 "Gemar Membaca" dengan Episode 4 "Ayo Membaca".
 - `tempat.js`: lokasi di luar kelas yang bisa dipakai semua paket. Harus ditulis **sebelum** unit yang memakainya di `"files"`.
 - `tempat2.js`: lokasi tambahan (`pantai`, `bawahLaut`, `peternakan`, `sawah`, `kemah`, `gunungapi`) dan pembantu `K.tempat.alat2`. Ditulis tepat sesudah `tempat.js`.
-- `membaca.js`: Episode 5-6 untuk Unit 2 (`ep4b`, `ep4c`) dan Episode 127-128 untuk Bagian 2 Unit 1 (`u11`; `ep4d`, `ep4e`): mencocokkan judul dan daftar isi, menyusun cerita, teka-teki, serta berita dengan fakta dan pendapat.
-- `unit3.js`: Unit 3 "Mandiri & Disiplin" (Episode 7-9) dan Episode 129-130 untuk Bagian 2 Unit 2 (`u12`). `id` tetap `ep5`-`ep9` supaya nilai pemain tidak hilang: perpustakaan, kantin, halaman sekolah, rumah, dan lapangan.
-- `unit4.js`: Unit 4 "Petualangan Matematika" (Episode 10-12) dan Episode 131-132 untuk Bagian 2 Unit 3 (`u13`), `id` `mtk1`-`mtk5`: uang, pecahan, luas dan keliling, waktu, serta data. Mata uang Episode 10 mengikuti bahasa (Rp, $, 円, 원, 元, ريال), diatur di `K.hitung.MATA`. Soalnya dibuat acak oleh `K.hitung` dan dites dengan `node test/hitung.mjs`.
+- `membaca.js`: Episode 5-6 untuk Unit 2 (`ep4b`, `ep4c`) dan Episode 136-137 untuk Bagian 2 Unit 1 (`u11`; `ep4d`, `ep4e`): mencocokkan judul dan daftar isi, menyusun cerita, teka-teki, serta berita dengan fakta dan pendapat.
+- `unit3.js`: Unit 3 "Mandiri & Disiplin" (Episode 7-9) dan Episode 138-139 untuk Bagian 2 Unit 2 (`u12`). `id` tetap `ep5`-`ep9` supaya nilai pemain tidak hilang: perpustakaan, kantin, halaman sekolah, rumah, dan lapangan.
+- `unit4.js`: Unit 4 "Petualangan Matematika" (Episode 10-12) dan Episode 140-141 untuk Bagian 2 Unit 3 (`u13`), `id` `mtk1`-`mtk5`: uang, pecahan, luas dan keliling, waktu, serta data. Mata uang Episode 10 mengikuti bahasa (Rp, $, 円, 원, 元, ريال), diatur di `K.hitung.MATA`. Soalnya dibuat acak oleh `K.hitung` dan dites dengan `node test/hitung.mjs`.
 - `ipas.js`: Unit 5 "Jelajah IPAS" (Episode 13-15, `id` `ipa1`-`ipa3`): bagian tumbuhan dan fotosintesis, wujud zat, serta budaya Indonesia di peta raksasa. Episode 15 memakai negara sesuai bahasa aplikasi (lihat `negara.js`). Soalnya dipilih acak oleh `K.ipas` dan dites dengan `node test/ipas.mjs`.
 - `negara.js`: peta, rumah adat, dan soal Episode 15 untuk bahasa lain: Inggris → Amerika Serikat, Jepang, Korea → Korea Selatan, Mandarin → Cina, Arab → Arab Saudi. Bahasa Indonesia tetap memakai peta Indonesia di `ipas.js`. Ditulis **sesudah** `ipas.js` di `"files"`. Cara menambah negara ada di komentar paling atas filenya.
 - `mandiri.js`: Unit 6 "Mandiri di Rumah" (Episode 16-18, `id` `rmh1`-`rmh3`): dapur aman dan gizi seimbang, hemat energi, serta cucian keluarga. Soalnya dipilih acak oleh `K.mandiri` dan dites dengan `node test/mandiri.mjs`.
@@ -48,6 +48,7 @@ Folder ini berisi paket episode yang diunduh aplikasi dari internet. Isinya **ti
 - `detektif.js`: Unit 34 "Kantor Detektif" (`u37`, Episode 100-102, `id` `det1`-`det3`): kode rahasia dan brankas; sidik jari, jejak, dan bukti; logika. Tidak ada orang yang dicurigai. Datanya di `K.detektif`, dites dengan `node test/detektif.mjs`.
 - `tempat4.js`: lokasi tambahan `labSains`, `stasiun`, `gerbong`, `proyek`, `jembatan`, `penerbit`, serta model `K.tempat.kereta`. Harus ditulis sesudah `tempat3.js` di `index.json`.
 - `tempat5.js`: lokasi tambahan `klinik`, `pelabuhan`, `dek`, `pabrik`, `rumahKaca`, serta model `K.tempat.kapal`, `petikemas`, `suar`, `daur`, dan `selada`. Harus ditulis sesudah `tempat4.js` di `index.json`.
+- `tempat6.js`: lokasi tambahan `pasarPagi`, `toko`, `bengkelRobot`, `posCuaca`, serta model `K.tempat.gir`, `girCocok`, `robot`, `lengan`, `anemo`, `baling`, `sangkar`, `takar`, `buah`, `barang`, dan `mesinKasir`. Harus ditulis sesudah `tempat5.js` di `index.json`.
 - `sains.js`: Unit 35 "Laboratorium Sains" (`u38`, Episode 103-105, `id` `sai1`-`sai3`): alat lab dan zat yang larut; memisahkan campuran dan lapisan cairan; termometer dan data percobaan. Datanya di `K.sains`, dites dengan `node test/sains.mjs`.
 - `kereta.js`: Unit 36 "Stasiun & Kereta" (`u39`, Episode 106-108, `id` `krt1`-`krt3`): aman di peron, papan jadwal, dan pola angka; jarak, kecepatan, rute, dan pecahan kursi; arah rel, muatan, dan rel tunggal. Datanya di `K.kereta`, dites dengan `node test/kereta.mjs`.
 - `arsitek.js`: Unit 37 "Arsitek & Jembatan" (`u40`, Episode 109-111, `id` `ars1`-`ars3`): simetri, denah berskala, dan tampak bangunan; bentuk yang kuat dan jumlah blok; jenis jembatan, rangka, dan batas beban. Datanya di `K.arsitek`, dites dengan `node test/arsitek.mjs`.
@@ -56,7 +57,10 @@ Folder ini berisi paket episode yang diunduh aplikasi dari internet. Isinya **ti
 - `pelabuhan.js`: Unit 40 "Pelabuhan & Kapal" (`u43`, Episode 118-120, `id` `plb1`-`plb3`): benda terapung, rahasia kapal, dan muatan seimbang; urutan muat, jumlah peti kemas, dan koordinat; keselamatan di laut, mercusuar, dan haluan. Datanya di `K.pelabuhan`, dites dengan `node test/pelabuhan.mjs`.
 - `pabrik.js`: Unit 41 "Pabrik Daur Ulang" (`u44`, Episode 121-123, `id` `pbr1`-`pbr3`): memilah bahan, cara memisahkan, dan membuat kertas; mesin angka, pemeriksaan produk, dan hasil per menit; diagram batang, teka-teki pipa, dan kebiasaan bijak. Datanya di `K.pabrik`, dites dengan `node test/pabrik.mjs`.
 - `rumahkaca.js`: Unit 42 "Rumah Kaca Pintar" (`u45`, Episode 124-126, `id` `rkc1`-`rkc3`): hidroponik, sensor, dan nutrisi; aturan JIKA-MAKA, grafik suhu, dan jadwal pompa; pecahan lahan, pertumbuhan, dan urutan panen. Datanya di `K.rumahkaca`, dites dengan `node test/rumahkaca.mjs`.
-- Materi Unit 8-42 tidak terikat pada satu negara, jadi sama untuk semua bahasa.
+- `pasar.js`: Unit 43 "Pasar & Toko Cilik" (`u46`, Episode 127-129, `id` `psr1`-`psr3`): belanja tepat, berat dan harga, adab di pasar; kode batang, nota, dan pembayaran; masa jual barang, stok, dan teka-teki rak. Harga memakai "koin". Datanya di `K.belanja`, dites dengan `node test/pasar.mjs`.
+- `robot.js`: Unit 44 "Bengkel Robot" (`u47`, Episode 130-132, `id` `rbt1`-`rbt3`): bagian robot, arah putaran gir, dan langkah merakit; hitungan gerak, teka-teki susun kotak, dan keselamatan bengkel; bilangan biner, program, dan aturan JIKA - KALAU TIDAK. Datanya di `K.robotik`, dites dengan `node test/robot.mjs`.
+- `cuaca.js`: Unit 45 "Pos Cuaca" (`u48`, Episode 133-135, `id` `cua1`-`cua3`): alat cuaca, jenis awan, dan arah angin; peta cuaca, suhu di bawah nol, dan curah hujan; jarak petir, kekuatan angin, dan prakiraan cuaca. Datanya di `K.cuaca`, dites dengan `node test/cuaca.mjs`.
+- Materi Unit 8-45 tidak terikat pada satu negara, jadi sama untuk semua bahasa.
 - `bagian2.js`: unit Bagian 2 (materi sama, level lebih tinggi): `u11` "Jago Membaca", `u12` "Makin Mandiri", `u13` "Jago Matematika". Hanya berisi daftar unit; episodenya ada di file lain. Di aplikasi nomornya dihitung ulang per bagian, jadi `u11` tampil sebagai "Bagian 2 · Unit 1".
 - `tema.js`: jadwal bulanan dan daftar tema maskot di halaman Belajar. Dites dengan `node test/tema.mjs`.
 - `gerakan.js`, `gerakan2.js`, `gerakan3.js`, `gerakan4.js`: model 3D dan pose untuk tema di `tema.js`. Urutannya di `index.json` harus seperti ini, karena berkas berikutnya memakai alat bantu dari berkas sebelumnya. Tidak perlu dibuka untuk mengganti jadwal.
@@ -112,7 +116,7 @@ Daftar lengkap fungsinya ada di komentar paling atas `tempat.js`. Barang siap pa
 
 ## Menambah bacaan
 
-Semua bacaan Episode 5, 6, 127, dan 128 ada di bagian atas `membaca.js` (buku, cerita, teka-teki, kata, berita), ditulis sebagai `['Indonesia','English']`. Pada daftar jawaban, yang **pertama** adalah jawaban benar; urutannya diacak saat dimainkan. Setelah menambah bacaan, jalankan `node test/membaca.mjs`.
+Semua bacaan Episode 5, 6, 136, dan 137 ada di bagian atas `membaca.js` (buku, cerita, teka-teki, kata, berita), ditulis sebagai `['Indonesia','English']`. Pada daftar jawaban, yang **pertama** adalah jawaban benar; urutannya diacak saat dimainkan. Setelah menambah bacaan, jalankan `node test/membaca.mjs`.
 
 ## Membuat event (tanpa APK baru)
 
