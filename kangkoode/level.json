@@ -1,0 +1,72 @@
+{
+ "v": 1,
+ "level": [
+  {
+   "game": "urut",
+   "no": 7,
+   "peta": [
+    "....G",
+    ".XX..",
+    "..X.P",
+    ".X...",
+    "S...."
+   ],
+   "dir": 1,
+   "judul": {
+    "id": "Lorong berkelok",
+    "en": "Winding path",
+    "ar": "ممر متعرّج",
+    "ja": "くねくねみち",
+    "ko": "구불구불한 길",
+    "zh": "弯弯的小路"
+   },
+   "misi": {
+    "id": "Ada banyak {halang} di jalan. Bantu {nama} mengambil peti, lalu antar ke petak hijau di pojok.",
+    "en": "There are many {banyak} on the way. Help {nama} pick up the crate, then take it to the green tile in the corner.",
+    "ar": "في الطريق {banyak} كثيرة. ساعد {nama} على التقاط الصندوق ثم إيصاله إلى المربع الأخضر في الزاوية.",
+    "ja": "みちに{halang}がたくさんあるよ。{nama}がはこをもって、すみのみどりのマスへとどけるのをてつだおう。",
+    "ko": "길에 장애물이 많아요: {halang}. {nama}: 상자를 집어 구석의 초록 칸으로 가져가도록 도와주세요.",
+    "zh": "路上有很多{halang}。帮{nama}拿起箱子，送到角落的绿色格子。"
+   },
+   "bintang": [10,13],
+   "max": 16
+  },
+  {
+   "game": "muat",
+   "no": 7,
+   "luas": "bongkar",
+   "alat": "truk",
+   "peta": [
+    "..P..",
+    "S.P..",
+    ".....",
+    "~.~~~",
+    ".....",
+    ".X...",
+    "...G.",
+    "...G.",
+    "....."
+   ],
+   "dir": 1,
+   "judul": {
+    "id": "Muatan bertingkat",
+    "en": "Two stops",
+    "ar": "محطتان",
+    "ja": "ふたつのにもつ",
+    "ko": "두 번 싣기",
+    "zh": "两处装货"
+   },
+   "misi": {
+    "id": "Truk bisa memuat dua peti sekaligus. Muat keduanya di kapal, lalu lewati jembatan dan hindari {halang}.",
+    "en": "The truck can carry both crates at once. Load them on the ship, cross the bridge and avoid the {halang}.",
+    "ar": "تستطيع الشاحنة حمل الصندوقين معًا. حمّلهما على السفينة، ثم اعبر الجسر وتجنّب {halang}.",
+    "ja": "トラックは、はこを2つともはこべるよ。ふねでつんで、はしをわたり、{halang}をよけよう。",
+    "ko": "트럭은 상자 두 개를 한꺼번에 실을 수 있어요. 배에서 싣고 다리를 건너요. 조심할 것: {halang}.",
+    "zh": "卡车可以一次装两个箱子。在船上装好，过桥，并避开{halang}。"
+   },
+   "kunci": ["maju","ambil","kiri","maju","kanan","ambil","kanan","ulang4","maju","akhir","kiri","maju","kanan","maju","kiri","ulang2","kanan","maju","kiri","taruh"],
+   "bintang": [19,22],
+   "max": 25
+  }
+ ]
+}
